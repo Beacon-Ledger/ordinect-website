@@ -1,6 +1,5 @@
 import type { APIRoute } from "astro";
 import {
-  MAX_FILL_MS,
   MIN_FILL_MS,
   waitlistSubmissionSchema,
   type Intent,
@@ -86,13 +85,17 @@ export const POST: APIRoute = async ({ request }) => {
     );
   }
 
-  const { email, firmName, firmSize, intent, renderedAt } = parsed.data;
+  const { email, firmName, firmSize, intent, elapsedMs } = parsed.data;
 
-  // Submission-timing check. The timestamp is set client-side, so a determined
+  // Submission-timing check. elapsedMs is measured client-side, so a determined
   // bot can forge it — this filters naive form-fillers, nothing more. Real
   // abuse protection would need server-issued tokens or a challenge.
-  const elapsed = Date.now() - renderedAt;
-  if (elapsed < MIN_FILL_MS || elapsed > MAX_FILL_MS) {
+  //
+  // The upper bound is enforced by the schema, which returns a "please refresh"
+  // message rather than accepting silently: a stale value catches no bots (one
+  // would simply send a fresh number) and silently dropping it would tell a real
+  // visitor to check an inbox that never receives anything.
+  if (elapsedMs < MIN_FILL_MS) {
     return silentlyAccept();
   }
 

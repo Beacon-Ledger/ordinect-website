@@ -64,7 +64,7 @@ export default function WaitlistForm() {
         body: JSON.stringify({
           ...data,
           company: honeypotRef.current?.value ?? "",
-          renderedAt: renderedAt.current,
+          elapsedMs: Date.now() - renderedAt.current,
         }),
       });
 

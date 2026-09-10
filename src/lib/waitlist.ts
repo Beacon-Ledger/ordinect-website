@@ -40,8 +40,17 @@ export const waitlistSubmissionSchema = waitlistSchema.extend({
    * every field in the DOM will populate it. Must arrive empty.
    */
   company: z.string().max(0).optional().default(""),
-  /** Epoch ms captured when the form mounted in the browser. */
-  renderedAt: z.number().int().positive(),
+  /**
+   * How long the form was on screen before submission, in ms, measured
+   * entirely in the browser. Sent as an elapsed duration rather than an
+   * absolute timestamp so a skewed device clock can't make a genuine
+   * submission look instantaneous.
+   */
+  elapsedMs: z
+    .number()
+    .int()
+    .nonnegative("Something went wrong timing your submission. Please refresh and try again.")
+    .max(MAX_FILL_MS, "This page has been open a while. Please refresh and try again."),
 });
 
 export type WaitlistSubmission = z.infer<typeof waitlistSubmissionSchema>;
