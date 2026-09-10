@@ -1,0 +1,188 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/Section.astro";
+---
+
+<BaseLayout title="Privacy Policy" description="How ordinect collects, uses, and protects your personal data under UK GDPR.">
+  <Section narrow>
+    <h1 class="text-3xl font-bold tracking-tight" style="color: var(--text);">Privacy Policy</h1>
+    <p class="mt-2 text-sm" style="color: var(--text-muted);">Last updated: 10 September 2026</p>
+
+    <div class="mt-12 space-y-10 text-sm leading-relaxed" style="color: var(--text-sec);">
+      <section>
+        <h2 class="text-lg font-semibold" style="color: var(--text);">1. Who we are</h2>
+        <p class="mt-3">
+          Ordinect is a trading name of Beacon &amp; Ledger Consulting Ltd,
+          registered in England and Wales (company number 16537737). We are the
+          data controller for the personal data described in this policy.
+        </p>
+        <p class="mt-2">
+          Contact: <a href="mailto:privacy@ordinect.com" class="underline" style="color: var(--accent);">privacy@ordinect.com</a>
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-semibold" style="color: var(--text);">2. Data we collect</h2>
+        <p class="mt-3">We may collect the following categories of personal data:</p>
+        <ul class="mt-3 list-disc space-y-2 pl-6">
+          <li><strong>Identity data:</strong> name, job title, firm name</li>
+          <li><strong>Contact data:</strong> email address, phone number</li>
+          <li><strong>Technical data:</strong> IP address, browser type, device information</li>
+          <li><strong>Usage data:</strong> pages visited, features used, session duration</li>
+          <li><strong>Marketing data:</strong> communication preferences</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-semibold" style="color: var(--text);">3. Lawful basis for processing</h2>
+        <p class="mt-3">Under UK GDPR, we process your data on the following bases:</p>
+        <ul class="mt-3 list-disc space-y-2 pl-6">
+          <li>
+            <strong>Consent (Article 6(1)(a)):</strong> when you submit the
+            waitlist or demo form. See section 4 for how that consent is
+            obtained and recorded.
+          </li>
+          <li><strong>Legitimate interest:</strong> to improve our services, analyse usage, and secure our website</li>
+          <li><strong>Contract:</strong> to provide our services when you become a customer</li>
+          <li><strong>Legal obligation:</strong> to comply with UK law and regulations</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-semibold" style="color: var(--text);">4. The waitlist and demo form</h2>
+        <p class="mt-3">
+          When you submit the form on this site we collect your email address,
+          firm name, firm size, and which option you chose — a product demo or
+          general updates. We use your choice to decide what we send you: people
+          who ask for a demo hear from us to arrange one, people who ask for
+          updates receive product news only.
+        </p>
+        <p class="mt-2">
+          <strong>We use double opt-in.</strong> Submitting the form does not add
+          you to any mailing list. We send a confirmation email, and you are only
+          added once you click the link inside it. If you never click, your
+          details are not added to a list and you hear nothing further from us.
+        </p>
+        <p class="mt-2">
+          That confirmation is our record of your consent. We retain the fact and
+          timestamp of your confirmation for as long as we hold your data, so we
+          can demonstrate the consent was freely given, as UK GDPR requires. You
+          can withdraw it at any time using the unsubscribe link in any email we
+          send, or by emailing us — withdrawing is as easy as giving it.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-semibold" style="color: var(--text);">5. How we use your data</h2>
+        <ul class="mt-3 list-disc space-y-2 pl-6">
+          <li>To arrange product demos and send product updates you asked for</li>
+          <li>To provide and improve our practice management platform</li>
+          <li>To analyse website usage and optimise performance</li>
+          <li>To comply with legal and regulatory obligations</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-semibold" style="color: var(--text);">6. Data sharing and processors</h2>
+        <p class="mt-3">
+          We do not sell your personal data. We share it with the following
+          processors, each acting on our instructions under a data processing
+          agreement:
+        </p>
+        <ul class="mt-4 space-y-4 pl-0">
+          <li>
+            <strong style="color: var(--text);">Brevo (Sendinblue SAS)</strong> —
+            email marketing and transactional email. Brevo receives your email
+            address, firm name, firm size, and chosen option, and sends the
+            double opt-in confirmation described in section 4. Brevo is
+            established in France and states that it hosts customer data
+            exclusively within the European Union, across data centres operated
+            by OVH in France and Germany and Google Cloud in Belgium.
+          </li>
+          <li>
+            <strong style="color: var(--text);">Vercel</strong> — website hosting
+            and the server function that receives your form submission. Vercel
+            processes your submission in transit; it does not store it.
+          </li>
+          <li>
+            <strong style="color: var(--text);">Google Analytics</strong> —
+            aggregated usage analytics. We do not send your form data to Google
+            Analytics.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-semibold" style="color: var(--text);">7. Data retention</h2>
+        <p class="mt-3">We retain personal data as follows:</p>
+        <ul class="mt-3 list-disc space-y-2 pl-6">
+          <li>
+            <strong>Confirmed contacts:</strong> until you unsubscribe or ask us
+            to erase your data, or 24 months after our last meaningful contact
+            with you, whichever comes first. At that point the record is deleted
+            from Brevo.
+          </li>
+          <li>
+            <strong>Unconfirmed submissions:</strong> if you never click the
+            confirmation link, Brevo discards the pending record within 30 days
+            and we hold nothing.
+          </li>
+          <li>
+            <strong>Consent records:</strong> the timestamp and source of your
+            confirmation, kept for as long as we hold your contact record and for
+            24 months afterwards, as evidence of consent.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-semibold" style="color: var(--text);">8. Your rights</h2>
+        <p class="mt-3">Under UK GDPR, you have the right to:</p>
+        <ul class="mt-3 list-disc space-y-2 pl-6">
+          <li>Access the personal data we hold about you</li>
+          <li>Rectify inaccurate personal data</li>
+          <li>Erase your personal data ("right to be forgotten")</li>
+          <li>Restrict or object to processing</li>
+          <li>Data portability</li>
+          <li>Withdraw consent at any time</li>
+        </ul>
+        <p class="mt-3">
+          To exercise any of these rights, contact us at
+          <a href="mailto:privacy@ordinect.com" class="underline" style="color: var(--accent);">privacy@ordinect.com</a>.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-semibold" style="color: var(--text);">9. Cookies</h2>
+        <p class="mt-3">
+          We use essential cookies for site functionality and optional analytics
+          cookies (Google Analytics) to understand usage. You can manage cookie
+          preferences through your browser settings.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-semibold" style="color: var(--text);">10. International transfers</h2>
+        <p class="mt-3">
+          Your form data is held by Brevo within the European Union. Transfers
+          from the UK to the EEA are covered by the UK adequacy regulations, so
+          no additional safeguard is required for this transfer.
+        </p>
+        <p class="mt-2">
+          Where any other processor transfers data outside the UK or EEA, we rely
+          on a UK International Data Transfer Agreement, the UK Addendum to the
+          EU Standard Contractual Clauses, or an equivalent mechanism.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-semibold" style="color: var(--text);">11. Complaints</h2>
+        <p class="mt-3">
+          If you have concerns about how we handle your data, you have the right
+          to lodge a complaint with the Information Commissioner's Office (ICO) at
+          <a href="https://ico.org.uk" class="underline" style="color: var(--accent);">ico.org.uk</a>.
+        </p>
+      </section>
+    </div>
+  </Section>
+</BaseLayout>

@@ -1,0 +1,19 @@
+---
+import Section from "./Section.astro";
+import WaitlistForm from "./WaitlistForm.tsx";
+---
+
+<Section background="accent-soft">
+  <div class="mx-auto max-w-2xl text-center">
+    <h2 class="text-3xl font-bold tracking-tight sm:text-4xl" style="color: var(--text);">
+      Ready to modernise your practice?
+    </h2>
+    <p class="mt-4 text-lg leading-relaxed" style="color: var(--text-sec);">
+      See ordinect on a 20-minute walkthrough built around how your firm
+      actually works. No commitment, no credit card.
+    </p>
+    <div class="mt-8">
+      <WaitlistForm client:load />
+    </div>
+  </div>
+</Section>

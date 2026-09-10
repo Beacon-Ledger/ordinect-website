@@ -1,0 +1,79 @@
+---
+import { PRICING_TIERS } from "@/consts";
+import Button from "./Button.astro";
+---
+
+<div class="grid gap-8 md:grid-cols-3">
+  {
+    PRICING_TIERS.map((tier) => (
+      <div
+        class={`relative rounded-xl border p-8 ${
+          tier.featured ? "ring-2" : ""
+        }`}
+        style={`background-color: var(--surface); border-color: var(--border); ${
+          tier.featured ? `ring-color: var(--accent);` : ""
+        }`}
+      >
+        {tier.featured && (
+          <span
+            class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full px-3 py-1 text-xs font-semibold text-white"
+            style="background-color: var(--accent);"
+          >
+            Most Popular
+          </span>
+        )}
+
+        <h3 class="text-lg font-semibold" style="color: var(--text);">
+          {tier.name}
+        </h3>
+
+        <div class="mt-4 flex items-baseline gap-1">
+          <span class="text-4xl font-bold tracking-tight" style="color: var(--text);">
+            {tier.price}
+          </span>
+          {tier.period && (
+            <span class="text-sm" style="color: var(--text-sec);">
+              {tier.period}
+            </span>
+          )}
+        </div>
+
+        <p class="mt-2 text-sm" style="color: var(--text-sec);">
+          {tier.description}
+        </p>
+
+        <Button
+          href="/waitlist"
+          variant={tier.featured ? "primary" : "secondary"}
+          size="md"
+          class="mt-6 w-full"
+        >
+          {tier.cta}
+        </Button>
+
+        <ul class="mt-8 space-y-3">
+          {tier.features.map((feature) => (
+            <li class="flex items-start gap-2 text-sm" style="color: var(--text-sec);">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="mt-0.5 shrink-0"
+                style="color: var(--success);"
+              >
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+              {feature}
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</div>

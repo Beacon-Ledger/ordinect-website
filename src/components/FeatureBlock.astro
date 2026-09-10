@@ -1,0 +1,25 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  icon: string;
+}
+
+const { title, description, icon } = Astro.props;
+---
+
+<div class="rounded-xl border p-6 transition-all hover:-translate-y-0.5 hover:shadow-md"
+  style="background-color: var(--surface); border-color: var(--border);">
+  <div
+    class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg"
+    style="background-color: var(--accent-soft); color: var(--accent);"
+  >
+    <Fragment set:html={icon} />
+  </div>
+  <h3 class="mb-2 text-base font-semibold" style="color: var(--text);">
+    {title}
+  </h3>
+  <p class="text-sm leading-relaxed" style="color: var(--text-sec);">
+    {description}
+  </p>
+</div>

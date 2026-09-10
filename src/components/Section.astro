@@ -1,0 +1,27 @@
+---
+interface Props {
+  id?: string;
+  class?: string;
+  background?: "default" | "surface" | "accent-soft";
+  narrow?: boolean;
+}
+
+const {
+  id,
+  class: className = "",
+  background = "default",
+  narrow = false,
+} = Astro.props;
+
+const bgStyles: Record<string, string> = {
+  default: "",
+  surface: `background-color: var(--surface);`,
+  "accent-soft": `background-color: var(--accent-soft);`,
+};
+---
+
+<section id={id} class={`py-20 px-6 ${className}`} style={bgStyles[background]}>
+  <div class={`mx-auto ${narrow ? "max-w-3xl" : "max-w-6xl"}`}>
+    <slot />
+  </div>
+</section>

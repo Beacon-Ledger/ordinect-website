@@ -1,0 +1,98 @@
+---
+import { FOOTER_LINKS } from "@/consts";
+---
+
+<footer class="border-t border-border" style="background-color: var(--surface);">
+  <div class="mx-auto max-w-6xl px-6 py-16">
+    <div class="grid grid-cols-2 gap-8 md:grid-cols-4">
+      <!-- Brand -->
+      <div class="col-span-2 md:col-span-1">
+        <a href="/" class="text-xl font-bold tracking-tight">
+          <span style="color: var(--accent);">o</span><span style="color: var(--text);">rdinect</span>
+        </a>
+        <p class="mt-3 text-sm leading-relaxed" style="color: var(--text-sec);">
+          AI-native practice management for UK accounting firms.
+        </p>
+      </div>
+
+      <!-- Product -->
+      <div>
+        <h3 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);">
+          Product
+        </h3>
+        <ul class="mt-4 space-y-3">
+          {
+            FOOTER_LINKS.product.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="text-sm transition-colors hover:text-accent"
+                  style="color: var(--text-sec);"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Resources -->
+      <div>
+        <h3 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);">
+          Resources
+        </h3>
+        <ul class="mt-4 space-y-3">
+          {
+            FOOTER_LINKS.resources.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="text-sm transition-colors hover:text-accent"
+                  style="color: var(--text-sec);"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Legal -->
+      <div>
+        <h3 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);">
+          Legal
+        </h3>
+        <ul class="mt-4 space-y-3">
+          {
+            FOOTER_LINKS.legal.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="text-sm transition-colors hover:text-accent"
+                  style="color: var(--text-sec);"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div
+      class="mt-12 flex flex-col items-center justify-between gap-4 border-t pt-8 md:flex-row"
+      style="border-color: var(--border);"
+    >
+      <p class="text-xs" style="color: var(--text-muted);">
+        &copy; {new Date().getFullYear()} Ordinect. All rights reserved.
+      </p>
+      <p class="text-xs" style="color: var(--text-muted);">
+        Powered by <a href="https://www.beaconledger.com" class="underline hover:text-accent">Beacon &amp; Ledger</a>
+      </p>
+    </div>
+  </div>
+</footer>

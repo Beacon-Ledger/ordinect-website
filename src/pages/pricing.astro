@@ -1,0 +1,33 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/Section.astro";
+import PricingTable from "@/components/PricingTable.astro";
+import WaitlistCTA from "@/components/WaitlistCTA.astro";
+---
+
+<BaseLayout
+  title="Pricing"
+  description="Simple, transparent pricing for UK accounting firms. Start with Starter, grow into Professional, or go Enterprise."
+>
+  <Section>
+    <div class="mx-auto max-w-3xl text-center">
+      <h1 class="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl" style="color: var(--text);">
+        Simple, transparent
+        <span style="color: var(--accent);">pricing</span>
+      </h1>
+      <p class="mt-6 text-lg leading-relaxed" style="color: var(--text-sec);">
+        No hidden fees, no per-user gotchas. Pick the plan that fits your firm
+        and scale when you're ready.
+      </p>
+    </div>
+  </Section>
+
+  <Section background="surface">
+    <PricingTable />
+    <p class="mt-12 text-center text-sm" style="color: var(--text-muted);">
+      All prices exclude VAT. Annual billing available at launch with 2 months free.
+    </p>
+  </Section>
+
+  <WaitlistCTA />
+</BaseLayout>

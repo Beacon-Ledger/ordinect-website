@@ -1,0 +1,31 @@
+---
+import Section from "@/components/Section.astro";
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  description: string;
+}
+
+const { eyebrow, title, description } = Astro.props;
+---
+
+<Section>
+  <div class="mx-auto max-w-lg py-20 text-center">
+    <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--accent);">
+      {eyebrow}
+    </span>
+    <h1 class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl" style="color: var(--text);">
+      {title}
+    </h1>
+    <p class="mt-4 text-base leading-relaxed" style="color: var(--text-sec);">
+      {description}
+    </p>
+    <span
+      class="mt-6 inline-block rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider"
+      style="background-color: var(--accent-soft); color: var(--accent);"
+    >
+      Coming soon
+    </span>
+  </div>
+</Section>

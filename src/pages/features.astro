@@ -1,0 +1,172 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/Section.astro";
+import FeatureBlock from "@/components/FeatureBlock.astro";
+import WaitlistCTA from "@/components/WaitlistCTA.astro";
+import IntegrationsDiagram from "@/components/IntegrationsDiagram.astro";
+---
+
+<BaseLayout
+  title="Features"
+  description="Explore ordinect's compliance automation, client lifecycle management, AI agents, and more — built for UK accounting firms."
+>
+  <!-- Hero -->
+  <Section>
+    <div class="mx-auto max-w-3xl text-center">
+      <h1 class="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl" style="color: var(--text);">
+        Built for how UK firms
+        <span style="color: var(--accent);">actually work</span>
+      </h1>
+      <p class="mt-6 text-lg leading-relaxed" style="color: var(--text-sec);">
+        Not another American SaaS shoe-horned into UK compliance.
+        Every feature designed around HMRC, Companies House, and UK regulatory reality.
+      </p>
+    </div>
+  </Section>
+
+  <!-- Compliance Automation -->
+  <Section background="surface">
+    <div class="grid items-center gap-12 lg:grid-cols-2">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--accent);">
+          Compliance
+        </span>
+        <h2 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl" style="color: var(--text);">
+          Compliance automation that never sleeps
+        </h2>
+        <p class="mt-4 text-base leading-relaxed" style="color: var(--text-sec);">
+          Automated tracking for Companies House confirmation statements, CT600
+          deadlines, SA100 filing windows, AML renewals, and engagement letter
+          expiry dates. Get alerted before anything becomes urgent.
+        </p>
+        <ul class="mt-6 space-y-3">
+          {["HMRC & Companies House deadline tracking", "AML / KYC renewal reminders", "Engagement letter expiry alerts", "Regulatory change notifications"].map((item) => (
+            <li class="flex items-center gap-2 text-sm" style="color: var(--text-sec);">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--success);"><path d="M20 6 9 17l-5-5"/></svg>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="rounded-xl border p-8" style="background-color: var(--raised); border-color: var(--border);">
+        <div class="overflow-hidden rounded-lg border" style="border-color: var(--border);">
+          <img
+            src="/images/features/compliance.png"
+            alt="Ordinect compliance dashboard showing outstanding risk assessments, AML checks requiring action, and upcoming renewal deadlines"
+            class="aspect-video w-full object-cover object-top"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Client Lifecycle -->
+  <Section>
+    <div class="grid items-center gap-12 lg:grid-cols-2">
+      <div class="order-2 lg:order-1 rounded-xl border p-8" style="background-color: var(--raised); border-color: var(--border);">
+        <div class="overflow-hidden rounded-lg border" style="border-color: var(--border);">
+          <img
+            src="/images/features/client-lifecycle.png"
+            alt="Ordinect lead pipeline showing leads by status, qualification score, and estimated fee"
+            class="aspect-video w-full object-cover object-top"
+            loading="lazy"
+          />
+        </div>
+      </div>
+      <div class="order-1 lg:order-2">
+        <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--accent);">
+          Client Management
+        </span>
+        <h2 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl" style="color: var(--text);">
+          The full client lifecycle, from prospect to annual cycle
+        </h2>
+        <p class="mt-4 text-base leading-relaxed" style="color: var(--text-sec);">
+          Track every client from initial enquiry through onboarding, annual
+          compliance cycle, and ongoing advisory. Visual pipeline stages let you
+          see exactly where every client stands.
+        </p>
+        <ul class="mt-6 space-y-3">
+          {["Visual client pipeline (Kanban + list view)", "Automated onboarding checklists", "Document collection tracking", "Client health scoring"].map((item) => (
+            <li class="flex items-center gap-2 text-sm" style="color: var(--text-sec);">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--success);"><path d="M20 6 9 17l-5-5"/></svg>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Integrations -->
+  <Section background="surface">
+    <div class="grid items-center gap-12 lg:grid-cols-2">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--accent);">
+          Integrations
+        </span>
+        <h2 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl" style="color: var(--text);">
+          Connects to your existing tools
+        </h2>
+        <p class="mt-4 text-base leading-relaxed" style="color: var(--text-sec);">
+          Two-way sync with Xero and Sage keeps your data consistent. No more
+          exporting CSVs or manually reconciling between systems.
+        </p>
+        <ul class="mt-6 space-y-3">
+          {["Xero Practice Manager sync", "Sage integration", "Companies House API", "HMRC MTD-ready"].map((item) => (
+            <li class="flex items-center gap-2 text-sm" style="color: var(--text-sec);">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--success);"><path d="M20 6 9 17l-5-5"/></svg>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="rounded-xl border p-8" style="background-color: var(--raised); border-color: var(--border);">
+        <IntegrationsDiagram />
+      </div>
+    </div>
+  </Section>
+
+  <!-- More Features Grid -->
+  <Section>
+    <div class="text-center">
+      <h2 class="text-2xl font-bold tracking-tight sm:text-3xl" style="color: var(--text);">
+        And much more
+      </h2>
+    </div>
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <FeatureBlock
+        title="AI Agents"
+        description="Intelligent assistants that draft engagement letters, chase missing client information, and flag compliance risks before they become problems."
+        icon='<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>'
+      />
+      <FeatureBlock
+        title="Team Collaboration"
+        description="Assign work to team members, track capacity during busy season, and make sure nothing falls between the cracks."
+        icon='<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 12h.01"/><path d="M12 12h.01"/><path d="M16 12h.01"/></svg>'
+      />
+      <FeatureBlock
+        title="Client Portal"
+        description="Give clients a branded portal to upload documents, approve work, track progress, and communicate securely."
+        icon='<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>'
+      />
+      <FeatureBlock
+        title="Smart Reporting"
+        description="KPI dashboards showing WIP, revenue per client, team utilisation, and compliance status at a glance."
+        icon='<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></svg>'
+      />
+      <FeatureBlock
+        title="Document Management"
+        description="Secure document storage with automatic categorisation, version history, and client-facing sharing."
+        icon='<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>'
+      />
+      <FeatureBlock
+        title="Time & Billing"
+        description="Track time against jobs, generate invoices, and monitor WIP — all connected to your accounting software."
+        icon='<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>'
+      />
+    </div>
+  </Section>
+
+  <WaitlistCTA />
+</BaseLayout>

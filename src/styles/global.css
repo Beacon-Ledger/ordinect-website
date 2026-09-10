@@ -1,0 +1,101 @@
+@import "tailwindcss";
+@import "@fontsource-variable/dm-sans";
+@import "@fontsource-variable/jetbrains-mono";
+
+/* Design System Color Tokens (copied verbatim from app globals.css) */
+
+:root {
+  /* Core Colors — warm neutrals from the Figma design (Linear-meets-Stripe) */
+  --bg: #F7F7F6;
+  --surface: #FFFFFF;
+  --raised: #F2F2F0;
+  --sunken: #F7F7F6;
+
+  /* Borders */
+  --border: #E4E4E0;
+  --border-light: #EFEFED;
+  --border-focus: #1A3CFF;
+
+  /* Text */
+  --text: #1A1A18;
+  --text-sec: #6B6B65;
+  --text-muted: #A0A09A;
+
+  /* Brand — blue accent (Figma original) */
+  --primary: #1A1A18;
+  --accent: #1A3CFF;
+  --accent-hover: #1530CC;
+  --accent-soft: #EEF1FF;
+  --accent-border: #C7CFFE;
+
+  /* Status Colors — Figma tints */
+  --success: #16A34A;
+  --success-soft: #DCFCE7;
+  --warning: #D97706;
+  --warning-soft: #FEF3C7;
+  --danger: #DC2626;
+  --danger-soft: #FEE2E2;
+  --info: #3B82F6;
+  --info-soft: #EFF6FF;
+  --gold: #CA8A04;
+  --gold-soft: #FEFCE8;
+
+  /* Spacing & Radius */
+  --radius: 0.625rem;
+
+  /* Fonts */
+  --font-sans: "DM Sans Variable", "DM Sans", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace,
+    "Cascadia Code", "Fira Code", monospace;
+}
+
+/* Tailwind Theme Configuration */
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-sunken: var(--sunken);
+  --color-border: var(--border);
+  --color-border-light: var(--border-light);
+  --color-text: var(--text);
+  --color-text-sec: var(--text-sec);
+  --color-text-muted: var(--text-muted);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-border: var(--accent-border);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-ring: var(--accent);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --font-family-sans: var(--font-sans);
+  --font-family-mono: var(--font-mono);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}

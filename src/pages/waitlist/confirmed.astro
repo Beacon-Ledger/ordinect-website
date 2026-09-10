@@ -1,0 +1,41 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/Section.astro";
+import Button from "@/components/Button.astro";
+---
+
+<BaseLayout
+  title="You're confirmed"
+  description="Your email is confirmed — you're on the list for early access to ordinect."
+  noindex={true}
+>
+  <Section>
+    <div class="mx-auto max-w-xl text-center">
+      <div
+        class="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-2xl"
+        style="background-color: var(--success-soft); color: var(--success);"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+      </div>
+
+      <h1 class="text-3xl font-bold tracking-tight sm:text-4xl" style="color: var(--text);">
+        You're confirmed
+      </h1>
+
+      <p class="mt-6 text-lg leading-relaxed" style="color: var(--text-sec);">
+        Thanks for confirming. You're on the list, and we'll be in touch as early
+        access opens up — starting with the firms who asked to see a demo.
+      </p>
+
+      <p class="mt-4 text-sm leading-relaxed" style="color: var(--text-muted);">
+        You can unsubscribe from any email we send, at any time. If you'd like us
+        to delete your details entirely, email
+        <a href="mailto:privacy@ordinect.com" class="underline" style="color: var(--text-sec);">privacy@ordinect.com</a>.
+      </p>
+
+      <div class="mt-10">
+        <Button href="/features" variant="secondary">See what we're building</Button>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>
