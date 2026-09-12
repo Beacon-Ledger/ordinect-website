@@ -5,6 +5,13 @@ export const SITE = {
     "Compliance automation, client lifecycle management, and AI agents — built for UK accountants. Get early access.",
   url: "https://ordinect.com",
   ogImage: "/og-default.png",
+  /**
+   * Token from Search Console's "HTML tag" verification method — the value of
+   * the content attribute only, not the whole tag. Leave empty and no meta is
+   * emitted; Google keeps the property verified once it has been checked, so
+   * this stays set afterwards.
+   */
+  googleSiteVerification: "",
 } as const;
 
 export const NAV_LINKS = [

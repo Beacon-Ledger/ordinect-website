@@ -25,6 +25,15 @@ const ogImageUrl = new URL(ogImage, SITE.url).href;
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
 
+{
+  SITE.googleSiteVerification && (
+    <meta
+      name="google-site-verification"
+      content={SITE.googleSiteVerification}
+    />
+  )
+}
+
 {noindex && <meta name="robots" content="noindex, nofollow" />}
 
 <!-- Open Graph -->
