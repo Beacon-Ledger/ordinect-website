@@ -33,6 +33,11 @@ const ogImageUrl = new URL(ogImage, SITE.url).href;
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={ogImageUrl} />
+<!-- Declared so a scraper can lay out the card on its first pass, before it
+     has fetched the image itself. Matches public/og-default.png. -->
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={`${SITE.name} — ${description}`} />
 <meta property="og:site_name" content={SITE.name} />
 
 <!-- Twitter -->

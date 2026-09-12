@@ -21,6 +21,8 @@ const { title, description, ogImage, noindex } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#F7F7F6" />
     <Seo title={title} description={description} ogImage={ogImage} noindex={noindex} />
   </head>
   <body class="min-h-screen flex flex-col">
