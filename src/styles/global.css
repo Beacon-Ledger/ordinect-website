@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "@fontsource-variable/dm-sans";
 @import "@fontsource-variable/jetbrains-mono";
+@plugin "@tailwindcss/typography";
 
 /* Design System Color Tokens (copied verbatim from app globals.css) */
 
@@ -87,6 +88,53 @@
 
   --font-family-sans: var(--font-sans);
   --font-family-mono: var(--font-mono);
+}
+
+/* Article typography. The plugin ships its own greys, which read as a second,
+   slightly-off palette next to the design tokens — so every colour it uses is
+   remapped onto the tokens rather than left at its defaults. */
+@layer components {
+  .prose {
+    --tw-prose-body: var(--text-sec);
+    --tw-prose-headings: var(--text);
+    --tw-prose-lead: var(--text-sec);
+    --tw-prose-links: var(--accent);
+    --tw-prose-bold: var(--text);
+    --tw-prose-counters: var(--text-muted);
+    --tw-prose-bullets: var(--border);
+    --tw-prose-hr: var(--border);
+    --tw-prose-quotes: var(--text);
+    --tw-prose-quote-borders: var(--accent-border);
+    --tw-prose-captions: var(--text-muted);
+    --tw-prose-code: var(--text);
+    --tw-prose-pre-code: var(--text);
+    --tw-prose-pre-bg: var(--raised);
+    --tw-prose-th-borders: var(--border);
+    --tw-prose-td-borders: var(--border-light);
+  }
+
+  .prose :where(code):not(:where(pre *)) {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    background-color: var(--raised);
+    padding: 0.15em 0.4em;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+  }
+
+  /* The plugin adds these as content, which doubles up on the padded pill. */
+  .prose :where(code):not(:where(pre *))::before,
+  .prose :where(code):not(:where(pre *))::after {
+    content: none;
+  }
+
+  /* Tables carry filing dates and thresholds, so they must not overflow on a
+     phone. */
+  .prose :where(table) {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
 }
 
 @layer base {

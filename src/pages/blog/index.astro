@@ -1,15 +1,99 @@
 ---
+import { getCollection } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/Section.astro";
 import ComingSoon from "@/components/ComingSoon.astro";
+
+const posts = (
+  await getCollection("blog", ({ data }) =>
+    import.meta.env.PROD ? !data.draft : true
+  )
+).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const format = (d: Date) =>
+  d.toLocaleDateString("en-GB", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
 ---
 
 <BaseLayout
   title="Blog"
-  description="Insights on UK accounting compliance, practice management, and running a modern firm — coming soon from Ordinect."
+  description="Practical guidance on choosing practice management software, UK compliance, and running a modern accounting firm."
 >
-  <ComingSoon
-    eyebrow="Blog"
-    title="Our blog is on its way"
-    description="We're writing up practical guidance on UK compliance, practice management, and running a modern accounting firm. Check back soon."
-  />
+  {
+    posts.length === 0 ? (
+      <ComingSoon
+        eyebrow="Blog"
+        title="Our blog is on its way"
+        description="We're writing up practical guidance on UK compliance, practice management, and running a modern accounting firm. Check back soon."
+      />
+    ) : (
+      <Section>
+        <div class="mx-auto max-w-3xl">
+          <h1
+            class="text-3xl font-bold tracking-tight sm:text-4xl"
+            style="color: var(--text);"
+          >
+            Blog
+          </h1>
+          <p class="mt-4 text-lg" style="color: var(--text-sec);">
+            Practical guidance on choosing practice management software, UK
+            compliance, and running a modern accounting firm.
+          </p>
+
+          <ul class="mt-16 space-y-12">
+            {posts.map((post) => (
+              <li>
+                <article>
+                  <div
+                    class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm"
+                    style="color: var(--text-muted);"
+                  >
+                    <time datetime={post.data.pubDate.toISOString()}>
+                      {format(post.data.pubDate)}
+                    </time>
+                    {post.data.draft && (
+                      <span
+                        class="rounded-full px-2 py-0.5 text-xs font-semibold"
+                        style="background-color: var(--warning-soft); color: var(--warning);"
+                      >
+                        Draft
+                      </span>
+                    )}
+                  </div>
+
+                  <h2 class="mt-2 text-xl font-semibold tracking-tight">
+                    <a
+                      href={`/blog/${post.slug}`}
+                      class="transition-colors hover:text-accent"
+                      style="color: var(--text);"
+                    >
+                      {post.data.title}
+                    </a>
+                  </h2>
+
+                  <p
+                    class="mt-3 leading-relaxed"
+                    style="color: var(--text-sec);"
+                  >
+                    {post.data.description}
+                  </p>
+
+                  <a
+                    href={`/blog/${post.slug}`}
+                    class="mt-4 inline-block text-sm font-medium transition-colors hover:underline"
+                    style="color: var(--accent);"
+                  >
+                    Read more &rarr;
+                  </a>
+                </article>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Section>
+    )
+  }
 </BaseLayout>

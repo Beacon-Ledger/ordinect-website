@@ -28,6 +28,14 @@ const { title, description, ogImage, noindex, product } = Astro.props;
     <meta name="theme-color" content="#F7F7F6" />
     <Seo title={title} description={description} ogImage={ogImage} noindex={noindex} />
     <StructuredData product={product} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Ordinect blog"
+      href="/rss.xml"
+    />
+    <!-- Page-specific head content, e.g. a post's BlogPosting markup. -->
+    <slot name="head" />
   </head>
   <body class="min-h-screen flex flex-col">
     <Header />

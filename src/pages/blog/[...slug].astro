@@ -1,0 +1,37 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import BlogPostLayout from "@/layouts/BlogPostLayout.astro";
+
+export async function getStaticPaths() {
+  // Drafts build in dev so they can be previewed, and are dropped from the
+  // production build entirely — a draft that ships is a draft that gets shared.
+  const posts = await getCollection("blog", ({ data }) =>
+    import.meta.env.PROD ? !data.draft : true
+  );
+
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<"blog">;
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+---
+
+<BlogPostLayout
+  title={post.data.title}
+  description={post.data.description}
+  pubDate={post.data.pubDate}
+  updatedDate={post.data.updatedDate}
+  author={post.data.author}
+  ogImage={post.data.ogImage}
+  draft={post.data.draft}
+  slug={post.slug}
+>
+  <Content />
+</BlogPostLayout>
