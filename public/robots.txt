@@ -1,4 +1,75 @@
+# ordinect.com — https://ordinect.com
+#
+# We want this site read, quoted, and recommended, by search engines and by AI
+# assistants alike. Everything below is an explicit allow. The AI crawlers are
+# named individually rather than left to the wildcard because several of them
+# (Google-Extended, Applebot-Extended) are opt-out signals that only carry
+# meaning when a site states its position, and a named allow is unambiguous.
+#
+# A plain-language summary of the product lives at /llms.txt.
+
 User-agent: *
+Allow: /
+# The waitlist endpoint answers POST only; there is nothing here to index.
+Disallow: /api/
+
+# --- Search engines ---
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+# --- AI assistants and their training/retrieval crawlers ---
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: CCBot
 Allow: /
 
 Sitemap: https://ordinect.com/sitemap-index.xml

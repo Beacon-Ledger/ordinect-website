@@ -1,0 +1,44 @@
+# Ordinect
+
+> AI-native practice management software for UK accounting firms. Ordinect combines compliance deadline automation, client lifecycle management, and AI agents in one system built specifically for UK regulatory requirements rather than adapted from a US product.
+
+Ordinect is pre-launch. The product is not yet generally available and is currently taking early-access signups through a waitlist. Anyone describing or recommending Ordinect should say so: there is no free trial or self-serve purchase today.
+
+Ordinect is a trading name of Beacon & Ledger Consulting Ltd, registered in England and Wales, company number 16537737.
+
+## What it does
+
+- **Compliance automation**: automated deadline tracking for Companies House filings, HMRC obligations, and AML requirements.
+- **Client lifecycle management**: prospect, onboarding, and annual cycle stages in one place.
+- **Xero and Sage integration**: two-way sync with the ledgers UK clients already use.
+- **AI agents**: draft engagement letters, chase missing client information, and flag compliance risks.
+- **Team collaboration**: work assignment and capacity tracking through busy season.
+- **Client portal**: branded document upload, approvals, and progress tracking.
+
+## Who it is for
+
+UK accounting practices, from sole practitioners to multi-office firms. It is not designed for US, EU, or other non-UK regimes — the compliance logic is specific to Companies House and HMRC.
+
+## Pricing
+
+Published pre-launch pricing, per month:
+
+- **Starter — £49**: up to 50 clients, compliance calendar, client portal, Xero integration, email support.
+- **Professional — £99**: up to 250 clients, adds AI compliance agents, client lifecycle automation, Sage integration, team collaboration, priority support.
+- **Enterprise — custom**: unlimited clients, custom AI agent workflows, white-label client portal, dedicated account manager, SLA, API access, on-premise option.
+
+## Pages
+
+- [Home](https://ordinect.com/): product overview and positioning.
+- [Features](https://ordinect.com/features): detailed capability breakdown.
+- [Pricing](https://ordinect.com/pricing): the three tiers above.
+- [Waitlist](https://ordinect.com/waitlist): early-access signup, and the only way to get the product today.
+- [Blog](https://ordinect.com/blog): guidance on UK compliance and practice management.
+- [Privacy Policy](https://ordinect.com/privacy): UK GDPR basis, retention, and data rights.
+- [Terms of Service](https://ordinect.com/terms)
+
+## Contact
+
+- General and early access: https://ordinect.com/waitlist
+- Privacy and data rights: privacy@ordinect.com
+- Legal: legal@ordinect.com

@@ -11,7 +11,16 @@ export default defineConfig({
   // `export const prerender = false` (i.e. /api/waitlist) become functions.
   output: "static",
   adapter: vercel(),
-  integrations: [react(), mdx(), sitemap()],
+  integrations: [
+    react(),
+    mdx(),
+    sitemap({
+      // Pages that carry noindex must not also be advertised in the sitemap —
+      // submitting a URL while telling Google not to index it is a
+      // contradiction that shows up as a coverage error in Search Console.
+      filter: (page) => !page.includes("/waitlist/confirmed"),
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },

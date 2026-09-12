@@ -1,0 +1,126 @@
+---
+import { SITE, PRICING_TIERS } from "@/consts";
+
+interface Props {
+  /** Adds the SoftwareApplication node. Only for pages that are about the
+      product itself — repeating it site-wide adds noise, not signal. */
+  product?: boolean;
+}
+
+const { product = false } = Astro.props;
+
+const organization = {
+  "@type": "Organization",
+  "@id": `${SITE.url}/#organization`,
+  name: "Ordinect",
+  legalName: "Beacon & Ledger Consulting Ltd",
+  url: SITE.url,
+  logo: `${SITE.url}/apple-touch-icon.png`,
+  description: SITE.description,
+  // Companies House registration, so the entity is verifiable rather than
+  // just asserted.
+  identifier: {
+    "@type": "PropertyValue",
+    name: "Company number",
+    value: "16537737",
+  },
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: "GB",
+  },
+  areaServed: {
+    "@type": "Country",
+    name: "United Kingdom",
+  },
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      contactType: "privacy",
+      email: "privacy@ordinect.com",
+      areaServed: "GB",
+    },
+    {
+      "@type": "ContactPoint",
+      contactType: "legal",
+      email: "legal@ordinect.com",
+      areaServed: "GB",
+    },
+  ],
+};
+
+const website = {
+  "@type": "WebSite",
+  "@id": `${SITE.url}/#website`,
+  url: SITE.url,
+  name: SITE.name,
+  description: SITE.description,
+  publisher: { "@id": `${SITE.url}/#organization` },
+  inLanguage: "en-GB",
+};
+
+// Prices come straight from PRICING_TIERS so the markup can never drift from
+// what the pricing table renders. "Custom" has no numeric price, so Enterprise
+// is described without an amount rather than with a made-up one.
+const offers = PRICING_TIERS.map((tier) => {
+  const numeric = tier.price.replace(/[^0-9.]/g, "");
+  return {
+    "@type": "Offer",
+    name: tier.name,
+    description: tier.description,
+    ...(numeric
+      ? {
+          price: numeric,
+          priceCurrency: "GBP",
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            price: numeric,
+            priceCurrency: "GBP",
+            unitText: "MONTH",
+            billingDuration: 1,
+            billingIncrement: 1,
+          },
+        }
+      : {}),
+    // Pre-launch: there is a waitlist, not a checkout. Saying otherwise would
+    // be a lie the rich result repeats.
+    availability: "https://schema.org/PreOrder",
+    url: `${SITE.url}/waitlist`,
+  };
+});
+
+const softwareApplication = {
+  "@type": "SoftwareApplication",
+  "@id": `${SITE.url}/#software`,
+  name: "Ordinect",
+  applicationCategory: "BusinessApplication",
+  applicationSubCategory: "Accounting practice management",
+  operatingSystem: "Web",
+  url: SITE.url,
+  description: SITE.description,
+  publisher: { "@id": `${SITE.url}/#organization` },
+  inLanguage: "en-GB",
+  audience: {
+    "@type": "Audience",
+    audienceType: "UK accounting firms",
+    geographicArea: { "@type": "Country", name: "United Kingdom" },
+  },
+  featureList: [
+    "Companies House, HMRC and AML deadline tracking",
+    "Client lifecycle management",
+    "Xero and Sage two-way sync",
+    "AI compliance agents",
+    "Team collaboration and capacity tracking",
+    "Branded client portal",
+  ],
+  offers,
+};
+
+const graph = {
+  "@context": "https://schema.org",
+  "@graph": product
+    ? [organization, website, softwareApplication]
+    : [organization, website],
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(graph)} is:inline />

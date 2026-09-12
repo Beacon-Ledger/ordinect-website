@@ -24,15 +24,5 @@ const compare = defineCollection({
   }),
 });
 
-const resources = defineCollection({
-  type: "content",
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    pubDate: z.coerce.date(),
-    type: z.enum(["guide", "checklist", "template", "whitepaper"]),
-    ogImage: z.string().optional(),
-  }),
-});
 
-export const collections = { blog, compare, resources };
+export const collections = { blog, compare };
