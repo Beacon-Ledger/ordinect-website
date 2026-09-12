@@ -16,5 +16,11 @@ node_modules/
 # playwright artifacts
 .playwright-mcp/
 
-# vercel build output
+# vercel build output and project link
 .vercel/
+.vercel
+
+# Catch-all for env files, added by the Vercel CLI. The example file is the one
+# env file that belongs in the repo, so it is exempted back in.
+.env*
+!.env.example
