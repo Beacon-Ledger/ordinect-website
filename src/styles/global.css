@@ -1,54 +1,61 @@
 @import "tailwindcss";
-@import "@fontsource-variable/dm-sans";
-@import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource-variable/archivo";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+@import "@fontsource/ibm-plex-mono/700.css";
 @plugin "@tailwindcss/typography";
 
-/* Design System Color Tokens (copied verbatim from app globals.css) */
+/* Design tokens, mapped from ordinect-tokens.css in the "Ordinect Dashboard
+   Design Brief" Claude Design project (ink-green palette). The site keeps its
+   own token names so components don't change; the --ord-* source name is noted
+   where it isn't obvious. Every text colour clears 4.5:1 on white. */
 
 :root {
-  /* Core Colors — warm neutrals from the Figma design (Linear-meets-Stripe) */
-  --bg: #F7F7F6;
+  /* Neutrals */
+  --bg: #F2F4F3; /* canvas */
   --surface: #FFFFFF;
-  --raised: #F2F2F0;
-  --sunken: #F7F7F6;
+  --raised: #F7F9F8; /* subtle */
+  --sunken: #F2F4F3;
 
   /* Borders */
-  --border: #E4E4E0;
-  --border-light: #EFEFED;
-  --border-focus: #1A3CFF;
+  --border: #E3E7E6;
+  --border-light: #EEF1F0; /* divider */
+  --border-focus: #2F9E7F;
 
-  /* Text */
-  --text: #1A1A18;
-  --text-sec: #6B6B65;
-  --text-muted: #A0A09A;
+  /* Text — #66726E is the lightest colour allowed to carry text */
+  --text: #101418;
+  --text-sec: #5E6B67;
+  --text-muted: #66726E;
 
-  /* Brand — blue accent (Figma original) */
-  --primary: #1A1A18;
-  --accent: #1A3CFF;
-  --accent-hover: #1530CC;
-  --accent-soft: #EEF1FF;
-  --accent-border: #C7CFFE;
+  /* Brand — primary green drives buttons and links; the brighter mark green
+     is for the logo "o" and focus rings only (3.3:1, never text) */
+  --primary: #0E1E1A; /* ink */
+  --accent: #124C42;
+  --accent-hover: #0C3830;
+  --accent-soft: #E7EFEC;
+  --accent-border: #D3E3DC;
+  --mark: #2F9E7F;
 
-  /* Status Colors — Figma tints */
-  --success: #16A34A;
-  --success-soft: #DCFCE7;
-  --warning: #D97706;
-  --warning-soft: #FEF3C7;
-  --danger: #DC2626;
-  --danger-soft: #FEE2E2;
-  --info: #3B82F6;
-  --info-soft: #EFF6FF;
-  --gold: #CA8A04;
-  --gold-soft: #FEFCE8;
+  /* Status — text-safe on white and on their tints */
+  --success: #1F7A52;
+  --success-soft: #E7EFEC;
+  --warning: #8A5E0F; /* amber text; bright #C08415 is for bars and dots only */
+  --warning-soft: #FBF2E2;
+  --danger: #B4341F;
+  --danger-soft: #FBECE9;
+  --info: #124C42;
+  --info-soft: #E7EFEC;
+  --gold: #8F4E26; /* terracotta deep */
+  --gold-soft: #F8EDE5;
 
-  /* Spacing & Radius */
+  /* Spacing & Radius — 10px cards, 8px controls, 6px chips */
   --radius: 0.625rem;
 
-  /* Fonts */
-  --font-sans: "DM Sans Variable", "DM Sans", -apple-system, BlinkMacSystemFont,
-    "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace,
-    "Cascadia Code", "Fira Code", monospace;
+  /* Fonts — Archivo for language, IBM Plex Mono for figures */
+  --font-sans: "Archivo Variable", Archivo, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Code", monospace;
 }
 
 /* Tailwind Theme Configuration */
@@ -78,7 +85,8 @@
   --color-info-soft: var(--info-soft);
   --color-gold: var(--gold);
   --color-gold-soft: var(--gold-soft);
-  --color-ring: var(--accent);
+  --color-mark: var(--mark);
+  --color-ring: var(--mark);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
