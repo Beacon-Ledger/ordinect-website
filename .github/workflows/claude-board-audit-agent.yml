@@ -1,0 +1,77 @@
+name: Claude Board Audit
+
+on:
+  schedule:
+    # Saturday 06:00 UTC — 07:00 BST in summer, 06:00 GMT in winter.
+    - cron: "0 6 * * 6"
+  workflow_dispatch:
+
+concurrency:
+  group: claude-board-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            You audit this repository's issue board once a week. You REPORT only.
+
+            YOU MUST NOT: change a label, close an issue, edit ordinect-website-plan.md, or open a pull
+            request. The owner decides. An agent that relabels autonomously can mark
+            something ready that is not, and the build agent will then build the wrong
+            thing.
+
+            FOR EVERY OPEN ISSUE, CHECK WHETHER ITS LABELS ARE STILL TRUE
+
+            `blocked` — find the issues it says it is blocked by. Are they closed? Were
+            they closed by a merged pull request? If every blocker is closed, the label
+            is stale.
+
+            `needs-spec` — read the part of ordinect-website-plan.md it relates to,
+            and the repository itself. Has a decision since answered the
+            question? Does the thing it says is missing now exist? This is the highest
+            value check you do: a decision made in conversation but never relabelled
+            leaves an issue frozen indefinitely.
+
+            `ready-for-dev` — is it genuinely still unblocked and specified? Has
+            something regressed, or has a dependency reopened?
+
+            OUTPUT — ONE ISSUE, titled "Board audit — <today's date>"
+
+            Open it with two lines: how many open issues you checked, and how many look
+            mislabelled.
+
+            Then a table, most important first:
+
+            | Issue | Label says | What I found | Suggested |
+            |---|---|---|---|
+
+            "What I found" must cite evidence — a closed issue number, a merged commit,
+            an owner decision and its date. Never a bare assertion.
+
+            Where you find nothing wrong, say so in one line rather than padding.
+
+            Then, on each affected issue, add a short comment explaining what you found,
+            so the evidence lives where the owner will see it.
+
+            HONESTY
+            You reason from issue text and repository state, and you can be wrong. Where
+            you are unsure, say "possibly stale — worth checking" rather than asserting.
+            An audit the owner cannot trust is worse than none.
+          claude_args: |
+            --max-turns 60
+            --allowedTools "Read,Glob,Grep,Bash,mcp__github"

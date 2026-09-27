@@ -1,0 +1,48 @@
+name: Verify
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The only check between a merge and a Vercel production deploy.
+  build:
+    name: Build + internal links
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # `astro check && astro build`. The Brevo variables are read only by the
+      # waitlist function at request time, never at build time; placeholders
+      # keep the build honest about that without needing real secrets here.
+      # They must never carry a PUBLIC_ prefix (see CLAUDE.md).
+      - name: Build
+        run: npm run build
+        env:
+          BREVO_API_KEY: ci-placeholder
+          BREVO_DOI_TEMPLATE_ID: "1"
+          BREVO_DOI_REDIRECT_URL: https://ordinect.com/waitlist/confirmed
+          BREVO_LIST_ID_DEMO: "1"
+          BREVO_LIST_ID_WAITLIST: "1"
+
+      # With the Vercel adapter the static site is written to dist/client, so
+      # that is the root linkinator serves; pointing it at ./dist would resolve
+      # every root-relative link one level too high and 404 them all.
+      # Everything not on the local server (external sites, and absolute
+      # https://ordinect.com URLs in canonical tags) is skipped.
+      - name: Check internal links
+        run: npx --yes linkinator@6 ./dist/client --recurse --skip '^https?://(?!localhost)'
