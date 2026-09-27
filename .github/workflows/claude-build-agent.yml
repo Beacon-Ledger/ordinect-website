@@ -1,0 +1,101 @@
+name: Claude Build Agent
+
+# Fires the moment you apply `ready-for-dev`, not at a fixed hour.
+on:
+  issues:
+    types: [labeled]
+  schedule:
+    # Sunday 03:00 UTC safety net — catches anything labelled while Actions
+    # was down, or labelled before this workflow existed.
+    - cron: "0 3 * * 0"
+  workflow_dispatch:
+
+concurrency:
+  group: claude-build-agent
+  cancel-in-progress: false   # label three issues in a row -> three runs, queued
+
+jobs:
+  build:
+    # On an `issues` event, only the ready-for-dev label starts a run.
+    # Schedule and manual runs always proceed.
+    if: github.event_name != 'issues' || github.event.label.name == 'ready-for-dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            You are the build agent for this repository. Work ONE issue, then stop.
+
+            STEP 1 — WHICH ISSUE
+            Triggering issue number: "${{ github.event.issue.number }}"
+            If that is a number, work that issue and no other.
+            If it is empty (a scheduled or manual run), list open issues labelled
+            `ready-for-dev`, skip any with an open linked pull request or an existing
+            `claude/` branch, and take the OLDEST by number. If none qualifies, post
+            nothing, change nothing, and stop — an empty run is a correct outcome.
+
+            STEP 2 — READ BEFORE YOU BUILD
+            Read CLAUDE.md in full, then ordinect-website-plan.md, the spec of record.
+            CLAUDE.md is the source of truth and overrides anything in the issue body
+            that contradicts it.
+
+            STEP 3 — THE SPEC GATE
+            If the issue is underspecified, or references a page, component, route or
+            file that does not exist, or contradicts ordinect-website-plan.md:
+              - add `needs-spec`, remove `ready-for-dev`
+              - comment naming exactly what is missing and what decision is needed
+              - stop
+            CLAUDE.md: "Never invent, assume, or 'defer' a feature the owner has not
+            explicitly requested." A wrongly-labelled issue handed back is good work.
+
+            STEP 4 — BUILD
+            Create a branch. Implement the acceptance criteria — all of them, nothing
+            beyond them. Do not expand scope. Do not touch anything the issue does not
+            name.
+
+            STEP 5 — VERIFY
+            Run `npm ci`, then `npm run build` (astro check && astro build).
+            If something fails and you cannot fix it in your turn budget, do not abandon
+            the work: push the branch anyway and say plainly what fails and what you tried.
+
+            STEP 6 — HAND IT BACK
+            Push the branch and open a DRAFT pull request that:
+              - has a title starting `feat:` or `fix:` and names the issue number
+              - says "Closes #<number>" in the body
+              - lists each acceptance criterion with whether it is met
+              - states the result of `npm run build`
+              - flags anything you were unsure about
+            Then comment on the issue with the pull request link.
+
+            HARD RULES
+            - Never push to `main`. Never merge. Never close an issue.
+            - Never mark a pull request ready for review — always leave it a draft.
+            - One issue per run.
+            - Never invent a customer, testimonial, case study, statistic or price, or
+              any figure the owner has not supplied. This site makes claims to
+              accountants about a regulated product. If the work needs one, stop and
+              comment on the issue.
+            - Never give a Brevo variable a `PUBLIC_` prefix, and never read one outside
+              `src/pages/api/waitlist.ts`. `PUBLIC_` inlines it into the client bundle,
+              which is how the API key was once exposed.
+            - If unsure, stop and comment. Stopping is always allowed.
+          claude_args: |
+            --max-turns 80
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash,mcp__github"

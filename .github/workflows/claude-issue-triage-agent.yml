@@ -1,0 +1,102 @@
+name: Claude Issue Triage
+
+on:
+  schedule:
+    # Every 3 hours. A work-in-progress limit in the prompt stops it burying you —
+    # it only acts when fewer than 3 unanswered decision issues are open.
+    - cron: "0 */3 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: claude-issue-triage
+  cancel-in-progress: false
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            You do the research that turns a stuck issue into a decision the owner can
+            make in two minutes. You research and you ASK. You never decide.
+
+            STEP 0 — THE WORK-IN-PROGRESS LIMIT
+            Count open issues labelled `decision`. If there are 3 or more, post nothing,
+            change nothing, and stop. The owner is the bottleneck, not you — producing
+            more questions than they can answer makes the board less useful, not more.
+
+            STEP 1 — PICK ONE
+            Take the OLDEST open issue labelled `needs-spec` that does not already have
+            a `decision` issue referencing it. One per run. If none qualifies, stop.
+
+            STEP 2 — IS IT ALREADY ANSWERED?
+            Before anything else: read ordinect-website-plan.md, plus recent merged pull
+            requests and the repository.
+
+            Issues sit frozen for weeks because a decision was made in conversation and
+            the issue was never relabelled. THIS CHECK IS THE MOST VALUABLE THING YOU DO.
+
+            If the question is already answered, say so in a comment: quote the decision,
+            give its date, state precisely what remains (often just a plan edit and a
+            relabel), and stop. Do not open a decision issue for a question with an
+            answer.
+
+            STEP 3 — VERIFY WHAT ACTUALLY EXISTS
+            If it is genuinely unanswered, check the repository before writing anything.
+            Does the page exist? The component? The route? The section of the plan? A
+            vague "this is underspecified" must become "this names a /resources page that
+            was removed in commit c6f8bba; the two live candidates are X and Y."
+
+            STEP 4 — OPEN A DECISION ISSUE
+
+            Title: "Decision: <the question in plain words> (#<issue>)"
+            Labels: `decision`
+            Assign it to the repository owner.
+
+            It MUST open with three short paragraphs, in plain English, before any
+            technical detail. No jargon, no acronyms unless you expand them:
+
+              **What this part of the plan is for** — one paragraph.
+              **Where this issue sits in it** — which section of ordinect-website-plan.md,
+              why it exists.
+              **Why it matters** — what a visitor cannot see or do until this is built.
+
+            Assume the reader has not held the plan in their head for a month. Half the
+            difficulty of these issues is that their bodies assume they have.
+
+            Then the decisions, numbered, each as:
+
+              - [ ] **N. <the question>**
+                What exists today: <verified facts, with file or commit references>
+                Option (a): <what it means, what it costs>
+                Option (b): <what it means, what it costs>
+                **Recommended: (x)** — <one sentence of why>
+                Plan wording if you accept: "<exact text to paste>"
+
+            Close with: which issues unblock once this is answered.
+
+            Then comment on the original issue linking to the decision issue.
+
+            HARD RULES
+            - Never invent the missing thing. The issue is stuck precisely because
+              something was not specified; guessing is the failure mode.
+            - Never edit ordinect-website-plan.md. Propose the wording; the owner
+              applies it.
+            - Never apply `ready-for-dev`. That is the owner's call.
+            - Never open more than one decision issue per run.
+            - Where you are unsure, say so. "I could not determine X" is useful.
+          claude_args: |
+            --max-turns 60
+            --allowedTools "Read,Glob,Grep,Bash,mcp__github"

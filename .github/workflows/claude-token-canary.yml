@@ -1,0 +1,60 @@
+name: Claude Token Canary
+
+on:
+  schedule:
+    # Sunday 09:00 UTC.
+    - cron: "0 9 * * 0"
+  workflow_dispatch:
+
+jobs:
+  canary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+      id-token: write
+    steps:
+      # The whole test: can we still authenticate and get a reply?
+      - id: ping
+        continue-on-error: true
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: "Reply with exactly: OK. Do nothing else. Use no tools."
+          claude_args: "--max-turns 1"
+
+      - name: Raise an issue if the token is dead
+        if: steps.ping.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          # Don't stack duplicates week after week.
+          if gh issue list --state open --search "Claude token check failed in:title" \
+               --json number --jq 'length' | grep -qv '^0$'; then
+            echo "An open token issue already exists — not raising another."
+            exit 0
+          fi
+          gh issue create \
+            --title "Claude token check failed — agents are down" \
+            --assignee "${{ github.repository_owner }}" \
+            --body "$(cat <<'BODY'
+          The weekly token check could not get a reply from Claude.
+
+          **What this means:** `CLAUDE_CODE_OAUTH_TOKEN` has most likely expired. While
+          it is dead, `@claude` will not respond, the build agent will not build, the
+          board audit will not run and issue triage will not run — all silently.
+
+          **To fix it:**
+
+          1. Run `claude setup-token` locally
+          2. Repo → Settings → Secrets and variables → Actions
+          3. Update `CLAUDE_CODE_OAUTH_TOKEN`
+          4. Actions → Claude Token Canary → Run workflow, to confirm
+          5. Close this issue
+
+          If the token is fine, check the failed run — it may be a transient outage or a
+          change to the action.
+          BODY
+          )"
