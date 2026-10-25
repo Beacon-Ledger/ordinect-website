@@ -68,13 +68,21 @@ website/
         ├── pricing.astro               # /pricing
         ├── about.astro                 # /about
         ├── waitlist.astro              # /waitlist  (primary conversion page)
+        ├── waitlist/confirmed.astro    # /waitlist/confirmed  (noindex)
         ├── resources.astro             # /resources (lead-magnet listing + gate)
+        ├── contact.astro               # /contact
         ├── privacy.astro               # /privacy
         ├── terms.astro                 # /terms
+        ├── cookies.astro               # /cookies  (consent preferences)
+        ├── dpa.astro                   # /dpa  (data processing addendum)
+        ├── accessibility.astro         # /accessibility  (WCAG 2.2 AA statement)
+        ├── security.astro              # /security  (responsible disclosure)
+        ├── changelog.astro             # /changelog (deferred; see Phase 3)
         ├── 404.astro                   # custom 404
         ├── blog/index.astro            # /blog
         ├── blog/[...slug].astro        # /blog/:slug  (renders blog collection)
-        └── compare/[...competitor].astro  # /compare/:competitor
+        ├── compare/[...competitor].astro  # /compare/:competitor
+        └── [...path].md.ts             # markdown twin for every public page
 ```
 
 ---
@@ -113,14 +121,98 @@ Tokens copied verbatim from `src/app/globals.css`:
 ### Analytics
 
 - New GA4 property for ordinect.com (separate from B&L's G-MKD80GW8T9)
-- Tracking snippet in `BaseLayout.astro`
-- Key events: waitlist_signup, resource_download, pricing_view
+- Tracking snippet in `BaseLayout.astro`, gated on consent (see Compliance & Consent below)
+- Key events: `waitlist_signup`, `resource_download`, `pricing_view`, `cta_click`,
+  `outbound_link`, and 25/50/75/100 scroll milestones on long pages
+- Consent-gated session replay via Microsoft Clarity (free, GDPR-friendly),
+  form inputs masked
+
+### Compliance & Consent
+
+The site collects email addresses, loads GA4, and may later load Clarity. Each
+of those sets non-essential cookies or ingests personal data, so a consent
+layer is required under the ICO's current UK GDPR enforcement line.
+
+- `ConsentBanner.astro` — lightweight, inline (not a modal), with equal visual
+  weight on **Accept all**, **Reject all** and **Preferences**. No non-essential
+  script runs before a decision is recorded.
+- Three categories: *Strictly Necessary* (always on), *Analytics* (default off),
+  *Marketing* (default off, reserved for later).
+- Decision stored in a first-party cookie, 12-month expiry.
+- `/cookies` — preferences page listing every cookie set and giving the visitor
+  a way to change their decision.
+- `/dpa` — data processing addendum template for firms that ask for one as
+  part of procurement; linked from `/terms` and `/privacy`.
 
 ### Deployment
 
 - Vercel (Astro native adapter)
 - Auto-deploy from GitHub on push to main
 - Domain: ordinect.com (confirm ownership + DNS setup)
+
+---
+
+## Non-functional Standards
+
+A marketing site is also a performance and accessibility promise. Firms that
+need the compliance product also notice when a vendor's own front door scores
+poorly on Core Web Vitals or fails the keyboard test.
+
+### Core Web Vitals targets
+
+| Metric | Target | Measured on |
+|---|---|---|
+| LCP | < 1.5 s | Mobile, 4G throttling |
+| INP | < 100 ms | Mobile, 4G throttling |
+| CLS | < 0.05 | Mobile, 4G throttling |
+| TTFB | < 500 ms | Vercel edge, UK region |
+
+Enforced through a Lighthouse CI step added to `verify.yml`. Thresholds:
+Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, SEO ≥ 95. A pull
+request that regresses any of these fails CI.
+
+### Accessibility — WCAG 2.2 AA
+
+- `axe-core` run in CI against the built pages; zero violations on `main`.
+- Keyboard-only navigation works end-to-end on every page.
+- Visible focus states on every interactive element.
+- Form errors announced to assistive tech (`aria-live` or equivalent).
+- Skip-to-content link at the top of every page.
+- `/accessibility` — public conformance statement, known issues, contact route.
+
+### UK locale signals
+
+Ordinect is UK-only; search engines must know that so UK buyers rank us
+correctly and we are not diluted by irrelevant global traffic.
+
+- `<html lang="en-GB">` (currently `en` — fix in Phase 2.5).
+- `hreflang="en-GB"` self-reference tag, even without alternates.
+- UK postal address in footer; Companies House number in footer linking to the
+  public register entry.
+- UK English spelling throughout content (organisation, specialise, programme).
+
+### Security disclosure
+
+- `/.well-known/security.txt` — contact, policy URL, expiry 12 months out.
+- `/security` — responsible disclosure policy page, linked from the footer.
+
+---
+
+## LLM & AI Retrievability
+
+`public/llms.txt` already lists the pages an AI assistant should consult.
+Beyond that, every retrieval-friendly page should also exist as plain markdown
+so an LLM can quote and cite it exactly, without parsing HTML scaffolding.
+
+- Every public page accessible at `[url].md` returning the same content as
+  clean markdown. Served by a prerendered endpoint; no analytics or navigation
+  chrome.
+- Each HTML page carries `<link rel="alternate" type="text/markdown" href="[url].md">`.
+- `public/llms-full.txt` — a concatenated markdown of all key pages, built at
+  build time, suitable for a single-shot LLM context load.
+- Content format: every major page opens with a one-paragraph TL;DR that
+  stands alone as an answer. FAQ sections written as Question → Answer pairs
+  where each answer is a complete sentence that can be quoted on its own.
 
 ---
 
@@ -171,15 +263,38 @@ Deliverables:
 - [ ] Service pages (accounting, advisory)
 - [ ] About page
 
-### Phase 3 — Growth (Ongoing)
-Iterate based on traffic and conversion data.
+### Phase 2.5 — Operational Foundations (Weeks 3-4)
+Make the live site compliant, performant, accessible and retrievable before
+driving traffic to it. Can run in parallel with Phase 2 content work.
 
-- [ ] Dynamic OG images per page type
-- [ ] Additional compare pages (Pixie, Senta, TaxCalc)
-- [ ] More blog posts (SEO-targeted)
-- [ ] More lead magnets
-- [ ] A/B test waitlist CTA copy
-- [ ] Testimonials / case studies (when we have clients)
+| Deliverable | Priority |
+|---|---|
+| Cookie consent banner + `/cookies` preferences page | P0 |
+| GA4 + Clarity loaded only after consent | P0 |
+| `<html lang="en-GB">` + hreflang + UK locale footer fields | P0 |
+| Lighthouse CI step in `verify.yml` with thresholds | P0 |
+| `axe-core` accessibility step in `verify.yml` | P0 |
+| `/accessibility` conformance statement page | P1 |
+| `/dpa` data processing addendum page | P1 |
+| `/contact` page (email, response-time expectation, Companies House number) | P1 |
+| `/.well-known/security.txt` + `/security` policy page | P1 |
+| Markdown twins: every public page available at `[url].md` | P1 |
+| `public/llms-full.txt` generated at build | P2 |
+| Internal-linking audit (every page carries primary + secondary CTA, no orphans) | P2 |
+
+### Phase 3 — Growth (Ongoing)
+Iterate based on traffic and conversion data. Each bullet becomes its own
+`ready-for-dev` issue when triggered — none of these ship on launch day.
+
+- [ ] Dynamic OG images per page type (serverless `@vercel/og` route)
+- [ ] Additional compare pages: `/compare/pixie`, `/compare/senta`, `/compare/taxcalc`
+- [ ] More blog posts (SEO-targeted; brief maintained in a backlog issue)
+- [ ] More lead magnets published to `/resources`
+- [ ] Edge-based A/B testing (Vercel Edge Config) — first test: home hero
+      headline variants, tracked through the GA4 custom-event layer
+- [ ] `/changelog` goes live once there is real product progress to report
+- [ ] Testimonials / case studies — only when real firms give consent; placeholders
+      forbidden per CLAUDE.md
 
 ---
 
