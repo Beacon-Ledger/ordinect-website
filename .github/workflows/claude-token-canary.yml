@@ -28,6 +28,10 @@ jobs:
         if: steps.ping.outcome == 'failure'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # This job has no checkout, so gh cannot infer the repo from a git
+          # remote. Without this, every gh call here dies on "not a git
+          # repository" and the alarm never reaches the owner.
+          GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
           # Don't stack duplicates week after week.
@@ -36,25 +40,32 @@ jobs:
             echo "An open token issue already exists — not raising another."
             exit 0
           fi
-          gh issue create \
-            --title "Claude token check failed — agents are down" \
-            --assignee "${{ github.repository_owner }}" \
-            --body "$(cat <<'BODY'
+          # The body is dedented on the way out: a YAML block keeps the leading
+          # ten spaces, and GitHub would render the whole thing as a code block.
+          sed 's/^          //' > /tmp/canary-body.md <<'BODY'
           The weekly token check could not get a reply from Claude.
 
-          **What this means:** `CLAUDE_CODE_OAUTH_TOKEN` has most likely expired. While
-          it is dead, `@claude` will not respond, the build agent will not build, the
-          board audit will not run and issue triage will not run — all silently.
+          **What this means:** no working credential is reaching this repo, so
+          `@claude` will not respond, the build agent will not build, the board audit
+          will not run and issue triage will not run — all silently. Either
+          `CLAUDE_CODE_OAUTH_TOKEN` is missing or it has expired.
 
           **To fix it:**
 
           1. Run `claude setup-token` locally
           2. Repo → Settings → Secrets and variables → Actions
-          3. Update `CLAUDE_CODE_OAUTH_TOKEN`
+          3. Add or update `CLAUDE_CODE_OAUTH_TOKEN`
           4. Actions → Claude Token Canary → Run workflow, to confirm
           5. Close this issue
 
           If the token is fine, check the failed run — it may be a transient outage or a
           change to the action.
           BODY
-          )"
+          issue_url="$(gh issue create \
+            --title "Claude token check failed — agents are down" \
+            --body-file /tmp/canary-body.md)"
+          echo "Raised $issue_url"
+          # Assignment is a convenience, never a gate: if it fails the issue still
+          # stands and the owner still sees it. The alarm must not die here.
+          gh issue edit "$issue_url" --add-assignee Femstar08 \
+            || echo "Could not assign the issue — it is still open and visible."
