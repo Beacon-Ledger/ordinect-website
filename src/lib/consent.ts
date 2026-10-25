@@ -49,6 +49,16 @@ export function setConsent(partial: Partial<ConsentState>): void {
     `${COOKIE_NAME}=${encodeURIComponent(JSON.stringify(next))}` +
     `; Path=/; Max-Age=${MAX_AGE_SECONDS}; SameSite=Lax${secure}`;
   window.dispatchEvent(new CustomEvent(EVENT_NAME, { detail: next }));
+
+  // If a category went from on → off, scripts loaded earlier in this page view
+  // (GA4, Clarity) cannot be fully torn down by their client APIs. A silent
+  // reload is the only honest way to make the revoke immediate.
+  const revoked =
+    (current?.analytics === true && next.analytics === false) ||
+    (current?.marketing === true && next.marketing === false);
+  if (revoked && typeof location !== "undefined") {
+    location.reload();
+  }
 }
 
 export function onConsentChange(

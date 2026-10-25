@@ -1,0 +1,299 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/Section.astro";
+import ConsentToggles from "@/components/ConsentToggles.astro";
+
+const updatedDate = "25 October 2026";
+---
+
+<BaseLayout
+  title="Cookies"
+  description="The cookies ordinect.com sets, what each is for, and how to change your consent choice."
+>
+  <Section narrow>
+    <h1 class="text-3xl font-bold tracking-tight" style="color: var(--text);">Cookies</h1>
+    <p class="mt-2 text-sm" style="color: var(--text-muted);">Last updated {updatedDate}</p>
+
+    <p class="mt-6 text-base leading-relaxed" style="color: var(--text-sec);">
+      Ordinect.com uses one strictly necessary cookie to remember your consent
+      choice, plus optional analytics cookies that only load after you accept
+      them. This page lists every cookie we set, explains what each is for, and
+      lets you change your choice at any time.
+    </p>
+
+    <!-- Your current choice -->
+    <div class="mt-12 space-y-6">
+      <h2 class="text-lg font-semibold" style="color: var(--text);">Your current choice</h2>
+
+      <div
+        id="cookies-current-state"
+        class="rounded-lg border p-5 text-sm"
+        style="background-color: var(--raised); border-color: var(--border); color: var(--text-sec);"
+      >
+        <!-- Populated by the script at the bottom of the page. Falls back to
+             the "No decision yet" copy for visitors without JavaScript. -->
+        <p data-state="unset">
+          <strong style="color: var(--text);">No decision yet.</strong>
+          Defaults apply: analytics off, marketing off. Use the toggles below to
+          choose.
+        </p>
+      </div>
+
+      <div
+        class="rounded-lg border p-6"
+        style="background-color: var(--surface); border-color: var(--border);"
+      >
+        <ConsentToggles prefix="cookies-page" showNecessary={false} />
+      </div>
+    </div>
+
+    <!-- Full cookie list -->
+    <div class="mt-12 space-y-4">
+      <h2 class="text-lg font-semibold" style="color: var(--text);">The full cookie list</h2>
+      <p class="text-sm leading-relaxed" style="color: var(--text-sec);">
+        These are the only cookies ordinect.com is permitted to set. Nothing
+        else runs on this site.
+      </p>
+
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse text-left text-sm" style="color: var(--text-sec);">
+          <thead>
+            <tr class="border-b" style="border-color: var(--border);">
+              <th class="py-3 pr-4 font-semibold" style="color: var(--text);">Cookie</th>
+              <th class="py-3 pr-4 font-semibold" style="color: var(--text);">Category</th>
+              <th class="py-3 pr-4 font-semibold" style="color: var(--text);">Purpose</th>
+              <th class="py-3 pr-4 font-semibold" style="color: var(--text);">Expiry</th>
+              <th class="py-3 font-semibold" style="color: var(--text);">Set by</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-b" style="border-color: var(--border-light);">
+              <td class="py-3 pr-4 font-mono text-xs" style="color: var(--text);">ordinect_consent</td>
+              <td class="py-3 pr-4">Necessary</td>
+              <td class="py-3 pr-4">Remembers your consent choice so the banner does not re-appear.</td>
+              <td class="py-3 pr-4">12 months</td>
+              <td class="py-3">Ordinect (first-party)</td>
+            </tr>
+            <tr class="border-b" style="border-color: var(--border-light);">
+              <td class="py-3 pr-4 font-mono text-xs" style="color: var(--text);">_ga</td>
+              <td class="py-3 pr-4">Analytics</td>
+              <td class="py-3 pr-4">Google Analytics 4 anonymous visitor identifier for aggregate traffic reporting.</td>
+              <td class="py-3 pr-4">2 years</td>
+              <td class="py-3">
+                <a
+                  href="https://policies.google.com/privacy"
+                  class="underline"
+                  style="color: var(--accent);"
+                  rel="noopener"
+                  target="_blank"
+                >Google</a>
+              </td>
+            </tr>
+            <tr class="border-b" style="border-color: var(--border-light);">
+              <td class="py-3 pr-4 font-mono text-xs" style="color: var(--text);">_ga_&lt;ID&gt;</td>
+              <td class="py-3 pr-4">Analytics</td>
+              <td class="py-3 pr-4">Google Analytics 4 session state (one per measurement ID).</td>
+              <td class="py-3 pr-4">2 years</td>
+              <td class="py-3">
+                <a
+                  href="https://policies.google.com/privacy"
+                  class="underline"
+                  style="color: var(--accent);"
+                  rel="noopener"
+                  target="_blank"
+                >Google</a>
+              </td>
+            </tr>
+            <tr class="border-b" style="border-color: var(--border-light);">
+              <td class="py-3 pr-4 font-mono text-xs" style="color: var(--text);">_clck</td>
+              <td class="py-3 pr-4">Analytics</td>
+              <td class="py-3 pr-4">Microsoft Clarity anonymous user ID for session grouping.</td>
+              <td class="py-3 pr-4">1 year</td>
+              <td class="py-3">
+                <a
+                  href="https://learn.microsoft.com/en-us/clarity/setup-and-installation/cookie-list"
+                  class="underline"
+                  style="color: var(--accent);"
+                  rel="noopener"
+                  target="_blank"
+                >Microsoft</a>
+              </td>
+            </tr>
+            <tr class="border-b" style="border-color: var(--border-light);">
+              <td class="py-3 pr-4 font-mono text-xs" style="color: var(--text);">_clsk</td>
+              <td class="py-3 pr-4">Analytics</td>
+              <td class="py-3 pr-4">Microsoft Clarity session recording ID.</td>
+              <td class="py-3 pr-4">1 day</td>
+              <td class="py-3">
+                <a
+                  href="https://learn.microsoft.com/en-us/clarity/setup-and-installation/cookie-list"
+                  class="underline"
+                  style="color: var(--accent);"
+                  rel="noopener"
+                  target="_blank"
+                >Microsoft</a>
+              </td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 font-mono text-xs" style="color: var(--text);">MR, SM, MUID, ANONCHK</td>
+              <td class="py-3 pr-4">Analytics</td>
+              <td class="py-3 pr-4">Microsoft Clarity session infrastructure. Form inputs are masked by default.</td>
+              <td class="py-3 pr-4">Up to 1 year</td>
+              <td class="py-3">
+                <a
+                  href="https://learn.microsoft.com/en-us/clarity/setup-and-installation/cookie-list"
+                  class="underline"
+                  style="color: var(--accent);"
+                  rel="noopener"
+                  target="_blank"
+                >Microsoft</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="text-xs leading-relaxed" style="color: var(--text-muted);">
+        Brevo (our email provider) is used server-side when you submit the
+        waitlist form. It does not set any cookie in your browser.
+      </p>
+    </div>
+
+    <!-- How we use each category -->
+    <div class="mt-12 space-y-6">
+      <h2 class="text-lg font-semibold" style="color: var(--text);">How we use each category</h2>
+
+      <div class="space-y-4 text-sm leading-relaxed" style="color: var(--text-sec);">
+        <div>
+          <h3 class="font-semibold" style="color: var(--text);">Strictly necessary</h3>
+          <p class="mt-2">
+            Required for the site to work and to remember your consent choice.
+            Cannot be refused. Lawful basis: our legitimate interest in
+            operating the site under Article 6(1)(f) UK GDPR.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold" style="color: var(--text);">Analytics</h3>
+          <p class="mt-2">
+            Refused by default. Loads only after you accept. Used to understand
+            how visitors move through the site in aggregate — not to identify
+            individual visitors. Lawful basis: your consent under Article 6(1)(a)
+            UK GDPR and Regulation 6 of the Privacy and Electronic Communications
+            Regulations 2003.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold" style="color: var(--text);">Marketing</h3>
+          <p class="mt-2">
+            Refused by default. No script on this site currently uses marketing
+            cookies — the category exists so the choice is already in your
+            hands if that changes.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Browser-level revoke -->
+    <div class="mt-12 space-y-4">
+      <h2 class="text-lg font-semibold" style="color: var(--text);">How to clear cookies in your browser</h2>
+      <p class="text-sm leading-relaxed" style="color: var(--text-sec);">
+        You can also clear or block cookies at the browser level — this
+        overrides whatever choice is saved on ordinect.com.
+      </p>
+      <ul class="list-disc space-y-2 pl-6 text-sm" style="color: var(--text-sec);">
+        <li>
+          <a
+            href="https://support.google.com/chrome/answer/95647"
+            class="underline"
+            style="color: var(--accent);"
+            rel="noopener"
+            target="_blank"
+          >Chrome</a>
+        </li>
+        <li>
+          <a
+            href="https://support.mozilla.org/en-US/kb/clear-cookies-and-site-data-firefox"
+            class="underline"
+            style="color: var(--accent);"
+            rel="noopener"
+            target="_blank"
+          >Firefox</a>
+        </li>
+        <li>
+          <a
+            href="https://support.apple.com/en-gb/guide/safari/sfri11471/mac"
+            class="underline"
+            style="color: var(--accent);"
+            rel="noopener"
+            target="_blank"
+          >Safari</a>
+        </li>
+        <li>
+          <a
+            href="https://support.microsoft.com/en-gb/microsoft-edge/view-cookies-in-microsoft-edge-a7d95376-f2cd-8e4a-25dc-1de753474879"
+            class="underline"
+            style="color: var(--accent);"
+            rel="noopener"
+            target="_blank"
+          >Edge</a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- ICO complaint route -->
+    <div class="mt-12 space-y-4">
+      <h2 class="text-lg font-semibold" style="color: var(--text);">If you are not satisfied</h2>
+      <p class="text-sm leading-relaxed" style="color: var(--text-sec);">
+        You can complain to the UK Information Commissioner's Office (ICO)
+        about how we use cookies on this site. You do not need to contact us
+        first, though we would prefer the chance to put something right if
+        anything is wrong.
+      </p>
+      <p class="text-sm leading-relaxed" style="color: var(--text-sec);">
+        File a concern at
+        <a
+          href="https://ico.org.uk/make-a-complaint/"
+          class="underline"
+          style="color: var(--accent);"
+          rel="noopener"
+          target="_blank"
+        >ico.org.uk/make-a-complaint</a>.
+      </p>
+    </div>
+  </Section>
+</BaseLayout>
+
+<script>
+  // Replaces the "No decision yet" paragraph with the real state once the
+  // page can read the cookie, and keeps it in sync if the choice changes.
+  import { getConsent, onConsentChange, type ConsentState } from "@/lib/consent";
+
+  const container = document.getElementById("cookies-current-state");
+  if (container) {
+    function render(state: ConsentState | null) {
+      if (!container) return;
+      if (!state) {
+        container.innerHTML =
+          '<p><strong style="color: var(--text);">No decision yet.</strong> ' +
+          'Defaults apply: analytics off, marketing off. Use the toggles below to choose.</p>';
+        return;
+      }
+      const analytics = state.analytics ? "on" : "off";
+      const marketing = state.marketing ? "on" : "off";
+      const when = new Date(state.ts).toLocaleDateString("en-GB", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      });
+      container.innerHTML =
+        `<p><strong style="color: var(--text);">Your current choice.</strong> ` +
+        `Analytics ${analytics}, marketing ${marketing}. Saved on ${when}. ` +
+        `Change it with the toggles below.</p>`;
+    }
+
+    render(getConsent());
+    onConsentChange(render);
+  }
+</script>

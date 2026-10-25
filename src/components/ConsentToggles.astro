@@ -1,0 +1,134 @@
+---
+// Reusable consent toggles — the fieldset + checkboxes + save button that the
+// visitor uses to decide which cookie categories are on. Mounted inside the
+// ConsentBanner (first-visit decision) and on /cookies (ongoing control).
+//
+// Reads and writes through src/lib/consent.ts, so both surfaces stay in sync
+// and setConsent handles reload-on-revoke uniformly.
+//
+// Props control three variants:
+//   - `prefix`: unique id prefix so two instances on one page don't collide.
+//     Required by /cookies, which also mounts the banner.
+//   - `showNecessary`: hide the always-on "Necessary" row on /cookies (where
+//     the full cookie table already shows it) and show it in the banner panel.
+//   - `onSaveHideBanner`: in the banner, Save should also close the banner.
+//     Elsewhere (on /cookies) it does not.
+
+interface Props {
+  prefix: string;
+  showNecessary?: boolean;
+  onSaveHideBanner?: boolean;
+}
+
+const { prefix, showNecessary = true, onSaveHideBanner = false } = Astro.props;
+
+const analyticsId = `${prefix}-analytics`;
+const marketingId = `${prefix}-marketing`;
+const saveId = `${prefix}-save`;
+const rootId = `${prefix}-root`;
+---
+
+<div
+  id={rootId}
+  data-consent-toggles
+  data-hide-banner-on-save={onSaveHideBanner ? "true" : "false"}
+  data-analytics-id={analyticsId}
+  data-marketing-id={marketingId}
+  data-save-id={saveId}
+>
+  <fieldset class="space-y-4">
+    <legend class="sr-only">Cookie categories</legend>
+
+    {
+      showNecessary && (
+        <label class="flex items-start gap-3 text-sm" style="color: var(--text);">
+          <input type="checkbox" checked disabled class="mt-1" />
+          <span>
+            <span class="font-medium">Strictly necessary</span>
+            <span class="block" style="color: var(--text-sec);">
+              Always on. Remembers your cookie choice.
+            </span>
+          </span>
+        </label>
+      )
+    }
+
+    <label class="flex items-start gap-3 text-sm" style="color: var(--text);">
+      <input type="checkbox" id={analyticsId} class="mt-1" />
+      <span>
+        <span class="font-medium">Analytics</span>
+        <span class="block" style="color: var(--text-sec);">
+          Helps us understand how the site is used.
+        </span>
+      </span>
+    </label>
+
+    <label class="flex items-start gap-3 text-sm" style="color: var(--text);">
+      <input type="checkbox" id={marketingId} class="mt-1" />
+      <span>
+        <span class="font-medium">Marketing</span>
+        <span class="block" style="color: var(--text-sec);">
+          Reserved for later. Nothing uses it yet.
+        </span>
+      </span>
+    </label>
+  </fieldset>
+
+  <button
+    type="button"
+    id={saveId}
+    class="mt-5 inline-flex items-center justify-center rounded-lg border px-5 py-2 text-sm font-medium transition-colors hover:bg-raised focus-visible:outline-2 focus-visible:outline-offset-2"
+    style="background-color: var(--surface); color: var(--text); border-color: var(--border); outline-color: var(--mark);"
+  >
+    Save preferences
+  </button>
+</div>
+
+<style>
+  [data-consent-toggles] input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--mark);
+    outline-offset: 2px;
+  }
+</style>
+
+<script>
+  import { getConsent, setConsent, onConsentChange } from "@/lib/consent";
+
+  // One IIFE per instance — the same component is mounted twice on /cookies
+  // (once in the banner, once in the page), so we initialise every element
+  // that carries data-consent-toggles.
+  function initToggles(root: HTMLElement) {
+    const analyticsId = root.dataset.analyticsId!;
+    const marketingId = root.dataset.marketingId!;
+    const saveId = root.dataset.saveId!;
+    const hideBannerOnSave = root.dataset.hideBannerOnSave === "true";
+
+    const analytics = document.getElementById(analyticsId) as HTMLInputElement | null;
+    const marketing = document.getElementById(marketingId) as HTMLInputElement | null;
+    const save = document.getElementById(saveId) as HTMLButtonElement | null;
+    if (!analytics || !marketing || !save) return;
+
+    // Sync checkboxes with the current cookie state on mount and on any
+    // change elsewhere (e.g. the banner was used on another instance).
+    function sync(state: ReturnType<typeof getConsent>) {
+      if (!analytics || !marketing) return;
+      analytics.checked = state?.analytics ?? false;
+      marketing.checked = state?.marketing ?? false;
+    }
+
+    sync(getConsent());
+    onConsentChange(sync);
+
+    save.addEventListener("click", () => {
+      setConsent({ analytics: analytics.checked, marketing: marketing.checked });
+      if (hideBannerOnSave) {
+        const banner = document.getElementById("consent-banner");
+        if (banner) banner.hidden = true;
+      }
+    });
+  }
+
+  document
+    .querySelectorAll<HTMLElement>("[data-consent-toggles]")
+    .forEach(initToggles);
+</script>
