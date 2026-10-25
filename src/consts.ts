@@ -30,6 +30,7 @@ export const FOOTER_LINKS = {
   legal: [
     { label: "Privacy Policy", href: "/privacy" },
     { label: "Terms of Service", href: "/terms" },
+    { label: "Cookies", href: "/cookies" },
   ],
 } as const;
 

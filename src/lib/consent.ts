@@ -58,3 +58,14 @@ export function onConsentChange(
   window.addEventListener(EVENT_NAME, handler);
   return () => window.removeEventListener(EVENT_NAME, handler);
 }
+
+// True when a category that was on has been switched off.
+export function isRevoke(
+  before: ConsentState | null,
+  after: ConsentState,
+): boolean {
+  return (
+    (before?.analytics === true && !after.analytics) ||
+    (before?.marketing === true && !after.marketing)
+  );
+}

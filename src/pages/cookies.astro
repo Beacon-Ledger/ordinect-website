@@ -1,0 +1,226 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/Section.astro";
+import ConsentToggles from "@/components/ConsentToggles.astro";
+
+const updatedDate = new Date("2026-10-25");
+const updated = updatedDate.toLocaleDateString("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+const links = {
+  google: "https://policies.google.com/privacy",
+  clarityTerms: "https://clarity.microsoft.com/terms",
+  msPrivacy: "https://privacy.microsoft.com/privacystatement",
+};
+
+const cookies = [
+  {
+    name: "ordinect_consent",
+    category: "Necessary",
+    purpose: "Remembers your consent choice so the banner doesn't re-appear",
+    expiry: "12 months",
+    setBy: "Ordinect (first-party)",
+    links: [],
+  },
+  {
+    name: "_ga",
+    category: "Analytics",
+    purpose: "Google Analytics 4 — anonymous visitor identifier for aggregate traffic reporting",
+    expiry: "2 years",
+    setBy: "Google",
+    links: [{ label: "Google Privacy & Terms", href: links.google }],
+  },
+  {
+    name: "_ga_<MEASUREMENT_ID>",
+    category: "Analytics",
+    purpose: "Google Analytics 4 — session state",
+    expiry: "2 years",
+    setBy: "Google",
+    links: [{ label: "Google Privacy & Terms", href: links.google }],
+  },
+  ...[
+    ["_clck", "Microsoft Clarity — anonymous user ID for session grouping", "1 year"],
+    ["_clsk", "Microsoft Clarity — session recording ID", "1 day"],
+    ["MR, SM, MUID, ANONCHK", "Microsoft Clarity — session infrastructure", "Varies, up to 1 year"],
+  ].map(([name, purpose, expiry]) => ({
+    name,
+    category: "Analytics",
+    purpose,
+    expiry,
+    setBy: "Microsoft",
+    links: [
+      { label: "Clarity Terms", href: links.clarityTerms },
+      { label: "Microsoft Privacy Statement", href: links.msPrivacy },
+    ],
+  })),
+];
+
+const browsers = [
+  { name: "Chrome", href: "https://support.google.com/chrome/answer/95647" },
+  { name: "Firefox", href: "https://support.mozilla.org/kb/clear-cookies-and-site-data-firefox" },
+  { name: "Safari", href: "https://support.apple.com/guide/safari/manage-cookies-and-website-data-sfri11471/mac" },
+  { name: "Edge", href: "https://support.microsoft.com/microsoft-edge/delete-cookies-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" },
+];
+---
+
+<BaseLayout title="Cookies" description="Every cookie ordinect.com sets, what it is for, and how to change your choice.">
+  <Section narrow>
+    <h1 class="text-3xl font-bold tracking-tight" style="color: var(--text);">Cookies</h1>
+    <p class="mt-2 text-sm" style="color: var(--text-muted);">Last updated {updated}</p>
+
+    <div class="mt-12 space-y-10 text-sm leading-relaxed" style="color: var(--text-sec);">
+      <section>
+        <p class="text-base" style="color: var(--text);">
+          This page lists every cookie ordinect.com can set and lets you change
+          your cookie choice at any time.
+        </p>
+      </section>
+
+      <section aria-labelledby="current-choice">
+        <h2 id="current-choice" class="text-lg font-semibold" style="color: var(--text);">Your current choice</h2>
+        <p id="cookies-status" class="mt-3" aria-live="polite">
+          No decision yet — defaults apply: analytics off, marketing off. Use
+          the toggles below to make a choice.
+        </p>
+        <div id="cookies-toggles" class="mt-5">
+          <ConsentToggles idPrefix="cookies" />
+        </div>
+        <noscript>
+          <p class="mt-3">The toggles need JavaScript. Without it, no analytics or marketing cookies are set.</p>
+        </noscript>
+      </section>
+
+      <section aria-labelledby="cookie-list">
+        <h2 id="cookie-list" class="text-lg font-semibold" style="color: var(--text);">Full cookie list</h2>
+        <div class="mt-4 overflow-x-auto rounded-lg border" style="border-color: var(--border);">
+          <table class="w-full min-w-[40rem] border-collapse text-left text-sm">
+            <caption class="sr-only">Cookies set by ordinect.com</caption>
+            <thead style="background-color: var(--surface);">
+              <tr style="color: var(--text);">
+                <th scope="col" class="px-4 py-3 font-semibold">Cookie</th>
+                <th scope="col" class="px-4 py-3 font-semibold">Category</th>
+                <th scope="col" class="px-4 py-3 font-semibold">Purpose</th>
+                <th scope="col" class="px-4 py-3 font-semibold">Expiry</th>
+                <th scope="col" class="px-4 py-3 font-semibold">Set by</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                cookies.map((c) => (
+                  <tr class="border-t align-top" style="border-color: var(--border);">
+                    <th scope="row" class="px-4 py-3 font-mono text-xs font-medium" style="color: var(--text);">
+                      {c.name}
+                    </th>
+                    <td class="px-4 py-3">{c.category}</td>
+                    <td class="px-4 py-3">{c.purpose}</td>
+                    <td class="px-4 py-3">{c.expiry}</td>
+                    <td class="px-4 py-3">
+                      {c.setBy}
+                      {c.links.length > 0 && (
+                        <ul class="mt-1 space-y-1">
+                          {c.links.map((l) => (
+                            <li>
+                              <a href={l.href} class="underline" style="color: var(--accent);" rel="noopener noreferrer">
+                                {l.label}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-4">
+          Brevo (our email provider) is used server-side when you submit the
+          waitlist form. It does not set any cookie in your browser.
+        </p>
+      </section>
+
+      <section aria-labelledby="categories">
+        <h2 id="categories" class="text-lg font-semibold" style="color: var(--text);">How we use each category</h2>
+        <p class="mt-3">
+          <strong style="color: var(--text);">Necessary.</strong> You can't
+          refuse these. They are required for the site to work and to remember
+          your consent choice. Our lawful basis is our legitimate interest in
+          operating the site.
+        </p>
+        <p class="mt-3">
+          <strong style="color: var(--text);">Analytics.</strong> Refused by
+          default. These load only after you accept. We use them to understand
+          how visitors move through the site in aggregate. Our lawful basis is
+          your consent.
+        </p>
+        <p class="mt-3">
+          <strong style="color: var(--text);">Marketing.</strong> Refused by
+          default. No script on this site currently uses this category; it is
+          included so the choice is in your hands if that changes.
+        </p>
+      </section>
+
+      <section aria-labelledby="browser">
+        <h2 id="browser" class="text-lg font-semibold" style="color: var(--text);">How to revoke on your side</h2>
+        <p class="mt-3">
+          You can also delete or block cookies in your browser's settings:
+          {
+            browsers.map((b, i) => (
+              <>
+                <a href={b.href} class="underline" style="color: var(--accent);" rel="noopener noreferrer">
+                  {b.name}
+                </a>
+                {i < browsers.length - 1 ? ", " : "."}
+              </>
+            ))
+          }
+        </p>
+      </section>
+
+      <section aria-labelledby="complaints">
+        <h2 id="complaints" class="text-lg font-semibold" style="color: var(--text);">If you're not satisfied</h2>
+        <p class="mt-3">
+          You can complain to the Information Commissioner's Office (ICO),
+          Wycliffe House, Water Lane, Wilmslow, Cheshire SK9 5AF, at
+          <a href="https://ico.org.uk/make-a-complaint" class="underline" style="color: var(--accent);" rel="noopener noreferrer">ico.org.uk/make-a-complaint</a>.
+          You don't need to contact us first.
+        </p>
+      </section>
+    </div>
+  </Section>
+</BaseLayout>
+
+<script>
+  import { getConsent, setConsent, onConsentChange, isRevoke } from "@/lib/consent";
+
+  const status = document.getElementById("cookies-status") as HTMLElement;
+  const container = document.getElementById("cookies-toggles") as HTMLElement;
+  const toggles = container.querySelectorAll<HTMLInputElement>("[data-consent-toggle]");
+
+  function render() {
+    const current = getConsent();
+    toggles.forEach((t) => {
+      t.checked = current?.[t.dataset.consentToggle as "analytics" | "marketing"] ?? false;
+    });
+    status.textContent = current
+      ? `Your choice: analytics ${current.analytics ? "on" : "off"}, marketing ${current.marketing ? "on" : "off"}.`
+      : "No decision yet — defaults apply: analytics off, marketing off. Use the toggles below to make a choice.";
+  }
+
+  toggles.forEach((t) =>
+    t.addEventListener("change", () => {
+      const before = getConsent();
+      setConsent({ [t.dataset.consentToggle as string]: t.checked });
+      // GA4 and Clarity can't be fully torn down client-side; reload on revoke only.
+      if (isRevoke(before, getConsent()!)) location.reload();
+    }),
+  );
+
+  onConsentChange(render);
+  render();
+</script>

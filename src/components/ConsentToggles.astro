@@ -1,0 +1,48 @@
+---
+// Shared by the consent banner's Preferences panel and the /cookies page.
+// Inputs carry data-consent-toggle so each caller can find them within its
+// own container; idPrefix keeps ids unique when both are on one page.
+interface Props {
+  idPrefix: string;
+}
+const { idPrefix } = Astro.props;
+---
+
+<fieldset class="consent-toggles space-y-4">
+  <legend class="sr-only">Cookie categories</legend>
+  <label class="flex items-start gap-3 text-sm" style="color: var(--text);">
+    <input type="checkbox" checked disabled class="mt-1" />
+    <span>
+      <span class="font-medium">Strictly necessary</span>
+      <span class="ml-2 text-xs" style="color: var(--text-sec);">(locked on)</span>
+      <span class="block" style="color: var(--text-sec);">
+        Always on. Remembers your cookie choice.
+      </span>
+    </span>
+  </label>
+  <label class="flex items-start gap-3 text-sm" style="color: var(--text);">
+    <input type="checkbox" id={`${idPrefix}-analytics`} data-consent-toggle="analytics" class="mt-1" />
+    <span>
+      <span class="font-medium">Analytics</span>
+      <span class="block" style="color: var(--text-sec);">
+        Helps us understand how the site is used.
+      </span>
+    </span>
+  </label>
+  <label class="flex items-start gap-3 text-sm" style="color: var(--text);">
+    <input type="checkbox" id={`${idPrefix}-marketing`} data-consent-toggle="marketing" class="mt-1" />
+    <span>
+      <span class="font-medium">Marketing</span>
+      <span class="block" style="color: var(--text-sec);">
+        Reserved for later. Nothing uses it yet.
+      </span>
+    </span>
+  </label>
+</fieldset>
+
+<style is:global>
+  .consent-toggles input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--mark);
+    outline-offset: 2px;
+  }
+</style>
