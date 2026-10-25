@@ -1,0 +1,134 @@
+---
+// Hidden in the markup and revealed by the script below only when no
+// ordinect_consent cookie exists, so visitors without JavaScript never see it.
+const buttonClass =
+  "inline-flex items-center justify-center rounded-lg border px-5 py-2 text-sm font-medium transition-colors hover:bg-raised focus-visible:outline-2 focus-visible:outline-offset-2";
+const buttonStyle =
+  "background-color: var(--surface); color: var(--text); border-color: var(--border); outline-color: var(--mark);";
+---
+
+<div
+  id="consent-banner"
+  role="region"
+  aria-label="Cookie consent"
+  hidden
+  class="border-t"
+  style="background-color: var(--surface); border-color: var(--border);"
+>
+  <div class="mx-auto max-w-6xl px-6 py-6">
+    <p class="text-sm leading-relaxed" style="color: var(--text-sec);">
+      We use a cookie to remember your choice. With your permission we would
+      also use analytics cookies to understand how the site is used. Strictly
+      necessary cookies are always on.
+    </p>
+
+    <div class="mt-4 flex flex-wrap gap-3">
+      <button type="button" id="consent-accept" class={buttonClass} style={buttonStyle}>
+        Accept all
+      </button>
+      <button type="button" id="consent-reject" class={buttonClass} style={buttonStyle}>
+        Reject all
+      </button>
+      <button
+        type="button"
+        id="consent-preferences"
+        class={buttonClass}
+        style={buttonStyle}
+        aria-expanded="false"
+        aria-controls="consent-panel"
+      >
+        Preferences
+      </button>
+    </div>
+
+    <div id="consent-panel" hidden class="mt-6 border-t pt-6" style="border-color: var(--border);">
+      <fieldset class="space-y-4">
+        <legend class="sr-only">Cookie categories</legend>
+        <label class="flex items-start gap-3 text-sm" style="color: var(--text);">
+          <input type="checkbox" checked disabled class="mt-1" />
+          <span>
+            <span class="font-medium">Strictly necessary</span>
+            <span class="block" style="color: var(--text-sec);">
+              Always on. Remembers your cookie choice.
+            </span>
+          </span>
+        </label>
+        <label class="flex items-start gap-3 text-sm" style="color: var(--text);">
+          <input type="checkbox" id="consent-analytics" class="mt-1" />
+          <span>
+            <span class="font-medium">Analytics</span>
+            <span class="block" style="color: var(--text-sec);">
+              Helps us understand how the site is used.
+            </span>
+          </span>
+        </label>
+        <label class="flex items-start gap-3 text-sm" style="color: var(--text);">
+          <input type="checkbox" id="consent-marketing" class="mt-1" />
+          <span>
+            <span class="font-medium">Marketing</span>
+            <span class="block" style="color: var(--text-sec);">
+              Reserved for later. Nothing uses it yet.
+            </span>
+          </span>
+        </label>
+      </fieldset>
+      <button
+        type="button"
+        id="consent-save"
+        class={`${buttonClass} mt-5`}
+        style={buttonStyle}
+      >
+        Save preferences
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+  #consent-banner input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--mark);
+    outline-offset: 2px;
+  }
+</style>
+
+<script>
+  import { getConsent, setConsent } from "@/lib/consent";
+
+  const banner = document.getElementById("consent-banner") as HTMLElement;
+  const panel = document.getElementById("consent-panel") as HTMLElement;
+  const prefsButton = document.getElementById("consent-preferences") as HTMLButtonElement;
+  const analytics = document.getElementById("consent-analytics") as HTMLInputElement;
+  const marketing = document.getElementById("consent-marketing") as HTMLInputElement;
+
+  function openPanel() {
+    const current = getConsent();
+    analytics.checked = current?.analytics ?? false;
+    marketing.checked = current?.marketing ?? false;
+    panel.hidden = false;
+    prefsButton.setAttribute("aria-expanded", "true");
+  }
+
+  function decide(analyticsOn: boolean, marketingOn: boolean) {
+    setConsent({ analytics: analyticsOn, marketing: marketingOn });
+    banner.hidden = true;
+  }
+
+  document.getElementById("consent-accept")!.addEventListener("click", () => decide(true, true));
+  document.getElementById("consent-reject")!.addEventListener("click", () => decide(false, false));
+  document
+    .getElementById("consent-save")!
+    .addEventListener("click", () => decide(analytics.checked, marketing.checked));
+  prefsButton.addEventListener("click", () => {
+    if (panel.hidden) openPanel();
+    else {
+      panel.hidden = true;
+      prefsButton.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  const reopen = new URLSearchParams(location.search).get("preferences") === "open";
+  if (!getConsent() || reopen) {
+    banner.hidden = false;
+    if (reopen) openPanel();
+  }
+</script>
