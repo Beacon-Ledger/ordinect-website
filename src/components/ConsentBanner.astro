@@ -1,6 +1,10 @@
 ---
 // Hidden in the markup and revealed by the script below only when no
 // ordinect_consent cookie exists, so visitors without JavaScript never see it.
+// Opens with ?preferences=open in the URL for the "re-open consent" link
+// surfaced from /cookies.
+import ConsentToggles from "@/components/ConsentToggles.astro";
+
 const buttonClass =
   "inline-flex items-center justify-center rounded-lg border px-5 py-2 text-sm font-medium transition-colors hover:bg-raised focus-visible:outline-2 focus-visible:outline-offset-2";
 const buttonStyle =
@@ -42,72 +46,39 @@ const buttonStyle =
     </div>
 
     <div id="consent-panel" hidden class="mt-6 border-t pt-6" style="border-color: var(--border);">
-      <fieldset class="space-y-4">
-        <legend class="sr-only">Cookie categories</legend>
-        <label class="flex items-start gap-3 text-sm" style="color: var(--text);">
-          <input type="checkbox" checked disabled class="mt-1" />
-          <span>
-            <span class="font-medium">Strictly necessary</span>
-            <span class="block" style="color: var(--text-sec);">
-              Always on. Remembers your cookie choice.
-            </span>
-          </span>
-        </label>
-        <label class="flex items-start gap-3 text-sm" style="color: var(--text);">
-          <input type="checkbox" id="consent-analytics" class="mt-1" />
-          <span>
-            <span class="font-medium">Analytics</span>
-            <span class="block" style="color: var(--text-sec);">
-              Helps us understand how the site is used.
-            </span>
-          </span>
-        </label>
-        <label class="flex items-start gap-3 text-sm" style="color: var(--text);">
-          <input type="checkbox" id="consent-marketing" class="mt-1" />
-          <span>
-            <span class="font-medium">Marketing</span>
-            <span class="block" style="color: var(--text-sec);">
-              Reserved for later. Nothing uses it yet.
-            </span>
-          </span>
-        </label>
-      </fieldset>
-      <button
-        type="button"
-        id="consent-save"
-        class={`${buttonClass} mt-5`}
-        style={buttonStyle}
-      >
-        Save preferences
-      </button>
+      <ConsentToggles prefix="banner-consent" showNecessary onSaveHideBanner />
+
+      <p class="mt-5 text-xs" style="color: var(--text-muted);">
+        <a
+          href="/cookies"
+          class="underline transition-colors hover:text-accent"
+          style="color: var(--text-sec);"
+        >See the full cookie list &rarr;</a>
+      </p>
     </div>
   </div>
 </div>
 
-<style>
-  #consent-banner input[type="checkbox"]:focus-visible {
-    outline: 2px solid var(--mark);
-    outline-offset: 2px;
-  }
-</style>
-
 <script>
-  import { getConsent, setConsent } from "@/lib/consent";
+  import { setConsent, getConsent } from "@/lib/consent";
 
   const banner = document.getElementById("consent-banner") as HTMLElement;
   const panel = document.getElementById("consent-panel") as HTMLElement;
   const prefsButton = document.getElementById("consent-preferences") as HTMLButtonElement;
-  const analytics = document.getElementById("consent-analytics") as HTMLInputElement;
-  const marketing = document.getElementById("consent-marketing") as HTMLInputElement;
 
   function openPanel() {
-    const current = getConsent();
-    analytics.checked = current?.analytics ?? false;
-    marketing.checked = current?.marketing ?? false;
     panel.hidden = false;
     prefsButton.setAttribute("aria-expanded", "true");
   }
 
+  function closePanel() {
+    panel.hidden = true;
+    prefsButton.setAttribute("aria-expanded", "false");
+  }
+
+  // Accept/Reject bypass the Save button and write the cookie directly, since
+  // they are one-click shortcuts for all-on and all-off. ConsentToggles handles
+  // the Save button inside the panel itself.
   function decide(analyticsOn: boolean, marketingOn: boolean) {
     setConsent({ analytics: analyticsOn, marketing: marketingOn });
     banner.hidden = true;
@@ -115,15 +86,9 @@ const buttonStyle =
 
   document.getElementById("consent-accept")!.addEventListener("click", () => decide(true, true));
   document.getElementById("consent-reject")!.addEventListener("click", () => decide(false, false));
-  document
-    .getElementById("consent-save")!
-    .addEventListener("click", () => decide(analytics.checked, marketing.checked));
   prefsButton.addEventListener("click", () => {
     if (panel.hidden) openPanel();
-    else {
-      panel.hidden = true;
-      prefsButton.setAttribute("aria-expanded", "false");
-    }
+    else closePanel();
   });
 
   const reopen = new URLSearchParams(location.search).get("preferences") === "open";
