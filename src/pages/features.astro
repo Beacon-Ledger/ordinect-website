@@ -3,7 +3,6 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import Section from "@/components/Section.astro";
 import FeatureBlock from "@/components/FeatureBlock.astro";
 import WaitlistCTA from "@/components/WaitlistCTA.astro";
-import IntegrationsDiagram from "@/components/IntegrationsDiagram.astro";
 ---
 
 <BaseLayout
@@ -101,7 +100,7 @@ import IntegrationsDiagram from "@/components/IntegrationsDiagram.astro";
 
   <!-- Integrations -->
   <Section background="surface">
-    <div class="grid items-center gap-12 lg:grid-cols-2">
+    <div class="mx-auto max-w-2xl">
       <div>
         <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--accent);">
           Integrations
@@ -121,9 +120,6 @@ import IntegrationsDiagram from "@/components/IntegrationsDiagram.astro";
             </li>
           ))}
         </ul>
-      </div>
-      <div class="rounded-xl border p-8" style="background-color: var(--raised); border-color: var(--border);">
-        <IntegrationsDiagram />
       </div>
     </div>
   </Section>
