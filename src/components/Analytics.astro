@@ -1,0 +1,87 @@
+---
+// GA4 + Microsoft Clarity, loaded only once the visitor has granted the
+// `analytics` consent category. Nothing here runs, and no third-party request
+// is made, before that decision.
+//
+// The IDs come from server-only env vars (no PUBLIC_ prefix), read at build
+// time and rendered into the markup below. They are identifiers rather than
+// secrets, and they have to reach the browser for the tags to work, but
+// keeping them off PUBLIC_ means they never become importable client config.
+// Leave a variable unset and that tool is simply not loaded.
+const ga4Id = import.meta.env.GA4_MEASUREMENT_ID ?? "";
+const clarityId = import.meta.env.CLARITY_PROJECT_ID ?? "";
+---
+
+{
+  (ga4Id || clarityId) && (
+    <div id="analytics-config" hidden data-ga4={ga4Id} data-clarity={clarityId} />
+  )
+}
+
+<script>
+  import { getConsent, onConsentChange } from "@/lib/consent";
+
+  const config = document.getElementById("analytics-config");
+
+  if (config) {
+    const ga4Id = config.dataset.ga4 ?? "";
+    const clarityId = config.dataset.clarity ?? "";
+    let loaded = false;
+
+    function maskInputs(root: ParentNode) {
+      root
+        .querySelectorAll("form, input, textarea, select")
+        .forEach((el) => el.setAttribute("data-clarity-mask", "True"));
+    }
+
+    function loadScript(src: string) {
+      const s = document.createElement("script");
+      s.async = true;
+      s.src = src;
+      document.head.appendChild(s);
+    }
+
+    function load() {
+      if (loaded) return;
+      loaded = true;
+
+      if (ga4Id) {
+        const w = window as any;
+        w.dataLayer = w.dataLayer || [];
+        w.gtag = function () {
+          w.dataLayer.push(arguments);
+        };
+        w.gtag("js", new Date());
+        w.gtag("config", ga4Id);
+        loadScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4Id)}`);
+      }
+
+      if (clarityId) {
+        // Mask every form input before Clarity starts, and keep masking any
+        // field a React island renders later.
+        maskInputs(document);
+        new MutationObserver(() => maskInputs(document)).observe(document.body, {
+          childList: true,
+          subtree: true,
+        });
+
+        const w = window as any;
+        w.clarity =
+          w.clarity ||
+          function () {
+            (w.clarity.q = w.clarity.q || []).push(arguments);
+          };
+        w.clarity("set", "maskAllInputs", true);
+        loadScript(`https://www.clarity.ms/tag/${encodeURIComponent(clarityId)}`);
+      }
+    }
+
+    if (getConsent()?.analytics === true) load();
+
+    // Granting consent loads immediately. Revoking reloads the page inside
+    // setConsent(), so a fresh page view never reaches load().
+    onConsentChange((state) => {
+      if (state.analytics === true) load();
+    });
+  }
+</script>

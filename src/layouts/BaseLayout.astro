@@ -4,6 +4,7 @@ import StructuredData from "@/components/StructuredData.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import ConsentBanner from "@/components/ConsentBanner.astro";
+import Analytics from "@/components/Analytics.astro";
 import "@/styles/global.css";
 
 interface Props {
@@ -45,5 +46,6 @@ const { title, description, ogImage, noindex, product } = Astro.props;
     </main>
     <Footer />
     <ConsentBanner />
+    <Analytics />
   </body>
 </html>
