@@ -1,0 +1,152 @@
+name: Deploy production
+
+# ---------------------------------------------------------------------------
+# WHY THIS EXISTS INSTEAD OF VERCEL'S GIT INTEGRATION
+#
+# Connecting a PRIVATE repository owned by a GitHub organisation to Vercel
+# requires a paid plan. This repo is private and owned by Beacon-Ledger, so the
+# dashboard route would cost money for the one thing it provides: a push
+# trigger. GitHub Actions already has that trigger.
+#
+# So the deploy runs here, using the Vercel CLI with a token — the same shape
+# ordinect-platform uses (`deploy-production.yml` there, Owner Decision #194).
+# Vercel never needs to see the repository.
+#
+# ONE DELIBERATE DIFFERENCE FROM THE PLATFORM. There, production is manual:
+# a database migration is irreversible, so someone names the commit. Here there
+# is no database and every page is prerendered, so a bad deploy is fixed by the
+# next one. CLAUDE.md says "Production deploys from `main`", so this is
+# automatic — but only after Verify has gone green on that exact commit.
+#
+# THE GATE IS `workflow_run`, NOT `push`. On a plain `push` trigger this would
+# race Verify and could publish a commit that fails the build or has a broken
+# internal link. Verify is described in CLAUDE.md as "the only gate in front of
+# a Vercel deploy"; this makes that true rather than merely stated.
+# ---------------------------------------------------------------------------
+
+on:
+  workflow_run:
+    workflows: ["Verify"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Commit SHA or branch to deploy. Defaults to main.
+        required: false
+        default: main
+        type: string
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # On a workflow_run trigger, only a SUCCESSFUL Verify may deploy. A manual
+    # dispatch always proceeds — that is the escape hatch for a rollback.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    permissions:
+      contents: read
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      # The commit Verify actually passed on, not whatever main points at by the
+      # time this job starts. Without this, a merge landing during the run would
+      # ship untested code.
+      - name: Resolve the commit to deploy
+        id: resolve
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "sha=${{ inputs.ref }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "sha=${{ github.event.workflow_run.head_sha }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.resolve.outputs.sha }}
+
+      - name: Required secrets are present
+        run: |
+          set -euo pipefail
+          missing=
+          for v in VERCEL_TOKEN VERCEL_ORG_ID VERCEL_PROJECT_ID; do
+            [ -n "${!v:-}" ] || missing="$missing $v"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Missing in the 'production' environment:$missing"
+            echo "::error::Create them under Settings -> Environments -> production."
+            exit 1
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # `vercel pull` fetches the project's PRODUCTION environment variables,
+      # which is where the BREVO_* values live. They are read only by
+      # src/pages/api/waitlist.ts at request time — never at build time, and
+      # never with a PUBLIC_ prefix (CLAUDE.md). They land in
+      # .vercel/.env.production.local on the runner and are not logged.
+      - name: Build and deploy to Vercel production
+        run: |
+          set -euo pipefail
+          vercel() { npx --yes vercel@65 "$@" --token="$VERCEL_TOKEN" --scope "$VERCEL_ORG_ID"; }
+
+          mkdir -p .vercel
+          printf '{"projectId":"%s","orgId":"%s"}\n' \
+            "$VERCEL_PROJECT_ID" "$VERCEL_ORG_ID" > .vercel/project.json
+
+          vercel pull --yes --environment=production
+          vercel build --prod
+
+          # No Brevo value may reach the browser. The adapter writes client
+          # assets to .vercel/output/static; a hit here means a server-only
+          # variable was inlined into shipped JavaScript, which is exactly how
+          # the key was exposed once before.
+          if grep -rIlE 'BREVO_|xkeysib-' .vercel/output/static 2>/dev/null | head -1 | grep -q .; then
+            echo "::error::A BREVO_ reference reached the client bundle. Not deploying."
+            exit 1
+          fi
+
+          # VERCEL_ORG_ID/VERCEL_PROJECT_ID are unset for this one call: passing
+          # them alongside --scope makes the CLI reject the combination.
+          out=$(env -u VERCEL_ORG_ID -u VERCEL_PROJECT_ID \
+                  npx --yes vercel@65 deploy --prebuilt --prod \
+                  --token="$VERCEL_TOKEN" 2>&1) || {
+            echo "$out"; echo "::error::vercel deploy failed"; exit 1; }
+          echo "$out"
+          url=$(printf '%s' "$out" | grep -oE 'https://[a-z0-9.-]+\.vercel\.app' | tail -1)
+          echo "VERCEL_URL=$url" >> "$GITHUB_ENV"
+
+      # A deploy that silently landed as a preview would leave the production
+      # domain stale while the log says success — the failure mode this repo
+      # has just spent 53 days in.
+      - name: Confirm it really is production
+        run: |
+          set -euo pipefail
+          live=$(curl -sS --max-time 30 -o /dev/null -w '%{http_code}' https://ordinect.com/)
+          echo "https://ordinect.com/ -> $live"
+          [ "$live" = "200" ] || { echo "::error::ordinect.com returned $live"; exit 1; }
+
+      - name: Summary
+        run: |
+          {
+            echo "### Production deploy"
+            echo "- Commit: \`${{ steps.resolve.outputs.sha }}\`"
+            echo "- Deployment: ${VERCEL_URL:-unknown}"
+            echo "- Live: https://ordinect.com/"
+          } >> "$GITHUB_STEP_SUMMARY"
