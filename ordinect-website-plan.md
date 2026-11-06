@@ -64,8 +64,6 @@ website/
     │   └── resources/aml-health-check.mdx  # one example lead magnet
     └── pages/
         ├── index.astro                 # /
-        ├── accounting.astro            # /accounting
-        ├── advisory.astro              # /advisory
         ├── features.astro              # /features
         ├── pricing.astro               # /pricing
         ├── why-per-client.astro        # /why-per-client  (the pricing story)
@@ -212,6 +210,31 @@ collection from an issue body; this section is newer than those issues.
 
 ---
 
+## Service pages — dropped
+
+`/accounting` and `/advisory` are **not built and are out of scope.** Owner
+decision, 6 November 2026 (#5, #6, both closed):
+
+> "I don't want to talk about these services, they don't relate to the product.
+> I just want to be able to show that we have workspaces for compliance part of
+> the practice and another workspace for things like advisory."
+
+The plan's "Service pages (accounting, advisory)" deliverable was ambiguous and
+read two ways for a month: Ordinect capabilities, or Beacon & Ledger's own
+service lines. Neither was wanted. What was wanted is **one product
+capability** — a firm can run separate workspaces for different parts of its
+practice — and that belongs on `/features`, not on two pages of its own.
+
+**#51 specifies it**, with the capability's behaviour sourced to the platform's
+migrations. The site does not describe B&L's service lines; Ordinect is the
+product and the site sells the product. `/about` (#4) states the corporate
+relationship and nothing more.
+
+Do not re-add `accounting.astro` or `advisory.astro` from an issue body; this
+section is newer than those issues.
+
+---
+
 ## Integrations
 
 ### Waitlist / Email Collection — Brevo
@@ -352,8 +375,6 @@ Add content marketing infrastructure and first posts.
 | Page | Priority |
 |---|---|
 | `/about` | P1 |
-| `/accounting` | P1 |
-| `/advisory` | P1 |
 | `/blog` + 2 posts | P1 |
 | `/resources` + 1 lead magnet | P1 |
 
@@ -361,7 +382,7 @@ Deliverables:
 - [ ] MDX content collections configured
 - [ ] Blog listing + post template
 - [ ] Resource gating via Brevo
-- [ ] Service pages (accounting, advisory)
+- [ ] Workspaces capability described on `/features` (#51)
 - [ ] About page
 
 ### Phase 2.5 — Operational Foundations (Weeks 3-4)
