@@ -126,7 +126,7 @@ infer or invent one.**
 | Document | What it governs |
 |---|---|
 | `docs/pricing-page-copy.md` §4 | The `/pricing` build spec — page order, calculator rules, the client definition |
-| `docs/pricing-page-copy.md` §3 | Approved copy for `/why-per-client` |
+| `docs/pricing-page-copy.md` §3 | Copy for `/why-per-client`. **Not usable as it stands:** §5 decided competitors are named with no figures published, but §3 still quotes Karbon's and Pixie's prices. The owner must remove those figures before the page is built. See #30 |
 | `docs/founding-discount-and-growth-incentives.md` §1 | The band schedule: ranges, band names, rates |
 | `docs/founding-discount-and-growth-incentives.md` §2 | The band-naming guardrail |
 
