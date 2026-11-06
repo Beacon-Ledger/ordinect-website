@@ -38,7 +38,8 @@ website/
     ├── styles/global.css     # @import "tailwindcss"; :root tokens (copied from app
     │                         # globals.css); @theme inline mapping; @fontsource imports;
     │                         # --font-sans: DM Sans, --font-mono: JetBrains Mono
-    ├── consts.ts             # site name, nav links, footer links, pricing tiers
+    ├── consts.ts             # site name, nav links, footer links, PRICING_BANDS
+    │                         # (the single band schedule — see Pricing Model below)
     ├── layouts/
     │   ├── BaseLayout.astro      # <html>, <head> with SEO/OG, fonts, analytics,
     │   │                         # Header + Footer + <slot/>
@@ -51,7 +52,9 @@ website/
     │   ├── Button.astro         # token-styled primary/ghost/secondary variants
     │   ├── Section.astro        # consistent vertical rhythm wrapper
     │   ├── FeatureBlock.astro   # icon (Lucide) + headline + description
-    │   ├── PricingTable.astro   # tier grid + comparison
+    │   ├── PricingBandTable.astro  # every band, ascending, free first
+    │   ├── PricingCalculator.tsx   # React island: client-count slider, marginal
+    │   │                            # bands, monthly total + per-client unit price
     │   ├── WaitlistCTA.astro    # section wrapping the form island
     │   └── WaitlistForm.tsx     # React island (client:load) — Zod + react-hook-form
     │                            # submits to Brevo API
@@ -66,6 +69,7 @@ website/
         ├── advisory.astro              # /advisory
         ├── features.astro              # /features
         ├── pricing.astro               # /pricing
+        ├── why-per-client.astro        # /why-per-client  (the pricing story)
         ├── about.astro                 # /about
         ├── waitlist.astro              # /waitlist  (primary conversion page)
         ├── waitlist/confirmed.astro    # /waitlist/confirmed  (noindex)
@@ -106,6 +110,79 @@ Tokens copied verbatim from `src/app/globals.css`:
 - Loaded via @fontsource (self-hosted, no Google Fonts GDPR issues)
 
 **Icons:** Lucide React (consistent with app)
+
+---
+
+## Pricing Model
+
+Ordinect is priced **per active client, not per user**. This supersedes the
+Starter / Professional / Enterprise tier grid described in Phase 1, which was
+built for a product shape that no longer exists.
+
+**The specification lives in `docs/`, and those documents are the authority for
+every figure. Nothing in this plan restates a rate, and no agent may derive,
+infer or invent one.**
+
+| Document | What it governs |
+|---|---|
+| `docs/pricing-page-copy.md` §4 | The `/pricing` build spec — page order, calculator rules, the client definition |
+| `docs/pricing-page-copy.md` §3 | Copy for `/why-per-client`. **Not usable as it stands:** §5 decided competitors are named with no figures published, but §3 still quotes Karbon's and Pixie's prices. The owner must remove those figures before the page is built. See #30 |
+| `docs/founding-discount-and-growth-incentives.md` §1 | The band schedule: ranges, band names, rates |
+| `docs/founding-discount-and-growth-incentives.md` §2 | The band-naming guardrail |
+
+### What the model is
+
+- **Marginal bands, like income tax.** Each client is charged at the rate for
+  the band it falls in. The whole count is **never** repriced at the top band's
+  rate. The whole-count implementation is the common one and it produces cliff
+  edges, so it is a defect, not a variant.
+- **Band names are labels for size only.** A band name must never imply a
+  difference in what a firm gets. Every feature is included in every band.
+- **Unlimited users on every band.** No per-seat charge, no setup fee.
+- **One feature set.** No comparison matrix anywhere on `/pricing` — a matrix
+  implies tiers. No "most popular" badge on a middle band.
+
+### One schedule, three readers
+
+The band schedule is defined **once**, as `PRICING_BANDS` in `src/consts.ts`,
+and read by every surface that states a price:
+
+1. `PricingBandTable.astro` — the table on `/pricing`
+2. `PricingCalculator.tsx` — the slider
+3. `StructuredData.astro` — the JSON-LD `Offer` markup
+
+A second copy of the figures is a second source of truth and will drift. Any
+issue that implies otherwise is wrong.
+
+### Retiring the tier grid
+
+`PricingTable.astro` is deleted, not adapted. Retiring it is not one change:
+the retired £49 / £99 figures are published on **four** surfaces, and all four
+move together or the site contradicts itself.
+
+| Surface | What it carries now |
+|---|---|
+| `src/components/PricingTable.astro` | The three-column grid and feature matrix |
+| `src/components/StructuredData.astro` | JSON-LD `Offer` markup built from `PRICING_TIERS` |
+| `public/llms.txt` | "Starter — £49", "Professional — £99", "the three tiers above" |
+| `src/pages/pricing.astro` | Meta description naming the three tiers, plus an annual-billing offer |
+
+The annual-billing line ("2 months free") appears on the page but in no
+specification. It is not carried forward unless the owner confirms it.
+
+### Owner gate before `/pricing` ships
+
+`docs/pricing-page-copy.md` §6 records the band **schedule** as decided, and
+§1 of the founding-discount document sets out the shape. That same §1 closes
+with "**Numbers are illustrative.** The shape is the decision; the rates should
+be set from measured cost-to-serve once the usage ledger has beta data."
+
+So the shape is settled and the rates are not yet confirmed as publishable.
+`/pricing` states real prices to accountants, and CLAUDE.md forbids an agent
+publishing a figure the owner has not supplied. **The owner must confirm the
+rates are final before any page renders them.** Until then the band logic, the
+page structure and the calculator can all be built and tested; the published
+figures cannot be signed off by an agent.
 
 ---
 
@@ -238,7 +315,7 @@ Deliverables:
 - [ ] WaitlistForm.tsx with Brevo integration
 - [ ] Home page with hero, features overview, social proof placeholder, CTA
 - [ ] Features page with detailed feature blocks
-- [ ] Pricing page with tier comparison
+- [ ] Pricing page (per-client bands — superseded, see Pricing Model below)
 - [ ] Privacy + Terms pages
 - [ ] Custom 404
 - [ ] Deployed to Vercel
