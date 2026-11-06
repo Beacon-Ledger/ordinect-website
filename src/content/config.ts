@@ -13,16 +13,4 @@ const blog = defineCollection({
   }),
 });
 
-const compare = defineCollection({
-  type: "content",
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    competitor: z.string(),
-    pubDate: z.coerce.date(),
-    ogImage: z.string().optional(),
-  }),
-});
-
-
-export const collections = { blog, compare };
+export const collections = { blog };

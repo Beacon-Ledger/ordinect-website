@@ -59,9 +59,8 @@ website/
     │   └── WaitlistForm.tsx     # React island (client:load) — Zod + react-hook-form
     │                            # submits to Brevo API
     ├── content/
-    │   ├── config.ts            # collections: blog, compare, resources (Zod schemas)
+    │   ├── config.ts            # collections: blog (Zod schemas)
     │   ├── blog/                # 3 example MDX posts
-    │   ├── compare/karbon.mdx   # first competitor comparison (start with one)
     │   └── resources/aml-health-check.mdx  # one example lead magnet
     └── pages/
         ├── index.astro                 # /
@@ -85,7 +84,6 @@ website/
         ├── 404.astro                   # custom 404
         ├── blog/index.astro            # /blog
         ├── blog/[...slug].astro        # /blog/:slug  (renders blog collection)
-        ├── compare/[...competitor].astro  # /compare/:competitor
         └── [...path].md.ts             # markdown twin for every public page
 ```
 
@@ -183,6 +181,34 @@ publishing a figure the owner has not supplied. **The owner must confirm the
 rates are final before any page renders them.** Until then the band logic, the
 page structure and the calculator can all be built and tested; the published
 figures cannot be signed off by an agent.
+
+---
+
+## Competitor comparison pages — deferred
+
+`/compare/karbon` and the Phase 3 compare pages are **not in scope**, and the
+`compare` content collection, the `[...competitor].astro` route and the
+`/compare` placeholder have been removed. Owner decision, 6 November 2026
+(#46):
+
+> "I don't want to put our figures that could quickly become outdated. We need
+> to see how others have done this before we do it."
+
+The objection is maintenance, not the page. `docs/pricing-page-copy.md` §5
+reserves `/compare/*` as the one place competitor figures may be published,
+dated and "updated on a schedule" — but no schedule, owner or mechanism exists,
+so a comparison page is honest the day it ships and silently wrong months
+later. For a brand selling compliance software to accountants, that is the
+expensive kind of wrong.
+
+**#49 is the gate:** how comparable firms structure and maintain these pages,
+and what Ordinect's mechanism would be. #7 is parked behind it. Dropping
+comparison pages permanently is a legitimate outcome of that research.
+
+Competitors are still named on `/why-per-client`, where §5 decided option B —
+named, structures described, **no figures**. That page carries the argument
+without the maintenance burden. Do not re-add a compare page, route or
+collection from an issue body; this section is newer than those issues.
 
 ---
 
@@ -329,13 +355,11 @@ Add content marketing infrastructure and first posts.
 | `/accounting` | P1 |
 | `/advisory` | P1 |
 | `/blog` + 2 posts | P1 |
-| `/compare/karbon` | P1 |
 | `/resources` + 1 lead magnet | P1 |
 
 Deliverables:
 - [ ] MDX content collections configured
 - [ ] Blog listing + post template
-- [ ] First competitor comparison (Karbon)
 - [ ] Resource gating via Brevo
 - [ ] Service pages (accounting, advisory)
 - [ ] About page
@@ -364,7 +388,6 @@ Iterate based on traffic and conversion data. Each bullet becomes its own
 `ready-for-dev` issue when triggered — none of these ship on launch day.
 
 - [ ] Dynamic OG images per page type (serverless `@vercel/og` route)
-- [ ] Additional compare pages: `/compare/pixie`, `/compare/senta`, `/compare/taxcalc`
 - [ ] More blog posts (SEO-targeted; brief maintained in a backlog issue)
 - [ ] More lead magnets published to `/resources`
 - [ ] Edge-based A/B testing (Vercel Edge Config) — first test: home hero
