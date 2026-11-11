@@ -172,7 +172,7 @@ Two rules whichever you pick:
 | 1 | Pixie correction (§2) | **Approved 4 Nov** — the floor, not seats, was the barrier |
 | 2 | Naming competitors | **Decided: option B** — named, structures described, no figures |
 | 3 | Karbon £59 | **Confirmed** — Business, monthly, inc VAT, at the time of use. Not published under B, so the historical caveat does not matter |
-| 4 | Band schedule | **Decided** — see `founding-discount-and-growth-incentives.md` §1 |
+| 4 | Band schedule | **Decided**, and the **rates confirmed 11 Nov 2026** (website #53) — see `founding-discount-and-growth-incentives.md` §1 |
 | 5 | Entry price visible before any slider | **Decided 4 Nov** — §4.1–4.2 |
 | 6 | Build the calculator, retire `PricingTable.astro` | Website agent pipeline — see §7 |
 | 7 | Beta-state copy for `/waitlist` and `/pricing` | **Agreed 9 Nov** — §8, from the amended beta terms |
@@ -203,7 +203,7 @@ Worth telling me what the existing calculator does and I will write the delta ra
 
 **Added 11 November 2026**, from `docs/commercial/beta-terms.md` (amended 9 Nov). Until PRD-20 can charge (Phase 10), every firm using Ordinect is in the beta, so the site has to say what the beta is. These are agreed terms, not proposals. Nothing here is a rate.
 
-**Where it goes:** `/waitlist`, replacing its current "Founding member pricing" block, and a short beta block on `/pricing` above the band table. What `/pricing` shows for the rates themselves is still the open owner decision on the website repo (website #53).
+**Where it goes:** `/waitlist`, replacing its current "Founding member pricing" block, and a short beta block on `/pricing` above the band table. The rates themselves are confirmed (website #53, 11 Nov 2026): `/pricing` shows the band table and calculator from `founding-discount-and-growth-incentives.md` §1, headed as the prices from launch, beneath the beta block.
 
 ### Copy
 

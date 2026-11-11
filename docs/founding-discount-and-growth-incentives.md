@@ -13,7 +13,7 @@ You have chosen base + bands + taper. The way to get all three without cliff edg
 
 A firm does not jump to a new price when it crosses a threshold. Each additional client is charged at the rate for the band it falls in, and the rate falls as volume rises.
 
-### Illustrative schedule
+### The schedule — confirmed 11 November 2026
 
 | Band | Name | Rate | Running cost at the top of the band |
 |---|---|---|---|
@@ -31,17 +31,19 @@ All bands: **unlimited users, every feature, no setup fee.**
 
 | Clients | Monthly | Per client | Sodium | TaxDome (new) |
 |---|---|---|---|---|
-| 25 | £29 | £1.16 | £25 | — |
-| 100 | £77.75 | 78p | ~£45 | ~£76 |
-| 250 | £122.75 | **49p** | £89 | ~£190 |
-| 500 | £177.75 | 36p | — | ~£380 |
-| 1,000 | £252.75 | 25p | — | ~£760 |
+| 25 | £29 | £1.16 | £25 | ~£93 |
+| 100 | £77.75 | 78p | ~£45 | ~£93 |
+| 250 | £122.75 | **49p** | £89 | ~£159 |
+| 500 | £177.75 | 36p | — | ~£307 |
+| 1,000 | £252.75 | 25p | — | ~£560 |
+
+*TaxDome column corrected 11 Nov 2026 from its published terms for firms joining from 2 Nov: $1,500 a year for up to 150 active clients (charged even below 150), $4,125 at 400 and $9,000 at 1,000; annual billing only. Converted at about $1.34 to the pound; 250 and 500 are interpolated between the published points.*
 
 This lands where you asked: **above parity, well below premium.** Near-parity with Sodium at the bottom of the funnel where price decides the trial, about 38% above at 250 clients where the compliance depth is the argument, and comfortably under TaxDome throughout.
 
 From 100 clients upward the unit price is under TaxDome's own "less than a dollar per client" headline — so you can use their framing and beat it.
 
-**Numbers are illustrative.** The shape is the decision; the rates should be set from measured cost-to-serve once the usage ledger has beta data.
+**Confirmed by the owner, 11 November 2026 (website #53): these are the launch rates.** This replaces the earlier plan to wait for measured cost-to-serve (website #48). AML is charged separately, so an extra client costs Ordinect pennies; the real cost is support time, which the £29 base covers. The founding discount is 30% of the firm's price under this schedule at the band it is in when pricing launches (`docs/commercial/beta-terms.md`).
 
 ---
 

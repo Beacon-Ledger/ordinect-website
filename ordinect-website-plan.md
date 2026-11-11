@@ -171,19 +171,23 @@ move together or the site contradicts itself.
 The annual-billing line ("2 months free") appears on the page but in no
 specification. It is not carried forward unless the owner confirms it.
 
-### Owner gate before `/pricing` ships
+### Owner gate before `/pricing` ships — cleared 11 November 2026
 
-`docs/pricing-page-copy.md` §6 records the band **schedule** as decided, and
-§1 of the founding-discount document sets out the shape. That same §1 closes
-with "**Numbers are illustrative.** The shape is the decision; the rates should
-be set from measured cost-to-serve once the usage ledger has beta data."
+The owner confirmed the rates in `docs/founding-discount-and-growth-incentives.md`
+§1 as the launch price list (#53, 11 Nov 2026). They replace the earlier plan to
+wait for measured cost-to-serve (#48). An agent still takes every figure from
+that section and nowhere else.
 
-So the shape is settled and the rates are not yet confirmed as publishable.
-`/pricing` states real prices to accountants, and CLAUDE.md forbids an agent
-publishing a figure the owner has not supplied. **The owner must confirm the
-rates are final before any page renders them.** Until then the band logic, the
-page structure and the calculator can all be built and tested; the published
-figures cannot be signed off by an agent.
+Two further decisions on #53:
+
+- **One pull request.** #28, #29 and #31 ship together, built from #28: it
+  defines `PRICING_BANDS`, adds the band table and calculator, and retires
+  `PricingTable.astro`, the `PRICING_TIERS` JSON-LD, the `public/llms.txt`
+  prices and the `pricing.astro` meta description in the same change.
+- **What the page says while Ordinect is in beta.** The beta block from
+  `docs/pricing-page-copy.md` §8 sits above the band table, and the table is
+  headed as the prices from launch. Nothing on the page says or implies that a
+  firm is charged today.
 
 ---
 
