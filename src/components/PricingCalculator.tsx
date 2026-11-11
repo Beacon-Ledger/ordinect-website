@@ -54,7 +54,7 @@ export default function PricingCalculator() {
           max={SLIDER_RESOLUTION}
           value={positionFromClients(clients)}
           onChange={(e) => commit(clientsFromPosition(Number(e.target.value)))}
-          aria-valuetext={`${clients.toLocaleString("en-GB")} clients`}
+          aria-valuetext={`${clients.toLocaleString("en-GB")} ${clients === 1 ? "client" : "clients"}`}
           className="w-full"
           style={{ accentColor: "var(--accent)" }}
         />
@@ -69,10 +69,19 @@ export default function PricingCalculator() {
           max={CALCULATOR_MAX}
           value={typed}
           onChange={(e) => {
-            setTyped(e.target.value);
-            if (e.target.value.trim() !== "") {
-              setClients(clampClients(Number(e.target.value)));
+            const raw = e.target.value;
+            if (raw.trim() === "") {
+              // Mid-edit. Leave the box empty rather than snapping to 1 under
+              // the cursor; onBlur settles it.
+              setTyped(raw);
+              return;
             }
+            const next = clampClients(Number(raw));
+            setClients(next);
+            // Above the maximum, show the clamped number immediately. Letting
+            // the box read "5000" beside the 1,000-client price would put a
+            // count and a price on screen that do not correspond.
+            setTyped(Number(raw) > CALCULATOR_MAX ? String(next) : raw);
           }}
           onBlur={() => commit(clampClients(Number(typed)))}
           className="w-20 rounded-lg border px-2 py-1 text-right text-lg font-semibold tabular-nums"
