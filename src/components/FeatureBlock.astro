@@ -1,11 +1,14 @@
 ---
+import StatusBadge from "@/components/StatusBadge.astro";
+
 interface Props {
   title: string;
   description: string;
   icon: string;
+  status?: "coming-soon";
 }
 
-const { title, description, icon } = Astro.props;
+const { title, description, icon, status } = Astro.props;
 ---
 
 <div class="rounded-xl border p-6 transition-all hover:-translate-y-0.5 hover:shadow-md"
@@ -22,4 +25,9 @@ const { title, description, icon } = Astro.props;
   <p class="text-sm leading-relaxed" style="color: var(--text-sec);">
     {description}
   </p>
+  {status === "coming-soon" && (
+    <div class="mt-4">
+      <StatusBadge />
+    </div>
+  )}
 </div>
