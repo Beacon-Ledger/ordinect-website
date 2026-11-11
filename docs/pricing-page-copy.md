@@ -3,7 +3,7 @@
 **Date:** 4 November 2026
 **For:** `/pricing` and `/why-per-client` on ordinect.com
 **Source of the model:** `docs/pricing-strategy.md`
-**Status:** draft copy. One factual correction and one owner decision before publishing — §3 and §5.
+**Status:** draft copy. One factual correction and one owner decision before publishing — §3 and §5. **Updated 11 November 2026:** §8 adds the beta-state copy for `/waitlist` and `/pricing`.
 
 ---
 
@@ -175,6 +175,7 @@ Two rules whichever you pick:
 | 4 | Band schedule | **Decided** — see `founding-discount-and-growth-incentives.md` §1 |
 | 5 | Entry price visible before any slider | **Decided 4 Nov** — §4.1–4.2 |
 | 6 | Build the calculator, retire `PricingTable.astro` | Website agent pipeline — see §7 |
+| 7 | Beta-state copy for `/waitlist` and `/pricing` | **Agreed 9 Nov** — §8, from the amended beta terms |
 
 ---
 
@@ -195,3 +196,29 @@ Two halves of one job on the marketing site, not the app:
 5. Remove the tier grid
 
 Worth telling me what the existing calculator does and I will write the delta rather than a rebuild.
+
+---
+
+## 8. Beta state — what the site says before pricing launches
+
+**Added 11 November 2026**, from `docs/commercial/beta-terms.md` (amended 9 Nov). Until PRD-20 can charge (Phase 10), every firm using Ordinect is in the beta, so the site has to say what the beta is. These are agreed terms, not proposals. Nothing here is a rate.
+
+**Where it goes:** `/waitlist`, replacing its current "Founding member pricing" block, and a short beta block on `/pricing` above the band table. What `/pricing` shows for the rates themselves is still the open owner decision on the website repo (website #53).
+
+### Copy
+
+> **Free during the beta.** Every feature, unlimited users, no card.
+>
+> **Ten founding places.** Founding firms keep a fixed discount for life — 30% of their price when pricing begins, locked in pounds — and their prices never go up.
+>
+> **No surprises when pricing starts.** You get at least 60 days' notice in writing. If you decide not to pay, you keep read-only access to everything you put in, for as long as you like. You never lose your data.
+
+### Rules
+
+| Rule | Why |
+|---|---|
+| **No date for the public beta** | Owner decision, 9 Nov: FAB (10–11 March 2027) opens the waitlist and the founding places, not the public beta. The build gates in CLAUDE.md decide when the beta opens, and they carry no date |
+| **"Export everything" is added only once export exists** | CLAUDE.md (#302) forbids advertising a full export until it ships. When it does, the third paragraph gains: *"…and can export all of it at any time."* |
+| **No count of places remaining** | Five of the ten are held for invited beta firms. A live count needs maintaining; publish one only if the owner supplies it |
+| **The case-study bonus is not advertised** | Early access is offered in the beta agreement, not used as a selling point |
+| **Remove "lowest price, guaranteed for life" and "white-glove setup and migration" from the current `/waitlist`** | The first misstates the offer: it is a fixed discount plus no price rises, not a guaranteed lowest price. No decision supports the second. Both fall under the website's "no invented claims" rule |
