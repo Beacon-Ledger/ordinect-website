@@ -1,0 +1,58 @@
+---
+import { PRICING_BANDS } from "@/consts";
+import { formatRange, formatRate } from "@/lib/pricing";
+---
+
+<div class="overflow-x-auto rounded-xl border" style="border-color: var(--border); background-color: var(--surface);">
+  <table class="w-full text-left text-sm" id="band-table">
+    <caption class="sr-only">Monthly price by number of active clients, from launch</caption>
+    <thead>
+      <tr style="color: var(--text-sec); border-bottom: 1px solid var(--border);">
+        <th scope="col" class="px-5 py-3 font-medium">Active clients</th>
+        <th scope="col" class="px-5 py-3 font-medium">Band</th>
+        <th scope="col" class="px-5 py-3 font-medium">Price</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        PRICING_BANDS.map((band) => (
+          <tr
+            data-from={band.from}
+            data-to={band.to ?? ""}
+            style="border-bottom: 1px solid var(--border-light); color: var(--text);"
+          >
+            <td class="px-5 py-3">{formatRange(band)}</td>
+            <th scope="row" class="px-5 py-3 font-semibold">{band.name}</th>
+            <td class="px-5 py-3">
+              {band.kind === "flat"
+                ? band.pence === 0
+                  ? "Free"
+                  : `${formatRate(band)} a month`
+                : `${formatRate(band)} per client, per month`}
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  #band-table tr[aria-current="true"] {
+    background-color: var(--accent-soft);
+    font-weight: 600;
+  }
+</style>
+
+<script>
+  // The calculator announces its client count; mark the band it falls in.
+  window.addEventListener("pricing:clients", (e) => {
+    const n = (e as CustomEvent<number>).detail;
+    document.querySelectorAll<HTMLElement>("#band-table tbody tr").forEach((row) => {
+      const from = Number(row.dataset.from);
+      const to = row.dataset.to === "" ? Infinity : Number(row.dataset.to);
+      if (n >= from && n <= to) row.setAttribute("aria-current", "true");
+      else row.removeAttribute("aria-current");
+    });
+  });
+</script>

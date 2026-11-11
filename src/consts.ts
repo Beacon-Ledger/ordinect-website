@@ -34,67 +34,33 @@ export const FOOTER_LINKS = {
   ],
 } as const;
 
-export interface PricingTier {
+/**
+ * The band schedule: the single source of every price on the site. Read by
+ * PricingBandTable.astro, PricingCalculator.tsx and StructuredData.astro.
+ * Rates are from docs/founding-discount-and-growth-incentives.md section 1
+ * (confirmed 11 November 2026, #53). All money is whole pence.
+ *
+ * Marginal, like income tax: each client is charged at its own band's rate.
+ * Band names are labels for size only and never imply a feature difference.
+ *
+ * kind "flat": the band costs `pence` in total once the firm reaches it.
+ * kind "per-client": every client in the band costs `pence`.
+ * `to: null` is open-ended.
+ */
+export interface PricingBand {
   name: string;
-  price: string;
-  period: string;
-  description: string;
-  cta: string;
-  featured: boolean;
-  features: string[];
+  from: number;
+  to: number | null;
+  kind: "flat" | "per-client";
+  pence: number;
 }
 
-export const PRICING_TIERS: PricingTier[] = [
-  {
-    name: "Starter",
-    price: "\u00a349",
-    period: "/month",
-    description: "For sole practitioners getting organised.",
-    cta: "Get Early Access",
-    featured: false,
-    features: [
-      "Up to 50 clients",
-      "Compliance calendar",
-      "Client portal",
-      "Email support",
-      "Xero integration",
-      "Basic reporting",
-    ],
-  },
-  {
-    name: "Professional",
-    price: "\u00a399",
-    period: "/month",
-    description: "For growing firms that need AI-powered automation.",
-    cta: "Get Early Access",
-    featured: true,
-    features: [
-      "Up to 250 clients",
-      "Everything in Starter",
-      "AI compliance agents",
-      "Client lifecycle automation",
-      "Sage & Xero integration",
-      "Team collaboration",
-      "Advanced reporting",
-      "Priority support",
-    ],
-  },
-  {
-    name: "Enterprise",
-    price: "Custom",
-    period: "",
-    description: "For multi-office firms with bespoke requirements.",
-    cta: "Contact Us",
-    featured: false,
-    features: [
-      "Unlimited clients",
-      "Everything in Professional",
-      "Custom AI agent workflows",
-      "White-label client portal",
-      "Dedicated account manager",
-      "SLA & uptime guarantee",
-      "API access",
-      "On-premise option",
-    ],
-  },
-] as const;
+export const PRICING_BANDS: readonly PricingBand[] = [
+  { name: "Free", from: 1, to: 5, kind: "flat", pence: 0 },
+  { name: "Starter", from: 6, to: 25, kind: "flat", pence: 2900 },
+  { name: "Growth", from: 26, to: 100, kind: "per-client", pence: 65 },
+  { name: "Practice", from: 101, to: 250, kind: "per-client", pence: 30 },
+  { name: "Firm", from: 251, to: 500, kind: "per-client", pence: 22 },
+  { name: "Scale", from: 501, to: 1000, kind: "per-client", pence: 15 },
+  { name: "Enterprise", from: 1001, to: null, kind: "per-client", pence: 10 },
+];

@@ -21,17 +21,23 @@ UK accounting practices, from sole practitioners to multi-office firms. It is no
 
 ## Pricing
 
-Published pre-launch pricing, per month:
+Ordinect is free during the beta. Prices from launch are per active client, not per user, with unlimited users, every feature and no setup fee on every band. Rates are marginal: each client is charged at the rate for the band it falls in.
 
-- **Starter — £49**: up to 50 clients, compliance calendar, client portal, Xero integration, email support.
-- **Professional — £99**: up to 250 clients, adds AI compliance agents, client lifecycle automation, Sage integration, team collaboration, priority support.
-- **Enterprise — custom**: unlimited clients, custom AI agent workflows, white-label client portal, dedicated account manager, SLA, API access, on-premise option.
+- **Free**: 1–5 clients, £0.
+- **Starter**: 6–25 clients, £29 a month.
+- **Growth**: 26–100 clients, 65p per client.
+- **Practice**: 101–250 clients, 30p per client.
+- **Firm**: 251–500 clients, 22p per client.
+- **Scale**: 501–1,000 clients, 15p per client.
+- **Enterprise**: 1,001+ clients, 10p per client.
+
+Band names describe size only; they do not change what a firm gets. Prices exclude VAT.
 
 ## Pages
 
 - [Home](https://ordinect.com/): product overview and positioning.
 - [Features](https://ordinect.com/features): detailed capability breakdown.
-- [Pricing](https://ordinect.com/pricing): the three tiers above.
+- [Pricing](https://ordinect.com/pricing): the per-client band table, the beta terms and a price calculator.
 - [Waitlist](https://ordinect.com/waitlist): early-access signup, and the only way to get the product today.
 - [Blog](https://ordinect.com/blog): guidance on UK compliance and practice management.
 - [Privacy Policy](https://ordinect.com/privacy): UK GDPR basis, retention, and data rights.
