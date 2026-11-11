@@ -4,6 +4,34 @@ import type { PricingBand } from "../consts";
 export const CALCULATOR_MAX = 1000;
 export const CALCULATOR_DEFAULT = 25;
 
+/**
+ * The slider is a position, not a client count. A linear 1–1,000 track gave the
+ * 10–150 range — where `docs/pricing-page-copy.md` §4.1 says the target buyer
+ * sits — only 14% of its travel. Squaring the position doubles that to 28.7%
+ * and puts the whole 1–150 range in the left 39%, while leaving the rest usable
+ * for the larger firms the band table still has to sell. (#71)
+ *
+ * `clients` is the state, not `position`: the number input must round-trip an
+ * exact value, and a position cannot represent every count near the top.
+ */
+export const SLIDER_RESOLUTION = 1000;
+
+export function clientsFromPosition(position: number): number {
+  const p = Math.min(1, Math.max(0, position / SLIDER_RESOLUTION));
+  return Math.min(CALCULATOR_MAX, Math.max(1, Math.round(CALCULATOR_MAX * p * p)));
+}
+
+export function positionFromClients(clients: number): number {
+  const n = Math.min(CALCULATOR_MAX, Math.max(1, clients));
+  return Math.round(SLIDER_RESOLUTION * Math.sqrt(n / CALCULATOR_MAX));
+}
+
+/** Clamp a typed client count into the range the calculator prices. */
+export function clampClients(value: number): number {
+  if (!Number.isFinite(value)) return CALCULATOR_DEFAULT;
+  return Math.min(CALCULATOR_MAX, Math.max(1, Math.floor(value)));
+}
+
 /** The band a given client count falls in. */
 export function bandFor(bands: readonly PricingBand[], clients: number): PricingBand {
   const n = Math.max(1, Math.floor(clients));
@@ -58,4 +86,24 @@ export function formatRate(band: PricingBand): string {
 export function formatRange(band: PricingBand): string {
   if (band.to === null) return `${band.from.toLocaleString("en-GB")}+`;
   return `${band.from.toLocaleString("en-GB")}–${band.to.toLocaleString("en-GB")}`;
+}
+
+/**
+ * The average per client across a band, as a range — "£4.83 → £1.16".
+ *
+ * An average belongs to a client count, not to a band: inside Growth it runs
+ * from £1.14 at 26 clients to 78p at 100. That is why this is a range and not a
+ * figure, and why it is computed from the schedule rather than written down.
+ * Printed beside the marginal rates the averages are continuous across every
+ * boundary except 5→6, which is visible proof the model has no cliff edges.
+ */
+export function averageRangeFor(bands: readonly PricingBand[], band: PricingBand): string {
+  // Nothing to average while the band is free.
+  if (band.kind === "flat" && band.pence === 0) return "—";
+  // The open-ended band has no top to average to, and its price cell already
+  // reads "talk to us" — repeating it in both columns reads as a mistake.
+  if (band.to === null) return "—";
+  const low = monthlyTotalPence(bands, band.from) / band.from;
+  const high = monthlyTotalPence(bands, band.to) / band.to;
+  return `${formatUnit(low)} → ${formatUnit(high)}`;
 }

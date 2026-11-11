@@ -1,6 +1,6 @@
 ---
 import { PRICING_BANDS } from "@/consts";
-import { formatRange, formatRate } from "@/lib/pricing";
+import { averageRangeFor, formatRange, formatRate } from "@/lib/pricing";
 ---
 
 <div class="overflow-x-auto rounded-xl border" style="border-color: var(--border); background-color: var(--surface);">
@@ -11,6 +11,7 @@ import { formatRange, formatRate } from "@/lib/pricing";
         <th scope="col" class="px-5 py-3 font-medium">Active clients</th>
         <th scope="col" class="px-5 py-3 font-medium">Band</th>
         <th scope="col" class="px-5 py-3 font-medium">Price</th>
+        <th scope="col" class="px-5 py-3 font-medium">Average per client</th>
       </tr>
     </thead>
     <tbody>
@@ -24,11 +25,19 @@ import { formatRange, formatRate } from "@/lib/pricing";
             <td class="px-5 py-3">{formatRange(band)}</td>
             <th scope="row" class="px-5 py-3 font-semibold">{band.name}</th>
             <td class="px-5 py-3">
-              {band.kind === "flat"
-                ? band.pence === 0
-                  ? "Free"
-                  : `${formatRate(band)} a month`
-                : `${formatRate(band)} per client, per month`}
+              {/* The open-ended band quotes no rate: the calculator stops at
+                  CALCULATOR_MAX, so a figure here invites a sum the control
+                  cannot do. Matches founding-discount §1. (#71) */}
+              {band.to === null
+                ? "talk to us"
+                : band.kind === "flat"
+                  ? band.pence === 0
+                    ? "Free"
+                    : `${formatRate(band)} a month`
+                  : `${formatRate(band)} per client, per month`}
+            </td>
+            <td class="px-5 py-3 tabular-nums" style="color: var(--text-sec);">
+              {averageRangeFor(PRICING_BANDS, band)}
             </td>
           </tr>
         ))
