@@ -57,6 +57,11 @@ jobs:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      # PINNED EXACTLY, not `vercel@65`. The floating major resolved to 65.11.0
+      # on 4 Nov and 65.12.1 on 6 Nov, so no failure here was reproducible
+      # against a known version. 65.12.1 is verified working against this
+      # project.
+      VERCEL_CLI: vercel@65.12.1
     steps:
       # The commit Verify actually passed on, not whatever main points at by the
       # time this job starts. Without this, a merge landing during the run would
@@ -96,6 +101,80 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # ---------------------------------------------------------------------
+      # WHY A PREFLIGHT EXISTS
+      #
+      # Every run of this workflow between 4 and 6 Nov 2026 failed on the FIRST
+      # authenticated CLI call, `vercel pull`, with:
+      #
+      #   Error: Not able to load user because of unexpected error:
+      #   User not found. (404)
+      #
+      # That message names none of the three secrets, so four runs produced four
+      # identical unactionable logs and the live site sat frozen for a week. The
+      # step below is lifted from `ordinect-platform`'s `deploy-staging.yml`,
+      # which exists for the same reason: it proves the TOKEN resolves to a user
+      # and can see the ORG before the build spends five minutes finding out.
+      #
+      # Diagnosed 11 Nov 2026 by elimination, against this project:
+      #   - `--scope` with the team_... id resolves fine (-> femstar08s-projects)
+      #   - CLI 65.12.1 authenticates fine with a valid credential
+      #   - `vercel pull` and `vercel build --prod` both succeed
+      # So the token was the only fault. `whoami` is the one call that says so.
+      # ---------------------------------------------------------------------
+      - name: The secrets have the right shape
+        run: |
+          set -euo pipefail
+          case "$VERCEL_PROJECT_ID" in
+            prj_*) ;;
+            *) echo "::error::VERCEL_PROJECT_ID must be the prj_... id, not the project name."
+               echo "::error::Vercel -> the project -> Settings -> General -> Project ID."
+               exit 1 ;;
+          esac
+          # A slug and a team_.../user_... id are BOTH valid here: `--scope`
+          # accepts either, and this project is verified working with the id.
+          # Only an obviously malformed value is rejected. Do not tighten this
+          # to require one form - an earlier version of this guard in the
+          # platform repo rejected a correct slug.
+          case "$VERCEL_ORG_ID" in
+            *" "*|*/*) echo "::error::VERCEL_ORG_ID contains a space or a slash."
+                       exit 1 ;;
+          esac
+          printf '%s\n' "Secret shapes look right."
+
+      - name: The token authenticates, and can see this project
+        run: |
+          set -euo pipefail
+          # No --scope here. This isolates the TOKEN: if `whoami` fails, the
+          # token is the fault and the org id is irrelevant.
+          if ! who=$(npx --yes "$VERCEL_CLI" whoami --token="$VERCEL_TOKEN" 2>&1 | tail -1); then
+            echo "::error::VERCEL_TOKEN does not authenticate. This is the token, not the org id."
+            echo "::error::A 'User not found (404)' here means the token is invalid, revoked,"
+            echo "::error::or was stored with surrounding whitespace."
+            echo "::error::Mint a new one at vercel.com/account/tokens, then set it with:"
+            echo "::error::  read -rs T && printf %s \"\$T\" | gh secret set VERCEL_TOKEN --env production"
+            exit 1
+          fi
+          printf '%s\n' "Authenticated as: $who"
+
+          if npx --yes "$VERCEL_CLI" project ls \
+               --token="$VERCEL_TOKEN" --scope "$VERCEL_ORG_ID" >/dev/null 2>&1; then
+            printf '%s\n' "The token can see VERCEL_ORG_ID's projects."
+          else
+            # The token works but the scope does not, so print what it CAN
+            # reach. This turns the next run into the answer rather than
+            # another guess.
+            echo "::group::Scopes this token can reach"
+            npx --yes "$VERCEL_CLI" teams ls --token="$VERCEL_TOKEN" 2>&1 | tail -20 || true
+            echo "::endgroup::"
+            echo "::group::Projects in the token's default scope ($who)"
+            npx --yes "$VERCEL_CLI" project ls --token="$VERCEL_TOKEN" 2>&1 | tail -20 || true
+            echo "::endgroup::"
+            echo "::error::The token authenticates as '$who' but cannot see VERCEL_ORG_ID."
+            echo "::error::Set VERCEL_ORG_ID to one of the scopes listed above."
+            exit 1
+          fi
+
       # `vercel pull` fetches the project's PRODUCTION environment variables,
       # which is where the BREVO_* values live. They are read only by
       # src/pages/api/waitlist.ts at request time — never at build time, and
@@ -104,7 +183,7 @@ jobs:
       - name: Build and deploy to Vercel production
         run: |
           set -euo pipefail
-          vercel() { npx --yes vercel@65 "$@" --token="$VERCEL_TOKEN" --scope "$VERCEL_ORG_ID"; }
+          vercel() { npx --yes "$VERCEL_CLI" "$@" --token="$VERCEL_TOKEN" --scope "$VERCEL_ORG_ID"; }
 
           mkdir -p .vercel
           printf '{"projectId":"%s","orgId":"%s"}\n' \
@@ -125,7 +204,7 @@ jobs:
           # VERCEL_ORG_ID/VERCEL_PROJECT_ID are unset for this one call: passing
           # them alongside --scope makes the CLI reject the combination.
           out=$(env -u VERCEL_ORG_ID -u VERCEL_PROJECT_ID \
-                  npx --yes vercel@65 deploy --prebuilt --prod \
+                  npx --yes "$VERCEL_CLI" deploy --prebuilt --prod \
                   --token="$VERCEL_TOKEN" 2>&1) || {
             echo "$out"; echo "::error::vercel deploy failed"; exit 1; }
           echo "$out"
