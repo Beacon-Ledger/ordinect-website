@@ -4,7 +4,14 @@ import { useRef, useState } from "react";
 import {
   INTENTS,
   INTENT_COPY,
+  CLIENT_COUNTS,
+  PM_TOOLS,
+  FOUNDING_INTERESTS,
+  MAIN_PROBLEMS,
+  MAX_PROBLEMS,
+  NOTE_MAX,
   waitlistSchema,
+  type Source,
   type Intent,
   type WaitlistData,
 } from "@/lib/waitlist";
@@ -25,7 +32,7 @@ const fieldStyle = (hasError: boolean) => ({
   color: "var(--text)",
 });
 
-export default function WaitlistForm() {
+export default function WaitlistForm({ source = "website" }: { source?: Source }) {
   const [status, setStatus] = useState<FormStatus>("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [confirmedIntent, setConfirmedIntent] = useState<Intent>("demo");
@@ -43,15 +50,18 @@ export default function WaitlistForm() {
     register,
     handleSubmit,
     watch,
+    setValue,
     formState: { errors },
     reset,
   } = useForm<WaitlistData>({
     resolver: zodResolver(waitlistSchema),
     // The funnel is demo-led, so the demo path is what a visitor gets by default.
-    defaultValues: { intent: "demo" },
+    defaultValues: { intent: "demo", mainProblems: [], pmToolOther: "", mainProblemNote: "" },
   });
 
   const selectedIntent = watch("intent");
+  const selectedTool = watch("pmTool");
+  const selectedProblems = watch("mainProblems") ?? [];
 
   const onSubmit = async (data: WaitlistData) => {
     setStatus("submitting");
@@ -63,6 +73,7 @@ export default function WaitlistForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...data,
+          source,
           "contact-reference": honeypotRef.current?.value ?? "",
           elapsedMs: Date.now() - renderedAt.current,
         }),
@@ -76,7 +87,7 @@ export default function WaitlistForm() {
 
       setConfirmedIntent(data.intent);
       setStatus("success");
-      reset({ intent: data.intent });
+      reset({ intent: data.intent, mainProblems: [], pmToolOther: "", mainProblemNote: "" });
     } catch (err) {
       setStatus("error");
       setErrorMessage(
@@ -234,6 +245,146 @@ export default function WaitlistForm() {
           </p>
         )}
       </div>
+
+
+      <div>
+        <label htmlFor="clientCount" className="mb-1 block text-sm font-medium" style={{ color: "var(--text)" }}>
+          How many active clients does your practice have?
+        </label>
+        <select
+          id="clientCount"
+          {...register("clientCount")}
+          aria-invalid={Boolean(errors.clientCount)}
+          className="min-h-11 w-full rounded-lg border px-4 py-3 text-sm outline-none transition-colors"
+          style={fieldStyle(Boolean(errors.clientCount))}
+          defaultValue=""
+        >
+          <option value="" disabled>Select one</option>
+          {CLIENT_COUNTS.map((o) => (
+            <option key={o} value={o}>{o}</option>
+          ))}
+        </select>
+        {errors.clientCount && (
+          <p className="mt-1 text-xs" style={{ color: "var(--danger)" }}>{errors.clientCount.message}</p>
+        )}
+      </div>
+
+      <div>
+        <label htmlFor="pmTool" className="mb-1 block text-sm font-medium" style={{ color: "var(--text)" }}>
+          What is your main practice management tool today?
+        </label>
+        <select
+          id="pmTool"
+          {...register("pmTool")}
+          aria-invalid={Boolean(errors.pmTool)}
+          className="min-h-11 w-full rounded-lg border px-4 py-3 text-sm outline-none transition-colors"
+          style={fieldStyle(Boolean(errors.pmTool))}
+          defaultValue=""
+        >
+          <option value="" disabled>Select one</option>
+          {PM_TOOLS.map((o) => (
+            <option key={o} value={o}>{o}</option>
+          ))}
+        </select>
+        {errors.pmTool && (
+          <p className="mt-1 text-xs" style={{ color: "var(--danger)" }}>{errors.pmTool.message}</p>
+        )}
+        {selectedTool === "Other" && (
+          <div className="mt-3">
+            <label htmlFor="pmToolOther" className="mb-1 block text-sm" style={{ color: "var(--text)" }}>
+              Which tool?
+            </label>
+            <input
+              id="pmToolOther"
+              type="text"
+              maxLength={100}
+              {...register("pmToolOther")}
+              aria-invalid={Boolean(errors.pmToolOther)}
+              className="min-h-11 w-full rounded-lg border px-4 py-3 text-sm outline-none transition-colors"
+              style={fieldStyle(Boolean(errors.pmToolOther))}
+            />
+            {errors.pmToolOther && (
+              <p className="mt-1 text-xs" style={{ color: "var(--danger)" }}>{errors.pmToolOther.message}</p>
+            )}
+          </div>
+        )}
+      </div>
+
+      <fieldset className="space-y-2">
+        <legend className="text-sm font-medium" style={{ color: "var(--text)" }}>
+          Would you like one of the founding places?
+        </legend>
+        {FOUNDING_INTERESTS.map((o) => (
+          <label key={o} className="flex min-h-11 cursor-pointer items-center gap-3 text-sm" style={{ color: "var(--text)" }}>
+            <input
+              type="radio"
+              value={o}
+              {...register("foundingInterest")}
+              className="h-5 w-5 shrink-0"
+              style={{ accentColor: "var(--accent)" }}
+            />
+            {o}
+          </label>
+        ))}
+        {errors.foundingInterest && (
+          <p className="text-xs" style={{ color: "var(--danger)" }}>{errors.foundingInterest.message}</p>
+        )}
+      </fieldset>
+
+      <fieldset className="space-y-2">
+        <legend className="text-sm font-medium" style={{ color: "var(--text)" }}>
+          What would you most like your practice software to fix? Pick up to two. (Optional)
+        </legend>
+        {MAIN_PROBLEMS.map((o) => {
+          const checked = selectedProblems.includes(o);
+          const atLimit = selectedProblems.length >= MAX_PROBLEMS && !checked;
+          return (
+            <label
+              key={o}
+              className="flex min-h-11 cursor-pointer items-center gap-3 text-sm"
+              style={{ color: atLimit ? "var(--text-muted)" : "var(--text)" }}
+            >
+              <input
+                type="checkbox"
+                checked={checked}
+                disabled={atLimit}
+                onChange={() =>
+                  setValue(
+                    "mainProblems",
+                    checked ? selectedProblems.filter((p) => p !== o) : [...selectedProblems, o],
+                    { shouldValidate: true }
+                  )
+                }
+                className="h-5 w-5 shrink-0"
+                style={{ accentColor: "var(--accent)" }}
+              />
+              {o}
+            </label>
+          );
+        })}
+        {errors.mainProblems && (
+          <p className="text-xs" style={{ color: "var(--danger)" }}>
+            {errors.mainProblems.message ?? "Please check your choices"}
+          </p>
+        )}
+        <div className="pt-2">
+          <label htmlFor="mainProblemNote" className="mb-1 block text-sm" style={{ color: "var(--text)" }}>
+            Anything else? (Optional, up to {NOTE_MAX} characters)
+          </label>
+          <textarea
+            id="mainProblemNote"
+            rows={3}
+            maxLength={NOTE_MAX}
+            {...register("mainProblemNote")}
+            aria-invalid={Boolean(errors.mainProblemNote)}
+            className="w-full rounded-lg border px-4 py-3 text-sm outline-none transition-colors"
+            style={fieldStyle(Boolean(errors.mainProblemNote))}
+          />
+          {errors.mainProblemNote && (
+            <p className="mt-1 text-xs" style={{ color: "var(--danger)" }}>{errors.mainProblemNote.message}</p>
+          )}
+        </div>
+      </fieldset>
 
       {/*
         Honeypot. Hidden from people and assistive tech; bots that fill every
