@@ -51,7 +51,12 @@ website/
     │   │                        # "Powered by Beacon & Ledger"
     │   ├── Button.astro         # token-styled primary/ghost/secondary variants
     │   ├── Section.astro        # consistent vertical rhythm wrapper
-    │   ├── FeatureBlock.astro   # icon (Lucide) + headline + description
+    │   ├── FeatureBlock.astro   # icon (Lucide) + headline + description,
+    │   │                        # plus an optional `status` prop (see
+    │   │                        # Capability status below)
+    │   ├── StatusBadge.astro    # inline "Coming soon" pill for a single
+    │   │                        # capability — not ComingSoon.astro, which is
+    │   │                        # a whole-page placeholder
     │   ├── PricingBandTable.astro  # every band, ascending, free first
     │   ├── PricingCalculator.tsx   # React island: client-count slider, marginal
     │   │                            # bands, monthly total + per-client unit price
@@ -232,6 +237,35 @@ relationship and nothing more.
 
 Do not re-add `accounting.astro` or `advisory.astro` from an issue body; this
 section is newer than those issues.
+
+---
+
+## Capability status — "coming soon" is a claim too
+
+Ordinect is pre-launch. `public/llms.txt` says so sitewide, but the HTML pages state individual
+capabilities in the present tense, so each one reads as built. Three are not: **Xero and Sage
+two-way sync, AI agents, and the branded client portal** (owner, 11 Nov 2026 — see #56).
+
+The rule:
+
+- A capability that is not live carries a visible status next to the claim, rendered by
+  `src/components/StatusBadge.astro`. One component, one string — never a per-page literal.
+- `FeatureBlock.astro` takes an optional `status` prop. Called without it, it must render exactly
+  as before, so unbadged blocks are untouched.
+- **Only the owner decides what is live.** No agent may add, remove or move a status badge on its
+  own reading of the product or of the platform repository. Code existing in
+  `Beacon-Ledger/ordinect-platform` does not mean the capability is available to a beta customer.
+  This is the "No invented claims" rule in CLAUDE.md applied in the other direction: inventing
+  availability is the same fault as inventing a price.
+- Badging some capabilities makes every unbadged one an implicit claim of availability. So the
+  status list is owner-maintained and reviewed whenever a capability ships.
+- `StructuredData.astro`'s `featureList` is a machine-readable claim to search engines and LLM
+  crawlers. Schema.org has no "coming soon" qualifier for a `featureList` entry: either omit the
+  entry or qualify it in its own text. **Do not invent schema vocabulary.** The `Offer` nodes'
+  `availability: PreOrder` is the correct product-level signal and stays.
+
+Blog posts that discuss portals, Xero or Sage as market commentary about other vendors are not
+Ordinect capability claims and carry no badge.
 
 ---
 
