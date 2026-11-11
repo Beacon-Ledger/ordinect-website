@@ -1,5 +1,5 @@
 ---
-import { SITE, PRICING_TIERS } from "@/consts";
+import { SITE, PRICING_BANDS } from "@/consts";
 
 interface Props {
   /** Adds the SoftwareApplication node. Only for pages that are about the
@@ -58,29 +58,28 @@ const website = {
   inLanguage: "en-GB",
 };
 
-// Prices come straight from PRICING_TIERS so the markup can never drift from
-// what the pricing table renders. "Custom" has no numeric price, so Enterprise
-// is described without an amount rather than with a made-up one.
-const offers = PRICING_TIERS.map((tier) => {
-  const numeric = tier.price.replace(/[^0-9.]/g, "");
+// Prices come straight from PRICING_BANDS so the markup can never drift from
+// the band table or the calculator. Per-client bands are priced per active
+// client per month; the flat bands are the monthly price once a firm is in them.
+const offers = PRICING_BANDS.map((band) => {
+  const price = (band.pence / 100).toString();
+  const perClient = band.kind === "per-client";
   return {
     "@type": "Offer",
-    name: tier.name,
-    description: tier.description,
-    ...(numeric
-      ? {
-          price: numeric,
-          priceCurrency: "GBP",
-          priceSpecification: {
-            "@type": "UnitPriceSpecification",
-            price: numeric,
-            priceCurrency: "GBP",
-            unitText: "MONTH",
-            billingDuration: 1,
-            billingIncrement: 1,
-          },
-        }
-      : {}),
+    name: `${band.name} band`,
+    description: perClient
+      ? `Active clients ${band.from}${band.to === null ? "+" : `–${band.to}`}, per client per month. Every feature included.`
+      : `Up to ${band.to} active clients, per month. Every feature included.`,
+    price,
+    priceCurrency: "GBP",
+    priceSpecification: {
+      "@type": "UnitPriceSpecification",
+      price,
+      priceCurrency: "GBP",
+      unitText: perClient ? "active client per month" : "MONTH",
+      billingDuration: 1,
+      billingIncrement: 1,
+    },
     // Pre-launch: there is a waitlist, not a checkout. Saying otherwise would
     // be a lie the rich result repeats.
     availability: "https://schema.org/PreOrder",

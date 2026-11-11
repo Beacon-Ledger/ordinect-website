@@ -1,32 +1,109 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Section from "@/components/Section.astro";
-import PricingTable from "@/components/PricingTable.astro";
+import PricingBandTable from "@/components/PricingBandTable.astro";
+import PricingCalculator from "@/components/PricingCalculator";
 import WaitlistCTA from "@/components/WaitlistCTA.astro";
 ---
 
 <BaseLayout
   product
   title="Pricing"
-  description="Simple, transparent pricing for UK accounting firms. Start with Starter, grow into Professional, or go Enterprise."
+  description="Priced per active client, not per user. Free up to 5 clients, £29 a month up to 25, unlimited users and every feature on every band. Free during the beta."
 >
   <Section>
     <div class="mx-auto max-w-3xl text-center">
       <h1 class="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl" style="color: var(--text);">
-        Simple, transparent
-        <span style="color: var(--accent);">pricing</span>
+        Free up to 5 clients. £29 a month up to 25. Unlimited users on every plan.
       </h1>
       <p class="mt-6 text-lg leading-relaxed" style="color: var(--text-sec);">
-        No hidden fees, no per-user gotchas. Pick the plan that fits your firm
-        and scale when you're ready.
+        Priced per client, not per person. No setup fee. One feature set across
+        every band.
       </p>
+    </div>
+
+    <div
+      class="mx-auto mt-12 max-w-3xl rounded-xl border p-6"
+      style="background-color: var(--accent-soft); border-color: var(--accent-border);"
+    >
+      <p style="color: var(--text);"><strong>Free during the beta.</strong> Every feature, unlimited users, no card.</p>
+      <p class="mt-3" style="color: var(--text);"><strong>Ten founding places.</strong> Founding firms keep a fixed discount for life — 30% of their price when pricing begins, locked in pounds — and their prices never go up.</p>
+      <p class="mt-3" style="color: var(--text);"><strong>No surprises when pricing starts.</strong> You get at least 60 days' notice in writing. If you decide not to pay, you keep read-only access to everything you put in, for as long as you like. You never lose your data.</p>
     </div>
   </Section>
 
   <Section background="surface">
-    <PricingTable />
-    <p class="mt-12 text-center text-sm" style="color: var(--text-muted);">
-      All prices exclude VAT. Annual billing available at launch with 2 months free.
+    <div class="mx-auto max-w-3xl">
+      <h2 class="text-2xl font-bold tracking-tight" style="color: var(--text);">Prices from launch</h2>
+      <p class="mt-3" style="color: var(--text-sec);">
+        Everything is included in every band. The band names describe the size
+        of your client list, nothing else.
+      </p>
+      <div class="mt-8">
+        <PricingBandTable />
+      </div>
+      <p class="mt-4 text-sm" style="color: var(--text-sec);">
+        Each client is charged at the rate for the band it falls in, like income
+        tax. Your 250th client costs 30p. Your 20th cost £1.16.
+      </p>
+      <p class="mt-2 text-sm" style="color: var(--text-muted);">All prices exclude VAT.</p>
+
+      <ul class="mt-10 grid gap-6 sm:grid-cols-3">
+        <li>
+          <p class="text-xl font-bold" style="color: var(--text);">Unlimited users</p>
+          <p class="mt-1 text-sm" style="color: var(--text-sec);">Add your whole team. No per-seat charge.</p>
+        </li>
+        <li>
+          <p class="text-xl font-bold" style="color: var(--text);">No setup fee</p>
+          <p class="mt-1 text-sm" style="color: var(--text-sec);">Nothing to pay to get started.</p>
+        </li>
+        <li>
+          <p class="text-xl font-bold" style="color: var(--text);">One feature set</p>
+          <p class="mt-1 text-sm" style="color: var(--text-sec);">Every feature, in every band.</p>
+        </li>
+      </ul>
+    </div>
+  </Section>
+
+  <Section narrow>
+    <h2 class="text-2xl font-bold tracking-tight" style="color: var(--text);">What would you pay?</h2>
+    <div class="mt-6">
+      <PricingCalculator client:load />
+    </div>
+  </Section>
+
+  <Section background="surface" narrow>
+    <h2 class="text-2xl font-bold tracking-tight" style="color: var(--text);">AML checks: your choice, either way</h2>
+    <p class="mt-4" style="color: var(--text-sec);">
+      AML costs real money per check, so we do not hide it in the subscription
+      and hope you are an average firm.
+    </p>
+    <p class="mt-4" style="color: var(--text-sec);">
+      <strong style="color: var(--text);">Bring your own key.</strong> Already
+      have an account with a provider? Connect it. You keep your own contract
+      and your own rates, and we never touch the billing.
+    </p>
+    <p class="mt-4" style="color: var(--text-sec);">
+      <strong style="color: var(--text);">Or use ours.</strong> No contract to
+      negotiate, no minimum commitment. You pay per check, and you can see
+      exactly what you have spent and on which client.
+    </p>
+    <p class="mt-4" style="color: var(--text-sec);">
+      Per-check price: <strong style="color: var(--text);">[to be confirmed]</strong>.
+    </p>
+    <p class="mt-4" style="color: var(--text-sec);">
+      We are adding providers over time. You are never locked to one, and you
+      are never locked to us.
+    </p>
+  </Section>
+
+  <Section narrow>
+    <h2 class="text-2xl font-bold tracking-tight" style="color: var(--text);">What counts as a client?</h2>
+    <p class="mt-4" style="color: var(--text-sec);">
+      An active client. Not archived ones. Not prospects — run as many
+      fact-finds as you like, you only pay when they sign. And a limited
+      company with four directors and two shareholders is one client, not
+      seven.
     </p>
   </Section>
 
