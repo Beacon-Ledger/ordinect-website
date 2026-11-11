@@ -2,6 +2,7 @@
 
 **Date:** 4 November 2026
 **Decisions taken:** base + bands + taper; sit between parity and premium; retire functional tiers but keep the names as band labels; publish the client definition.
+**Update, 9 November 2026:** items 6, 7 and 8 in §6 are now decided and written into the beta terms (`docs/commercial/beta-terms.md`, amended 9 Nov 2026). §3 and §4 are kept as the reasoning; where they say "current terms" they mean the terms before that amendment.
 **Open and addressed here:** how to structure the founding/beta discount so it does not become a cost or an admin burden, and what — if anything — should encourage firms up the bands.
 
 ---
@@ -64,7 +65,7 @@ Three implementation rules:
 
 ## 3. The founding discount — the problem you sensed is real
 
-The agreed beta terms are **30% off list, for life, capped at the first 10 public firms**, earned by delivering a case study and monthly feedback.
+The beta terms *as they stood on 4 November* were **30% off list, for life, capped at the first 10 public firms**, earned by delivering a case study and monthly feedback. **Superseded 9 Nov 2026** — the terms now carry D + F below, capped at the first 10 firms (the five invited firms hold five of the places). See `docs/commercial/beta-terms.md`.
 
 **Under tiered pricing that was a bounded promise. Under per-client pricing it is not.** The discount now scales with the firm's growth, forever:
 
@@ -87,7 +88,7 @@ The firms you most want to succeed are the ones the discount costs most. That is
 | **E** | 12 months free, then full list | Finite and clear | Lowest | Generous now, nothing later |
 | **F** | **Lifetime price-rise immunity** — no discount, but their rates never rise | Near zero, and you control it | None | Feels valuable, costs little |
 
-### Recommendation: D + F
+### Recommendation: D + F — **decided 9 Nov 2026**
 
 **A fixed cash discount frozen at the band they joined, plus immunity from future price rises.**
 
@@ -109,6 +110,8 @@ The terms make the discount contingent on a named case study and monthly feedbac
 
 Withdrawal is the expensive outcome. Design it out.
 
+**Decided 9 Nov 2026:** the discount and price-rise immunity are granted unconditionally, and the case-study bonus is **early access to new modules** (built as US-BT-002).
+
 ### 4.2 The "soft landing" promise cannot be honoured under per-client pricing
 
 The terms say a firm that declines to pay **"drops to a free tier — it does not lose access."**
@@ -122,6 +125,8 @@ Three ways to resolve it, in order of preference:
 | **Read-only plus full export, indefinitely** | They keep access to everything they put in and can get it out at any time, but cannot add or change. Honest, cheap, and consistent with the data-portability stance in the trust copy |
 | Free up to their current client count, frozen | Generous, and an unbounded liability of exactly the kind §3 is trying to avoid |
 | 90 days of full access, then read-only | A compromise; adds a date to track |
+
+**Decided 9 Nov 2026: read-only plus export, and the beta terms are reworded** (built as US-BT-004, with the export carried by #302). The original recommendation:
 
 **Recommendation: read-only plus export, and reword the beta terms now** — before a firm signs under a promise that cannot be kept. The sentence in the trust copy already does the heavy lifting: *"whether you stay or go, you can export everything you've put in."*
 
@@ -186,9 +191,9 @@ This is the one I would build. The others are supporting mechanics.
 | 3 | Band names kept, functional tiers retired | **Decided** — with the §2 guardrail |
 | 4 | Publish the client definition | **Decided** |
 | 5 | AML metered separately, BYO key or ours | **Decided** |
-| 6 | Founding discount | **Proposed: D + F** — frozen cash discount plus price-rise immunity. Needs your yes |
-| 7 | Case study as a condition of the discount | **Proposed: remove it**, attach to a separate benefit |
-| 8 | Beta soft-landing promise | **Needs rewording** — read-only plus export |
+| 6 | Founding discount | **Decided 9 Nov 2026: D + F** — frozen cash discount plus price-rise immunity |
+| 7 | Case study as a condition of the discount | **Decided 9 Nov 2026: removed** — the case study earns early access to new modules instead |
+| 8 | Beta soft-landing promise | **Decided 9 Nov 2026: read-only plus full export, indefinitely** |
 | 9 | Growth incentive | **Proposed: Ordinect Certified Practice**, plus directory listing |
 
-Items 6 to 9 change `commercial/beta-terms.md`, which is marked Agreed. Say the word and I will produce the amended version.
+Items 6 to 8 are in the amended beta terms, `docs/commercial/beta-terms.md` (9 Nov 2026). Item 9 is still a proposal and does not touch the terms.
