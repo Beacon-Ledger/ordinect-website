@@ -24,6 +24,7 @@ const ogImageUrl = new URL(ogImage, SITE.url).href;
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
+<link rel="alternate" hreflang="en-GB" href={canonical} />
 
 {
   SITE.googleSiteVerification && (
