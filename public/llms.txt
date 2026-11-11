@@ -10,10 +10,10 @@ Ordinect is a trading name of Beacon & Ledger Consulting Ltd, registered in Engl
 
 - **Compliance automation**: automated deadline tracking for Companies House filings, HMRC obligations, and AML requirements.
 - **Client lifecycle management**: prospect, onboarding, and annual cycle stages in one place.
-- **Xero and Sage integration**: two-way sync with the ledgers UK clients already use.
-- **AI agents**: draft engagement letters, chase missing client information, and flag compliance risks.
+- **Xero and Sage integration**: two-way sync with the ledgers UK clients already use. Coming soon: not yet available.
+- **AI agents**: draft engagement letters, chase missing client information, and flag compliance risks. Coming soon: not yet available.
 - **Team collaboration**: work assignment and capacity tracking through busy season.
-- **Client portal**: branded document upload, approvals, and progress tracking.
+- **Client portal**: branded document upload, approvals, and progress tracking. Coming soon: not yet available.
 
 ## Who it is for
 
