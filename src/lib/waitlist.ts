@@ -39,7 +39,7 @@ export const waitlistSubmissionSchema = waitlistSchema.extend({
    * Honeypot. Hidden from humans via CSS and aria-hidden; bots that fill
    * every field in the DOM will populate it. Must arrive empty.
    */
-  company: z.string().max(0).optional().default(""),
+  "contact-reference": z.string().max(0).optional().default(""),
   /**
    * How long the form was on screen before submission, in ms, measured
    * entirely in the browser. Sent as an elapsed duration rather than an

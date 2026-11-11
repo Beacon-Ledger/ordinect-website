@@ -72,7 +72,7 @@ export const POST: APIRoute = async ({ request }) => {
     // A populated honeypot fails max(0) and lands here too — but so does a
     // genuine validation slip, so only the honeypot gets the silent treatment.
     const honeypotTripped = parsed.error.issues.some(
-      (issue) => issue.path[0] === "company"
+      (issue) => issue.path[0] === "contact-reference"
     );
     if (honeypotTripped) return silentlyAccept();
 

@@ -63,7 +63,7 @@ export default function WaitlistForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...data,
-          company: honeypotRef.current?.value ?? "",
+          "contact-reference": honeypotRef.current?.value ?? "",
           elapsedMs: Date.now() - renderedAt.current,
         }),
       });
@@ -241,12 +241,12 @@ export default function WaitlistForm() {
         tabIndex — a screen reader reaching this field would fail the form.
       */}
       <div aria-hidden="true" className="absolute h-0 w-0 overflow-hidden opacity-0">
-        <label htmlFor="company">Company (leave this field empty)</label>
         <input
-          id="company"
+          id="contact-reference"
           ref={honeypotRef}
           type="text"
-          name="company"
+          name="contact-reference"
+          aria-label=""
           tabIndex={-1}
           autoComplete="off"
         />
