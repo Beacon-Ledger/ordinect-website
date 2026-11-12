@@ -127,7 +127,7 @@ infer or invent one.**
 | Document | What it governs |
 |---|---|
 | `docs/pricing-page-copy.md` §4 | The `/pricing` build spec — page order, calculator rules, the client definition |
-| `docs/pricing-page-copy.md` §3 | Copy for `/why-per-client`. **Not usable as it stands:** §5 decided competitors are named with no figures published, but §3 still quotes Karbon's and Pixie's prices. The owner must remove those figures before the page is built. See #30 |
+| `docs/pricing-page-copy.md` §3 | Copy for `/why-per-client`. **Caution cleared 12 November 2026 (#75):** the Karbon and Pixie figures and the TaxDome dollar quote are removed, so §3 now matches the option B decision in §5 and the account in `docs/about-page-copy.md` §3. Usable as it stands. See #30 |
 | `docs/founding-discount-and-growth-incentives.md` §1 | The band schedule: ranges, band names, rates |
 | `docs/founding-discount-and-growth-incentives.md` §2 | The band-naming guardrail |
 
