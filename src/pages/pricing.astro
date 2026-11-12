@@ -1,7 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Section from "@/components/Section.astro";
-import PricingBandTable from "@/components/PricingBandTable.astro";
 import PricingCalculator from "@/components/PricingCalculator";
 import WaitlistCTA from "@/components/WaitlistCTA.astro";
 ---
@@ -40,14 +39,12 @@ import WaitlistCTA from "@/components/WaitlistCTA.astro";
         of your client list, nothing else.
       </p>
       <div class="mt-8">
-        <PricingBandTable />
+        <PricingCalculator client:load />
       </div>
       <p class="mt-4 text-sm" style="color: var(--text-sec);">
         Each client is charged at the rate for the band it falls in. Your 250th
         client costs 30p. Your 26th cost 65p.
       </p>
-      <p class="mt-2 text-sm" style="color: var(--text-muted);">All prices exclude VAT.</p>
-
       <ul class="mt-10 grid gap-6 sm:grid-cols-3">
         <li>
           <p class="text-xl font-bold" style="color: var(--text);">Unlimited users</p>
@@ -62,13 +59,6 @@ import WaitlistCTA from "@/components/WaitlistCTA.astro";
           <p class="mt-1 text-sm" style="color: var(--text-sec);">Every feature, in every band.</p>
         </li>
       </ul>
-    </div>
-  </Section>
-
-  <Section narrow>
-    <h2 class="text-2xl font-bold tracking-tight" style="color: var(--text);">What would you pay?</h2>
-    <div class="mt-6">
-      <PricingCalculator client:load />
     </div>
   </Section>
 

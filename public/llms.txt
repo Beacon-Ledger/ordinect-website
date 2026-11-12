@@ -37,7 +37,7 @@ Band names describe size only; they do not change what a firm gets. Prices exclu
 
 - [Home](https://ordinect.com/): product overview and positioning.
 - [Features](https://ordinect.com/features): detailed capability breakdown.
-- [Pricing](https://ordinect.com/pricing): the per-client band table, the beta terms and a price calculator.
+- [Pricing](https://ordinect.com/pricing): the per-client price calculator, the beta terms and what counts as a client.
 - [Waitlist](https://ordinect.com/waitlist): early-access signup, and the only way to get the product today.
 - [Blog](https://ordinect.com/blog): guidance on UK compliance and practice management.
 - [Privacy Policy](https://ordinect.com/privacy): UK GDPR basis, retention, and data rights.

@@ -9,7 +9,7 @@ export const CALCULATOR_DEFAULT = 25;
  * 10–150 range — where `docs/pricing-page-copy.md` §4.1 says the target buyer
  * sits — only 14% of its travel. Squaring the position doubles that to 28.7%
  * and puts the whole 1–150 range in the left 39%, while leaving the rest usable
- * for the larger firms the band table still has to sell. (#71)
+ * for the larger firms the page still has to sell. (#71)
  *
  * `clients` is the state, not `position`: the number input must round-trip an
  * exact value, and a position cannot represent every count near the top.
@@ -60,66 +60,15 @@ export function monthlyTotalPence(bands: readonly PricingBand[], clients: number
   return total;
 }
 
-/** Total divided by client count, in (fractional) pence. */
-export function unitPricePence(bands: readonly PricingBand[], clients: number): number {
-  const n = Math.floor(clients);
-  return n < 1 ? 0 : monthlyTotalPence(bands, n) / n;
-}
-
-/** £29, £77.75 — whole pounds drop the pence. */
-export function formatPounds(pence: number): string {
-  const pounds = pence / 100;
-  return "£" + (Number.isInteger(pounds) ? String(pounds) : pounds.toFixed(2));
-}
-
-/** 49p under a pound, £1.16 above; rounded to the nearest penny. */
-export function formatUnit(pence: number): string {
-  const rounded = Math.round(pence);
-  return rounded < 100 ? `${rounded}p` : formatPounds(rounded);
-}
-
-export function formatRange(band: PricingBand): string {
-  if (band.to === null) return `${band.from.toLocaleString("en-GB")}+`;
-  return `${band.from.toLocaleString("en-GB")}–${band.to.toLocaleString("en-GB")}`;
-}
-
 /**
- * The average per client across a band, as a range — "£4.83 → £1.16".
+ * £246, £93 — the monthly total as a whole pound, for the calculator readout.
  *
- * An average belongs to a client count, not to a band: inside Growth it runs
- * from £1.14 at 26 clients to 78p at 100. That is why this is a range and not a
- * figure, and why it is computed from the schedule rather than written down.
- * The averages are continuous across every boundary except 5→6, which is
- * visible proof the model has no cliff edges.
+ * Rounded UP, never to nearest: the figure is a quote, and a quote that reads
+ * £92 against a real bill of £92.75 understates a price. Rounding up means the
+ * number on screen is never less than what the firm is actually charged. The
+ * £29 base band divides exactly, so the smallest firms see no rounding at all.
+ * Owner decision, 12 November 2026.
  */
-/**
- * What a firm in this band actually pays each month, as a range — "£29.65 →
- * £77.75". Computed from the schedule, never written down: the figures move
- * the moment a rate in PRICING_BANDS does.
- *
- * This replaced the marginal rate, which a cell reading "65p per client, per
- * month" beside a band of 26–100 clients was read as the whole monthly bill.
- * Owner decision, 12 November 2026. Note what that costs: the page now names
- * only two of the marginal rates, 65p and 30p, in the taper line under the
- * table. 22p, 15p and 10p appear nowhere on it. (#71)
- */
-export function totalRangeFor(bands: readonly PricingBand[], band: PricingBand): string {
-  if (band.kind === "flat" && band.pence === 0) return "Free";
-  // No top to the open-ended band, so no range to quote.
-  if (band.to === null) return "Get in touch";
-  const low = monthlyTotalPence(bands, band.from);
-  const high = monthlyTotalPence(bands, band.to);
-  // A flat band costs the same at both ends; "£29 → £29" reads as a fault.
-  return low === high ? formatPounds(low) : `${formatPounds(low)} → ${formatPounds(high)}`;
-}
-
-export function averageRangeFor(bands: readonly PricingBand[], band: PricingBand): string {
-  // Nothing to average while the band is free.
-  if (band.kind === "flat" && band.pence === 0) return "—";
-  // The open-ended band has no top to average to, and its price cell already
-  // reads "Get in touch" — repeating that in both columns reads as a mistake.
-  if (band.to === null) return "—";
-  const low = monthlyTotalPence(bands, band.from) / band.from;
-  const high = monthlyTotalPence(bands, band.to) / band.to;
-  return `${formatUnit(low)} → ${formatUnit(high)}`;
+export function formatWholePounds(pence: number): string {
+  return "£" + Math.ceil(pence / 100).toLocaleString("en-GB");
 }

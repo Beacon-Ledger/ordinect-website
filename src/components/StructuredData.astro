@@ -59,7 +59,7 @@ const website = {
 };
 
 // Prices come straight from PRICING_BANDS so the markup can never drift from
-// the band table or the calculator. Per-client bands are priced per active
+// the calculator. Per-client bands are priced per active
 // client per month; the flat bands are the monthly price once a firm is in them.
 const offers = PRICING_BANDS.map((band) => {
   const price = (band.pence / 100).toString();
