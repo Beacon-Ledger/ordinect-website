@@ -26,7 +26,10 @@ export const FOOTER_LINKS = {
     { label: "Pricing", href: "/pricing" },
     { label: "Waitlist", href: "/waitlist" },
   ],
-  company: [{ label: "Blog", href: "/blog" }],
+  company: [
+    { label: "About", href: "/about" },
+    { label: "Blog", href: "/blog" },
+  ],
   legal: [
     { label: "Privacy Policy", href: "/privacy" },
     { label: "Terms of Service", href: "/terms" },
