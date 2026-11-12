@@ -36,7 +36,7 @@ So the second user would have been free. **The barrier with Pixie was not seats 
 | **Per-seat pricing** | TaxDome (then), Karbon | You pay again to add a person, so a two-person firm with three clients pays twice for almost nothing |
 | **A high floor** | Pixie | Priced per client, but starts around £100 — so three clients cost the same as two hundred |
 
-Engager cleared both: priced per client, **and** it starts low. That is why it was the only one that worked.
+Engager cleared both: priced per client, **and** it starts low. Its pricing was the only one that worked — though the owner did not enjoy using it day to day (12 Nov), so it is not presented as the answer.
 
 And it sets up Ordinect's own answer as the logical conclusion rather than a giveaway: **per client, unlimited users, and a floor low enough that a three-client practice pays nothing at all.**
 
