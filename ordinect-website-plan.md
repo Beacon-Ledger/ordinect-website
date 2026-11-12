@@ -57,9 +57,11 @@ website/
     │   ├── StatusBadge.astro    # inline "Coming soon" pill for a single
     │   │                        # capability — not ComingSoon.astro, which is
     │   │                        # a whole-page placeholder
-    │   ├── PricingBandTable.astro  # every band, ascending, free first
     │   ├── PricingCalculator.tsx   # React island: client-count slider, marginal
-    │   │                            # bands, monthly total + per-client unit price
+    │   │                            # bands, monthly total in whole pounds.
+    │   │                            # PricingBandTable.astro was deleted 12 Nov
+    │   │                            # 2026 (#78) — do not reinstate it without
+    │   │                            # a new owner decision
     │   ├── WaitlistCTA.astro    # section wrapping the form island
     │   └── WaitlistForm.tsx     # React island (client:load) — Zod + react-hook-form
     │                            # submits to Brevo API
@@ -148,9 +150,13 @@ infer or invent one.**
 The band schedule is defined **once**, as `PRICING_BANDS` in `src/consts.ts`,
 and read by every surface that states a price:
 
-1. `PricingBandTable.astro` — the table on `/pricing`
-2. `PricingCalculator.tsx` — the slider
-3. `StructuredData.astro` — the JSON-LD `Offer` markup
+1. `PricingCalculator.tsx` — the slider
+2. `StructuredData.astro` — the JSON-LD `Offer` markup
+
+   Note what this means since the band table was removed (#78): the JSON-LD
+   still publishes an `Offer` per band, so search engines are served rates the
+   page itself no longer shows. That is a live inconsistency awaiting an owner
+   decision, not an oversight.
 
 A second copy of the figures is a second source of truth and will drift. Any
 issue that implies otherwise is wrong.
@@ -181,12 +187,14 @@ that section and nowhere else.
 Two further decisions on #53:
 
 - **One pull request.** #28, #29 and #31 ship together, built from #28: it
-  defines `PRICING_BANDS`, adds the band table and calculator, and retires
+  defines `PRICING_BANDS`, adds the band table and calculator (the table was
+  later removed, #78), and retires
   `PricingTable.astro`, the `PRICING_TIERS` JSON-LD, the `public/llms.txt`
   prices and the `pricing.astro` meta description in the same change.
 - **What the page says while Ordinect is in beta.** The beta block from
-  `docs/pricing-page-copy.md` §8 sits above the band table, and the table is
-  headed as the prices from launch. Nothing on the page says or implies that a
+  `docs/pricing-page-copy.md` §8 sits above the calculator, under the heading
+  "Prices from launch". (It sat above the band table until the table was
+  removed on 12 November 2026, #78.) Nothing on the page says or implies that a
   firm is charged today.
 
 ---
