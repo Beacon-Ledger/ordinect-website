@@ -50,17 +50,17 @@ Publishing the uncorrected version is a specific risk for you: you are an accoun
 >
 > When I started Beacon & Ledger I had three clients and a colleague working with me offshore. That is the whole firm. Two people, three clients.
 >
-> I went looking for practice management software and could not afford any of it.
+> I went looking for practice management software and kept hitting the same wall.
 >
 > **TaxDome** charged per seat, annually, paid up front. Adding my colleague meant buying a second licence for a year, in advance, to serve three clients.
 >
-> **Karbon** wanted around £59 a month including VAT to add him. For three clients.
+> **Karbon** charged per user too. Adding him meant paying again every month. For three clients.
 >
-> **Pixie** does not charge per user — but it starts at around £100 a month regardless of how many clients you have. Three clients, same price as a firm with two hundred.
+> **Pixie** does not charge per user, but its starting price felt far too high for a firm our size. Three clients, and we would have paid like a much bigger practice.
 >
-> Only **Engager** worked. Priced by the number of clients I looked after, with my colleague included at no extra cost. I could bring someone alongside me without it being a budget decision.
+> **Engager** got the pricing right. Priced by the number of clients I looked after, with my colleague included at no extra cost. I just didn't enjoy using it day to day.
 >
-> Since then **TaxDome has moved to per-client pricing too** — "less than a dollar per client a month, with your whole team included." They were right to. It tells you the model was the problem, not me.
+> Since then **TaxDome has moved to per-client pricing too**, with the whole team included. They were right to. It tells you the model was the problem, not me.
 >
 > ### What that taught us
 >
@@ -179,6 +179,7 @@ Two rules whichever you pick:
 | 5 | Entry price visible before any slider | **Decided 4 Nov** — §4.1–4.2 |
 | 6 | Build the calculator, retire `PricingTable.astro` | Website agent pipeline — see §7 |
 | 7 | Beta-state copy for `/waitlist` and `/pricing` | **Agreed 9 Nov** — §8, from the amended beta terms |
+| 8 | §3 figures removed, story aligned with `/about` | **12 Nov** — Karbon and Pixie figures and the TaxDome dollar quote removed (option B). Engager no longer "the only one that worked": the owner did not enjoy using it. Matches `docs/about-page-copy.md` §3. Clears the caution on #30 |
 
 ---
 
