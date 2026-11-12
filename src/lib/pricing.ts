@@ -89,17 +89,19 @@ export function formatRange(band: PricingBand): string {
  * An average belongs to a client count, not to a band: inside Growth it runs
  * from £1.14 at 26 clients to 78p at 100. That is why this is a range and not a
  * figure, and why it is computed from the schedule rather than written down.
- * Printed beside the marginal rates the averages are continuous across every
- * boundary except 5→6, which is visible proof the model has no cliff edges.
+ * The averages are continuous across every boundary except 5→6, which is
+ * visible proof the model has no cliff edges.
  */
 /**
  * What a firm in this band actually pays each month, as a range — "£29.65 →
  * £77.75". Computed from the schedule, never written down: the figures move
  * the moment a rate in PRICING_BANDS does.
  *
- * The marginal rate that produces these totals is stated in the prose beneath
- * the table, not in a column — a cell reading "65p" beside a band of 75
- * clients was read as the whole monthly bill. (#71)
+ * This replaced the marginal rate, which a cell reading "65p per client, per
+ * month" beside a band of 26–100 clients was read as the whole monthly bill.
+ * Owner decision, 12 November 2026. Note what that costs: the page now names
+ * only two of the marginal rates, 65p and 30p, in the taper line under the
+ * table. 22p, 15p and 10p appear nowhere on it. (#71)
  */
 export function totalRangeFor(bands: readonly PricingBand[], band: PricingBand): string {
   if (band.kind === "flat" && band.pence === 0) return "Free";
@@ -115,7 +117,7 @@ export function averageRangeFor(bands: readonly PricingBand[], band: PricingBand
   // Nothing to average while the band is free.
   if (band.kind === "flat" && band.pence === 0) return "—";
   // The open-ended band has no top to average to, and its price cell already
-  // reads "talk to us" — repeating it in both columns reads as a mistake.
+  // reads "Get in touch" — repeating that in both columns reads as a mistake.
   if (band.to === null) return "—";
   const low = monthlyTotalPence(bands, band.from) / band.from;
   const high = monthlyTotalPence(bands, band.to) / band.to;
