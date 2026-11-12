@@ -124,13 +124,16 @@ The target buyer is a sole practitioner or a 2–10 staff firm. Most of them hav
 
 ### 4.3 Calculator rules
 
+*Corrected 11 November 2026: the taper line said the 20th client cost £1.16, which is the average at 25 clients; the 20th costs nothing extra. See `docs/decisions/pr/claude-issue-776-pricing-taper-line.md`.*
+
 | Rule | Why |
 |---|---|
 | **Default the slider to 25 clients, never higher** | The default *is* the perceived price. Set it where the modal visitor sits |
-| **Output two numbers: monthly total and per-client unit price** | £122.75 at 250 clients is **49p per client**. TaxDome's own headline is "less than a dollar." Show the unit price and you beat the category leader's framing with your own number |
+| **Output two numbers: monthly total and average per client** | £122.75 at 250 clients is **49p per client** averaged across the list. TaxDome's own headline is "less than a dollar." Show the unit price and you beat the category leader's framing with your own number. Label it "Average per client", never "Per client": inside the £29 base band the average moves (£4.83 at 6 clients, £1.16 at 25) while the price does not, and above the base it sits next to the table's marginal rates showing a different number |
 | **Highlight the matching row in the band table as the slider moves** | Ties the two together; shows a growing firm exactly where it is heading and that the rate falls |
+| **The band table carries an average-per-client column** | A range per band, computed from the schedule rather than typed: Starter £4.83 → £1.16, Growth £1.14 → 78p, Practice 77p → 49p, Firm 49p → 36p, Scale 36p → 25p; Free renders "—" and Enterprise "talk to us". An average belongs to a client count and not to a band, which is why it is a range. The averages are continuous across every boundary except 5→6, so printed beside the marginal rates they are visible proof the model has no cliff edges. Owner decision, 11 November 2026 |
 | **No "most popular" badge on a middle band** | That is a tier-page convention designed to push buyers upward. It contradicts the positioning and this page's whole argument |
-| **Show the taper explicitly** | One line under the table: *"Your 250th client costs 30p. Your 20th cost £1.16."* It is the clearest proof the model rewards growth |
+| **Show the taper explicitly** | One line under the table: *"Your 250th client costs 30p. Your 26th cost 65p."* Both are band rates, so the line is true as stated and supports the income-tax framing above it. It is the clearest proof the model rewards growth |
 
 ### 4.4 Everything else on the page
 
