@@ -36,7 +36,8 @@ export const FOOTER_LINKS = {
 
 /**
  * The band schedule: the single source of every price on the site. Read by
- * PricingCalculator.tsx and StructuredData.astro.
+ * PricingCalculator.tsx — and, since #78, by nothing else: StructuredData.astro
+ * no longer publishes a rate per band.
  * Rates are from docs/founding-discount-and-growth-incentives.md section 1
  * (confirmed 11 November 2026, #53). All money is whole pence.
  *

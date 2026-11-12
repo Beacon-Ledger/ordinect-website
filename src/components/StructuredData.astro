@@ -1,5 +1,5 @@
 ---
-import { SITE, PRICING_BANDS } from "@/consts";
+import { SITE } from "@/consts";
 
 interface Props {
   /** Adds the SoftwareApplication node. Only for pages that are about the
@@ -58,34 +58,31 @@ const website = {
   inLanguage: "en-GB",
 };
 
-// Prices come straight from PRICING_BANDS so the markup can never drift from
-// the calculator. Per-client bands are priced per active
-// client per month; the flat bands are the monthly price once a firm is in them.
-const offers = PRICING_BANDS.map((band) => {
-  const price = (band.pence / 100).toString();
-  const perClient = band.kind === "per-client";
-  return {
-    "@type": "Offer",
-    name: `${band.name} band`,
-    description: perClient
-      ? `Active clients ${band.from}${band.to === null ? "+" : `–${band.to}`}, per client per month. Every feature included.`
-      : `Up to ${band.to} active clients, per month. Every feature included.`,
-    price,
-    priceCurrency: "GBP",
-    priceSpecification: {
-      "@type": "UnitPriceSpecification",
-      price,
-      priceCurrency: "GBP",
-      unitText: perClient ? "active client per month" : "MONTH",
-      billingDuration: 1,
-      billingIncrement: 1,
-    },
-    // Pre-launch: there is a waitlist, not a checkout. Saying otherwise would
-    // be a lie the rich result repeats.
-    availability: "https://schema.org/PreOrder",
-    url: `${SITE.url}/waitlist`,
-  };
-});
+/**
+ * The markup may not publish a price the page does not show.
+ *
+ * This used to map PRICING_BANDS to one Offer per band, which put all seven
+ * rates — down to Enterprise at 10p — into the JSON-LD. That was already
+ * questionable on /features, which has never shown a price at all, and became
+ * wrong on /pricing when the band table was removed (#78): the page now states
+ * £0 and £29 in its headline and names 65p and 30p in the taper line, and
+ * nothing else. A rich result quoting 22p, 15p or 10p would be the page
+ * contradicted by its own markup, in the one place a reader cannot check it.
+ *
+ * So: an AggregateOffer carrying the one figure the headline states outright —
+ * free to start. No highPrice, because the schedule has no top; Enterprise is
+ * "Get in touch". No offerCount, because the number of bands is not something
+ * the page claims either.
+ */
+const offers = {
+  "@type": "AggregateOffer",
+  priceCurrency: "GBP",
+  lowPrice: "0",
+  // Pre-launch: there is a waitlist, not a checkout. Saying otherwise would
+  // be a lie the rich result repeats.
+  availability: "https://schema.org/PreOrder",
+  url: `${SITE.url}/waitlist`,
+};
 
 const softwareApplication = {
   "@type": "SoftwareApplication",

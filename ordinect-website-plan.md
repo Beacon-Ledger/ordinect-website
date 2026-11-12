@@ -151,12 +151,11 @@ The band schedule is defined **once**, as `PRICING_BANDS` in `src/consts.ts`,
 and read by every surface that states a price:
 
 1. `PricingCalculator.tsx` — the slider
-2. `StructuredData.astro` — the JSON-LD `Offer` markup
 
-   Note what this means since the band table was removed (#78): the JSON-LD
-   still publishes an `Offer` per band, so search engines are served rates the
-   page itself no longer shows. That is a live inconsistency awaiting an owner
-   decision, not an oversight.
+   It is the only one left. `StructuredData.astro` used to emit an `Offer` per
+   band from `PRICING_BANDS`; since #78 it emits a single `AggregateOffer` with
+   `lowPrice: 0` and no per-band rate, because **the markup may not publish a
+   price the page does not show.** Apply that rule to any new surface.
 
 A second copy of the figures is a second source of truth and will drift. Any
 issue that implies otherwise is wrong.
