@@ -1,6 +1,6 @@
 ---
 import { PRICING_BANDS } from "@/consts";
-import { averageRangeFor, formatRange, formatRate } from "@/lib/pricing";
+import { averageRangeFor, formatRange, totalRangeFor } from "@/lib/pricing";
 ---
 
 <div class="overflow-x-auto rounded-xl border" style="border-color: var(--border); background-color: var(--surface);">
@@ -8,10 +8,10 @@ import { averageRangeFor, formatRange, formatRate } from "@/lib/pricing";
     <caption class="sr-only">Monthly price by number of active clients, from launch</caption>
     <thead>
       <tr style="color: var(--text-sec); border-bottom: 1px solid var(--border);">
-        <th scope="col" class="px-5 py-3 font-medium">Active clients</th>
-        <th scope="col" class="px-5 py-3 font-medium">Band</th>
-        <th scope="col" class="px-5 py-3 font-medium">Price</th>
-        <th scope="col" class="px-5 py-3 font-medium">Average per client</th>
+        <th scope="col" class="px-3 py-3 font-medium sm:px-5">Active clients</th>
+        <th scope="col" class="px-3 py-3 font-medium sm:px-5">Band</th>
+        <th scope="col" class="px-3 py-3 font-medium sm:px-5">Price per month</th>
+        <th scope="col" class="px-3 py-3 font-medium sm:px-5">Average per client</th>
       </tr>
     </thead>
     <tbody>
@@ -22,21 +22,17 @@ import { averageRangeFor, formatRange, formatRate } from "@/lib/pricing";
             data-to={band.to ?? ""}
             style="border-bottom: 1px solid var(--border-light); color: var(--text);"
           >
-            <td class="px-5 py-3">{formatRange(band)}</td>
-            <th scope="row" class="px-5 py-3 font-semibold">{band.name}</th>
-            <td class="px-5 py-3">
-              {/* The open-ended band quotes no rate: the calculator stops at
-                  CALCULATOR_MAX, so a figure here invites a sum the control
-                  cannot do. Matches founding-discount §1. (#71) */}
-              {band.to === null
-                ? "talk to us"
-                : band.kind === "flat"
-                  ? band.pence === 0
-                    ? "Free"
-                    : `${formatRate(band)} a month`
-                  : `${formatRate(band)} per client, per month`}
+            <td class="px-3 py-3 sm:px-5">{formatRange(band)}</td>
+            <th scope="row" class="px-3 py-3 font-semibold sm:px-5">{band.name}</th>
+            <td class="px-3 py-3 tabular-nums sm:px-5">
+              {/* The monthly bill, not the marginal rate. "65p per client, per
+                  month" beside a band of 75 clients was read as the whole
+                  bill; the rate that produces these totals is in the prose
+                  under the table. The open-ended band quotes nothing: the
+                  calculator stops at CALCULATOR_MAX. (#71) */}
+              {totalRangeFor(PRICING_BANDS, band)}
             </td>
-            <td class="px-5 py-3 tabular-nums" style="color: var(--text-sec);">
+            <td class="px-3 py-3 tabular-nums sm:px-5" style="color: var(--text-sec);">
               {averageRangeFor(PRICING_BANDS, band)}
             </td>
           </tr>

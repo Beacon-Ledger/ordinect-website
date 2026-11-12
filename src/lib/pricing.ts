@@ -78,11 +78,6 @@ export function formatUnit(pence: number): string {
   return rounded < 100 ? `${rounded}p` : formatPounds(rounded);
 }
 
-/** Cost of the nth client alone, in pence (per-client bands only). */
-export function formatRate(band: PricingBand): string {
-  return band.kind === "flat" ? formatPounds(band.pence) : formatUnit(band.pence);
-}
-
 export function formatRange(band: PricingBand): string {
   if (band.to === null) return `${band.from.toLocaleString("en-GB")}+`;
   return `${band.from.toLocaleString("en-GB")}–${band.to.toLocaleString("en-GB")}`;
@@ -97,6 +92,25 @@ export function formatRange(band: PricingBand): string {
  * Printed beside the marginal rates the averages are continuous across every
  * boundary except 5→6, which is visible proof the model has no cliff edges.
  */
+/**
+ * What a firm in this band actually pays each month, as a range — "£29.65 →
+ * £77.75". Computed from the schedule, never written down: the figures move
+ * the moment a rate in PRICING_BANDS does.
+ *
+ * The marginal rate that produces these totals is stated in the prose beneath
+ * the table, not in a column — a cell reading "65p" beside a band of 75
+ * clients was read as the whole monthly bill. (#71)
+ */
+export function totalRangeFor(bands: readonly PricingBand[], band: PricingBand): string {
+  if (band.kind === "flat" && band.pence === 0) return "Free";
+  // No top to the open-ended band, so no range to quote.
+  if (band.to === null) return "Get in touch";
+  const low = monthlyTotalPence(bands, band.from);
+  const high = monthlyTotalPence(bands, band.to);
+  // A flat band costs the same at both ends; "£29 → £29" reads as a fault.
+  return low === high ? formatPounds(low) : `${formatPounds(low)} → ${formatPounds(high)}`;
+}
+
 export function averageRangeFor(bands: readonly PricingBand[], band: PricingBand): string {
   // Nothing to average while the band is free.
   if (band.kind === "flat" && band.pence === 0) return "—";
