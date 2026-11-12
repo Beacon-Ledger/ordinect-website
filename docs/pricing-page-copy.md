@@ -112,15 +112,19 @@ Correct, and it is the single biggest risk on this page. A calculator on its own
 
 The target buyer is a sole practitioner or a 2–10 staff firm. Most of them have between 10 and 150 clients. The page must be built for that visitor, not for the 500-client firm.
 
+*Amended 12 November 2026 (owner decision, website #78).* The band table is removed from the page, which reverses the "all the bands are displayed" half of the note above. **The floor is still visible before any control is operated** — the headline states "Free up to 5 clients. £29 a month up to 25", and the calculator defaults to 25 clients, so it opens on £29 rather than on a large number. What the removal gives up is the full ladder visible at once: a visitor can no longer see the whole taper without moving the slider. That was the trade the owner chose; the rule that survives is **the entry price is stated in words above the control**, not "every band is tabulated".
+
 ### 4.2 Page order — non-negotiable
 
 | # | Element | Why |
 |---|---|---|
 | 1 | **Headline: "Free up to 5 clients. £29 a month up to 25. Unlimited users on every plan."** | The three facts that decide whether a small firm keeps reading. Before any slider |
-| 2 | **The full band table, ascending — free first** | Every band visible at once, so nobody has to operate a control to discover the entry price |
-| 3 | **Calculator below the table** | Answers "what would *I* pay", once they already know the range |
+| 2 | **Calculator** | Answers "what would *I* pay". It sits directly under the headline, which is what now carries the entry price |
+| 3 | **The taper line** | One sentence under the control, naming two band rates. Since the table went, this is the only place a marginal rate appears on the page |
 | 4 | AML choice block | §3 |
 | 5 | What counts as a client | §4.4 |
+
+*Amended 12 November 2026 (owner decision, website #78).* Row 2 was **the full band table, ascending — free first**, with the calculator below it. Both the table and its reason ("every band visible at once, so nobody has to operate a control to discover the entry price") are retired; see §4.1 for what replaces that guarantee. Do not reinstate a band table on this page without a new owner decision.
 
 ### 4.3 Calculator rules
 
@@ -129,11 +133,11 @@ The target buyer is a sole practitioner or a 2–10 staff firm. Most of them hav
 | Rule | Why |
 |---|---|
 | **Default the slider to 25 clients, never higher** | The default *is* the perceived price. Set it where the modal visitor sits |
-| **Output two numbers: monthly total and average per client** | £122.75 at 250 clients is **49p per client** averaged across the list. TaxDome's own headline is "less than a dollar." Show the unit price and you beat the category leader's framing with your own number. Label it "Average per client", never "Per client": inside the £29 base band the average moves (£4.83 at 6 clients, £1.16 at 25) while the price does not, and above the base it sits next to the table's marginal rates showing a different number |
-| **Highlight the matching row in the band table as the slider moves** | Ties the two together; shows a growing firm exactly where it is heading and that the rate falls |
-| **The band table carries an average-per-client column** | A range per band, computed from the schedule rather than typed: Starter £4.83 → £1.16, Growth £1.14 → 78p, Practice 77p → 49p, Firm 49p → 36p, Scale 36p → 25p; Free renders "—" and Enterprise "talk to us". An average belongs to a client count and not to a band, which is why it is a range. The averages are continuous across every boundary except 5→6, so printed beside the marginal rates they are visible proof the model has no cliff edges. Owner decision, 11 November 2026 |
+| **Output one number: the monthly total, in whole pounds** | Owner decision, 12 November 2026 (website #78). The average-per-client readout was removed with the band table, so the control shows no pence at all |
+| **Round the total UP, never to nearest** | The readout is a quote. "£92" against a real bill of £92.75 understates a price; rounded up the figure on screen is never below what the firm is charged. The £29 base band divides exactly, so every firm up to 25 clients sees no rounding |
+| **Name the band in prose under the figure** | "You are in the Growth band." With no table, this is the only thing that tells a visitor the bands exist |
 | **No "most popular" badge on a middle band** | That is a tier-page convention designed to push buyers upward. It contradicts the positioning and this page's whole argument |
-| **Show the taper explicitly** | One line under the table: *"Your 250th client costs 30p. Your 26th cost 65p."* Both are band rates, so the line is true as stated and supports the income-tax framing above it. It is the clearest proof the model rewards growth |
+| **Show the taper explicitly** | One line under the control: *"Each client is charged at the rate for the band it falls in. Your 250th client costs 30p. Your 26th cost 65p."* Both are band rates, so the line is true as stated. The "like income tax" simile it used to carry was removed on 12 November 2026 (owner decision, website #74). Since the table went this line is the only place a marginal rate appears on the page, and 22p, 15p and 10p appear nowhere on it |
 
 ### 4.4 Everything else on the page
 
@@ -179,6 +183,10 @@ Two rules whichever you pick:
 | 5 | Entry price visible before any slider | **Decided 4 Nov** — §4.1–4.2 |
 | 6 | Build the calculator, retire `PricingTable.astro` | Website agent pipeline — see §7 |
 | 7 | Beta-state copy for `/waitlist` and `/pricing` | **Agreed 9 Nov** — §8, from the amended beta terms |
+| 8 | §3 figures removed, story aligned with `/about` | **12 Nov** — Karbon and Pixie figures and the TaxDome dollar quote removed (option B). Engager no longer "the only one that worked": the owner did not enjoy using it. Matches `docs/about-page-copy.md` §3. Clears the caution on website #30 |
+| 9 | Band table removed from `/pricing` | **Decided 12 Nov** (website #78) — the calculator takes its place, and the headline carries the entry price. Reverses part of the 4 Nov note in §4.1; see the amendment there |
+| 10 | Calculator shows one figure, whole pounds, rounded up | **Decided 12 Nov** (website #78) — §4.3 |
+| 11 | "like income tax" removed from the page | **Decided 12 Nov** (website #74) — the simile stays in `founding-discount-and-growth-incentives.md` §1, which explains the model internally, but is off the public page |
 | 8 | §3 figures removed, story aligned with `/about` | **12 Nov** — Karbon and Pixie figures and the TaxDome dollar quote removed (option B). Engager no longer "the only one that worked": the owner did not enjoy using it. Matches `docs/about-page-copy.md` §3. Clears the caution on #30 |
 
 ---
@@ -187,17 +195,19 @@ Two rules whichever you pick:
 
 Two halves of one job on the marketing site, not the app:
 
-**`PricingCalculator`** — the slider: a visitor sets their client count and sees their monthly price and per-client unit price. Spec in §4.3.
+**`PricingCalculator`** — the slider: a visitor sets their client count and sees their monthly price. ~~and per-client unit price~~ — the unit price was removed on 12 November 2026; see §4.3. Spec in §4.3.
 
 **`PricingTable.astro`** — the existing component in the website plan, a three-column grid of Starter / Growth / Scale with a feature-comparison matrix. It was built for a tiered product that no longer exists. "Retire" means delete it.
 
 **If a calculator already exists on the site**, then the build work is smaller than the plan implies, and what remains is:
 
 1. Check its band logic matches the marginal schedule — each client charged at its own band's rate, not the whole count repriced at the top band's rate. The second is the common implementation and it produces cliff edges
-2. Make it output the **per-client unit price** as well as the monthly total
+2. ~~Make it output the **per-client unit price** as well as the monthly total~~ — **superseded 12 November 2026.** It was built, then removed with the band table. The control outputs the monthly total alone, in whole pounds (§4.3)
 3. Set its default to 25 clients
-4. Add the full band table **above** it (§4.2)
+4. ~~Add the full band table **above** it (§4.2)~~ — **superseded 12 November 2026.** The table was built and then removed. Do not add one back without a new owner decision (§4.1, §4.2)
 5. Remove the tier grid
+
+*This section records what was asked for on 6 November and is kept as the audit trail. Where it is struck through, §4.2 and §4.3 are what to build.*
 
 Worth telling me what the existing calculator does and I will write the delta rather than a rebuild.
 

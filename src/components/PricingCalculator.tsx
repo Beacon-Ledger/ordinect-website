@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { PRICING_BANDS } from "@/consts";
 import {
   CALCULATOR_DEFAULT,
@@ -7,11 +7,9 @@ import {
   bandFor,
   clampClients,
   clientsFromPosition,
-  formatPounds,
-  formatUnit,
+  formatWholePounds,
   monthlyTotalPence,
   positionFromClients,
-  unitPricePence,
 } from "@/lib/pricing";
 
 export default function PricingCalculator() {
@@ -19,10 +17,6 @@ export default function PricingCalculator() {
   // What is in the box while it is being typed. "" and "4" are both valid
   // mid-edit states that must not be clamped to 1 under the person's cursor.
   const [typed, setTyped] = useState(String(CALCULATOR_DEFAULT));
-
-  useEffect(() => {
-    window.dispatchEvent(new CustomEvent("pricing:clients", { detail: clients }));
-  }, [clients]);
 
   const band = bandFor(PRICING_BANDS, clients);
   const total = monthlyTotalPence(PRICING_BANDS, clients);
@@ -93,25 +87,15 @@ export default function PricingCalculator() {
         />
       </div>
 
-      <dl className="mt-6 grid gap-6 sm:grid-cols-2" aria-live="polite">
-        <div>
-          <dt className="text-sm" style={{ color: "var(--text-sec)" }}>Monthly total from launch</dt>
-          <dd className="mt-1 text-3xl font-bold tracking-tight" style={{ color: "var(--text)" }}>
-            {formatPounds(total)}
-          </dd>
-        </div>
-        <div>
-          {/*
-            This is the total divided by the client count, not the rate any one
-            client is charged. Inside the £29 base band it moves (£4.83 at 6,
-            £1.16 at 25) while the price does not, so the label has to say
-            "average" or it contradicts the band table beside it. (#71)
-          */}
-          <dt className="text-sm" style={{ color: "var(--text-sec)" }}>Average per client</dt>
-          <dd className="mt-1 text-3xl font-bold tracking-tight" style={{ color: "var(--text)" }}>
-            {formatUnit(unitPricePence(PRICING_BANDS, clients))}
-          </dd>
-        </div>
+      {/*
+        One figure, in whole pounds. The average-per-client readout was removed
+        with the band table: owner decision, 12 November 2026.
+      */}
+      <dl className="mt-6" aria-live="polite">
+        <dt className="text-sm" style={{ color: "var(--text-sec)" }}>Monthly total from launch</dt>
+        <dd className="mt-1 text-3xl font-bold tracking-tight" style={{ color: "var(--text)" }}>
+          {formatWholePounds(total)}
+        </dd>
       </dl>
 
       <p className="mt-4 text-sm" style={{ color: "var(--text-muted)" }}>
