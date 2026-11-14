@@ -39,6 +39,12 @@ jobs:
           BREVO_LIST_ID_DEMO: "1"
           BREVO_LIST_ID_WAITLIST: "1"
 
+      # Nothing ran these until now, which is how they stayed broken from #78
+      # (which deleted `unitPricePence`) to 14 November without anyone noticing.
+      # A test suite no job executes is a comment with extra steps.
+      - name: Unit tests
+        run: npm test
+
       # With the Vercel adapter the static site is written to dist/client, so
       # that is the root linkinator serves; pointing it at ./dist would resolve
       # every root-relative link one level too high and 404 them all.
