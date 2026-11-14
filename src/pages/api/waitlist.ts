@@ -85,7 +85,20 @@ export const POST: APIRoute = async ({ request }) => {
     );
   }
 
-  const { email, firmName, firmSize, intent, elapsedMs } = parsed.data;
+  const {
+    email,
+    firmName,
+    firmSize,
+    intent,
+    elapsedMs,
+    clientCount,
+    pmTool,
+    pmToolOther,
+    foundingInterest,
+    mainProblems,
+    mainProblemNote,
+    source,
+  } = parsed.data;
 
   // Submission-timing check. elapsedMs is measured client-side, so a determined
   // bot can forge it — this filters naive form-fillers, nothing more. Real
@@ -130,6 +143,13 @@ export const POST: APIRoute = async ({ request }) => {
           FIRM_NAME: firmName,
           FIRM_SIZE: firmSize,
           INTENT: intent,
+          CLIENT_COUNT: clientCount,
+          PM_TOOL: pmTool,
+          PM_TOOL_OTHER: pmTool === "Other" ? pmToolOther : "",
+          FOUNDING_INTEREST: foundingInterest,
+          MAIN_PROBLEMS: mainProblems.join("; "),
+          MAIN_PROBLEM_NOTE: mainProblemNote,
+          SOURCE: source,
         },
       }),
     });
