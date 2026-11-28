@@ -9,7 +9,7 @@ on:
 
 jobs:
   rules:
-    uses: Beacon-Ledger/repo-kit/.github/workflows/pr-rules.yml@7a6e44883319f21ae87bf1e1a4927ea90bc7b490
+    uses: Beacon-Ledger/repo-kit/.github/workflows/pr-rules.yml@7a6e44883319f21ae87bf1e1a4927ea90bc7b491
     with:
       body: ${{ github.event.pull_request.body }}
       is-draft: ${{ github.event.pull_request.draft }}
