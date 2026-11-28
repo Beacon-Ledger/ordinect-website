@@ -1,0 +1,15 @@
+# SPIKE — repo-kit stage 0. Not for merging. Fires only on a pull request
+# that changes a kit-*.yml file, which is this spike's own pull request.
+name: kit pr rules
+
+on:
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/kit-*.yml']
+
+jobs:
+  rules:
+    uses: Beacon-Ledger/repo-kit/.github/workflows/pr-rules.yml@7a6e44883319f21ae87bf1e1a4927ea90bc7b490
+    with:
+      body: ${{ github.event.pull_request.body }}
+      is-draft: ${{ github.event.pull_request.draft }}

@@ -1,0 +1,12 @@
+# SPIKE — repo-kit stage 0. Not for merging. Fires only on a pull request
+# that changes a kit-*.yml file, which is this spike's own pull request.
+name: kit long job
+
+on:
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/kit-*.yml']
+
+jobs:
+  long:
+    uses: Beacon-Ledger/repo-kit/.github/workflows/long-job.yml@7a6e44883319f21ae87bf1e1a4927ea90bc7b490
