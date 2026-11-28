@@ -1,0 +1,16 @@
+# TEMPORARY — repo-kit stage 0. Runs only when started by hand
+# (Actions → this workflow → Run workflow). Removed again once the test has
+# run. It exists on main because the Claude action refuses to run from a
+# workflow file that is not on the default branch.
+name: kit canary (stage 0 test)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  canary:
+    permissions:
+      contents: read
+      id-token: write
+    uses: Beacon-Ledger/repo-kit/.github/workflows/token-canary.yml@7a6e44883319f21ae87bf1e1a4927ea90bc7b490
+    secrets: inherit
