@@ -8,13 +8,26 @@
 // secrets, and they have to reach the browser for the tags to work, but
 // keeping them off PUBLIC_ means they never become importable client config.
 // Leave a variable unset and that tool is simply not loaded.
+//
+// The Google tag (GTM-…) is the container Google issued for ordinect.com. Its
+// GA4 settings live inside the container, so it needs no `config` call here.
+// It defaults to the site's container; GOOGLE_TAG_ID overrides it. Use either
+// the Google tag or GA4_MEASUREMENT_ID for a property, not both, or page views
+// are counted twice.
+const googleTagId = import.meta.env.GOOGLE_TAG_ID || "GTM-W4GVGH7T";
 const ga4Id = import.meta.env.GA4_MEASUREMENT_ID ?? "";
 const clarityId = import.meta.env.CLARITY_PROJECT_ID ?? "";
 ---
 
 {
-  (ga4Id || clarityId) && (
-    <div id="analytics-config" hidden data-ga4={ga4Id} data-clarity={clarityId} />
+  (googleTagId || ga4Id || clarityId) && (
+    <div
+      id="analytics-config"
+      hidden
+      data-google-tag={googleTagId}
+      data-ga4={ga4Id}
+      data-clarity={clarityId}
+    />
   )
 }
 
@@ -24,6 +37,7 @@ const clarityId = import.meta.env.CLARITY_PROJECT_ID ?? "";
   const config = document.getElementById("analytics-config");
 
   if (config) {
+    const googleTagId = config.dataset.googleTag ?? "";
     const ga4Id = config.dataset.ga4 ?? "";
     const clarityId = config.dataset.clarity ?? "";
     let loaded = false;
@@ -45,13 +59,22 @@ const clarityId = import.meta.env.CLARITY_PROJECT_ID ?? "";
       if (loaded) return;
       loaded = true;
 
-      if (ga4Id) {
+      if (googleTagId || ga4Id) {
         const w = window as any;
         w.dataLayer = w.dataLayer || [];
         w.gtag = function () {
           w.dataLayer.push(arguments);
         };
         w.gtag("js", new Date());
+      }
+
+      // Google's own install snippet for this container, run only after consent.
+      if (googleTagId) {
+        loadScript(`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(googleTagId)}`);
+      }
+
+      if (ga4Id) {
+        const w = window as any;
         w.gtag("config", ga4Id);
         loadScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4Id)}`);
       }
