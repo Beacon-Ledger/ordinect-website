@@ -15,6 +15,7 @@ import {
   type Intent,
   type WaitlistData,
 } from "@/lib/waitlist";
+import { trackEvent } from "@/lib/analytics";
 
 type FormStatus = "idle" | "submitting" | "success" | "error";
 
@@ -84,6 +85,9 @@ export default function WaitlistForm({ source = "website" }: { source?: Source }
       if (!response.ok || !body?.ok) {
         throw new Error(body?.message ?? "Something went wrong. Please try again.");
       }
+
+      // Key event from the plan. Only fires when analytics consent is granted.
+      trackEvent("waitlist_signup", { intent: data.intent, form_source: source });
 
       setConfirmedIntent(data.intent);
       setStatus("success");
