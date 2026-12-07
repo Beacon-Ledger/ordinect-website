@@ -1,0 +1,82 @@
+name: Claude PR review
+
+# Reviews every pull request against CLAUDE.md, the website plan and the approved
+# copy, using the repository's own `pr-review` skill (.claude/skills/pr-review/SKILL.md),
+# and FAILS this check when the review finds a blocking issue. Owner decision,
+# 2026-11-12: the review blocks a merge, in both repositories.
+#
+# It only blocks once `review` is a REQUIRED status check in the branch protection
+# for `main` (there is none today, see #41). That is a settings change for the owner;
+# this file cannot make it.
+
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review, reopened]
+
+concurrency:
+  group: claude-pr-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+      id-token: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Note the start time
+        id: start
+        run: echo "at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+
+      - name: Review with the pr-review skill
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # The build agent opens its pull requests as the `claude` app, and the
+          # action refuses a run started by a bot unless it is named here. Named
+          # rather than '*' so a different bot does not inherit the pass.
+          allowed_bots: 'claude'
+          prompt: |
+            Read .claude/skills/pr-review/SKILL.md and follow it exactly to review
+            pull request #${{ github.event.pull_request.number }} in ${{ github.repository }}.
+          claude_args: >-
+            --max-turns 30
+            --allowedTools "Read,Glob,Grep,Skill,Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr comment:*),mcp__github_inline_comment__create_inline_comment"
+
+      # The verdict is read from the review's own comment rather than from the
+      # action's structured output. Several reports describe that output coming back
+      # null on a successful run, and a missing verdict here FAILS the check, so
+      # relying on it would turn a known flake into a blocked merge. The comment is
+      # also what the owner reads, so the check and the explanation cannot disagree.
+      - name: Enforce the verdict
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          SINCE: ${{ steps.start.outputs.at }}
+        run: |
+          verdict=$(gh api "repos/$REPO/issues/$PR/comments?since=$SINCE&per_page=100" \
+            --jq '[.[] | select(.user.type == "Bot")
+                       | select(.body | startswith("<!-- ordinect-pr-review verdict:"))]
+                  | last | .body // "" | split("\n")[0]')
+          echo "verdict line: ${verdict:-(none)}"
+          case "$verdict" in
+            "<!-- ordinect-pr-review verdict: PASS -->")
+              echo "Review passed." ;;
+            "<!-- ordinect-pr-review verdict: BLOCK -->")
+              echo "::error::The review found blocking issues. See the review comment on the pull request."
+              exit 1 ;;
+            *)
+              echo "::error::The review posted no verdict, so this pull request has not been reviewed. Re-run this check, or merge as an admin if you have reviewed it yourself."
+              exit 1 ;;
+          esac
