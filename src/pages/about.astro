@@ -1,0 +1,67 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/Section.astro";
+import WaitlistCTA from "@/components/WaitlistCTA.astro";
+---
+
+<BaseLayout
+  product
+  title="About"
+  description="Ordinect is made by Beacon & Ledger, a UK accounting practice. We built it because we needed it, and couldn't find it."
+>
+  <Section>
+    <div class="mx-auto max-w-3xl text-center">
+      <h1 class="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl" style="color: var(--text);">
+        Built by an accounting practice, for accounting practices
+      </h1>
+      <p class="mt-6 text-lg leading-relaxed" style="color: var(--text-sec);">
+        Ordinect is made by Beacon &amp; Ledger, a UK accounting practice. We built it because we needed it, and couldn't find it.
+      </p>
+    </div>
+  </Section>
+
+  <Section background="surface" narrow>
+    <h2 class="text-2xl font-bold tracking-tight sm:text-3xl" style="color: var(--text);">Who we are</h2>
+    <p class="mt-4 text-base leading-relaxed" style="color: var(--text-sec);">
+      Ordinect is a trading name of <strong style="color: var(--text);">Beacon &amp; Ledger Consulting Ltd</strong>.
+      Beacon &amp; Ledger runs two divisions: an accounting practice and a consulting division.
+    </p>
+    <p class="mt-4 text-base font-semibold" style="color: var(--text);">
+      AAT Licensed · ICO Registered · Companies House ACSP Authorised
+    </p>
+  </Section>
+
+  <Section narrow>
+    <h2 class="text-2xl font-bold tracking-tight sm:text-3xl" style="color: var(--text);">Why we built Ordinect</h2>
+    <div class="mt-4 space-y-4 text-base leading-relaxed" style="color: var(--text-sec);">
+      <p>I started Beacon &amp; Ledger in early 2025. Like any new practice, we needed software that would let us start small while we found our clients, and bring in help when we needed it.</p>
+      <p>That was harder to find than it should have been. Most of what we looked at got expensive the moment a second person needed access. Even bringing in offshore help became a budget decision, because we both needed to be in the software at the same time. And when something went wrong, getting help was hard.</p>
+      <p>So we tried a lot of tools.</p>
+      <p><strong style="color: var(--text);">Ignition</strong> was first. It does proposals and engagement letters, and it does them really well. But that is all it does.</p>
+      <p><strong style="color: var(--text);">Engager</strong> was the most complete. Setting up the practice was easy, it gave us our own domain, and its pricing let me bring people in far more cheaply than anywhere else. Proposals, engagement letters, the lot. But I didn't enjoy using it day to day, and in the end that was enough.</p>
+      <p><strong style="color: var(--text);">Karbon</strong> came highly recommended. Once it was set up, it ran smoothly. Clients could fill in a checklist and attach what we needed without any fuss, and I liked that a lot. But setting up every client and every onboarding step was tedious, the plan we could afford felt built for larger firms, and when we used it, it couldn't produce an engagement letter. I understand it can now.</p>
+      <p><strong style="color: var(--text);">Pixie</strong> priced by client rather than by person, which is the right idea. But its starting price felt far too high for a firm our size at the time.</p>
+      <p><strong style="color: var(--text);">TaxDome</strong> is what we used most. When we joined, it was paid annually and per seat, so I still couldn't afford to bring anyone else in. They have since changed their pricing, and they were right to. But as a way of managing clients, I found it confusing: lots of tags, not much visibility.</p>
+    </div>
+  </Section>
+
+  <Section background="surface" narrow>
+    <h2 class="text-2xl font-bold tracking-tight sm:text-3xl" style="color: var(--text);">What none of them did</h2>
+    <div class="mt-4 space-y-4 text-base leading-relaxed" style="color: var(--text-sec);">
+      <p>Our clients weren't coming to us just for compliance. They were real businesses that wanted to grow, and they needed advice as much as they needed their accounts filed.</p>
+      <p>So I wanted one place for both. The compliance work, and the advisory work: capturing what each client needs, following up, and seeing which ones need help now, rather than running the practice and ticking boxes. Being proactive is what Beacon &amp; Ledger is about.</p>
+      <p>None of the tools we tried let us work that way. Most were built to run the practice. None were built to help us look after the client.</p>
+      <p class="font-semibold" style="color: var(--text);"><strong>Femi D</strong>, founder, Beacon &amp; Ledger</p>
+    </div>
+  </Section>
+
+  <Section narrow>
+    <h2 class="text-2xl font-bold tracking-tight sm:text-3xl" style="color: var(--text);">What Ordinect is for</h2>
+    <div class="mt-4 space-y-4 text-base leading-relaxed" style="color: var(--text-sec);">
+      <p>We think firms can work smarter than this, and serve their clients better, especially now that AI can take on the routine work.</p>
+      <p>That is what we are building Ordinect to do: compliance and advisory in one place, priced fairly for a small firm, and built by people who do this work every day.</p>
+    </div>
+  </Section>
+
+  <WaitlistCTA />
+</BaseLayout>
