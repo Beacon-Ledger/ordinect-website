@@ -14,6 +14,12 @@ export const SITE = {
   googleSiteVerification: "",
 } as const;
 
+/**
+ * Google Calendar booking page for the /fab demo and practice health check
+ * (one 50-minute call). Owner supplied, 11 December 2026.
+ */
+export const FAB_BOOKING_URL = "https://calendar.app.google/NoxrekisSbRh3ZRt7";
+
 export const NAV_LINKS = [
   { label: "Features", href: "/features" },
   { label: "Pricing", href: "/pricing" },

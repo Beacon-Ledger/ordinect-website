@@ -126,6 +126,28 @@ export const waitlistSubmissionSchema = waitlistWireObject.superRefine(checkRule
 
 export type WaitlistSubmission = z.infer<typeof waitlistSubmissionSchema>;
 
+/**
+ * Step 1 of the /fab funnel: email and firm name only, sent the moment the
+ * visitor taps "Book my demo", so a lead is not lost if they walk away before
+ * the qualifying questions. It notifies the owner by email and adds nothing to
+ * any Brevo list: consent is still recorded only by the double opt-in that the
+ * full submission in step 2 sends.
+ */
+export const fabStartSubmissionSchema = z.object({
+  stage: z.literal("start"),
+  email: z.string().email("Please enter a valid email address"),
+  firmName: z.string().trim().min(1, "Firm name is required").max(200),
+  source: z.enum(SOURCES),
+  "contact-reference": z.string().max(0).optional().default(""),
+  elapsedMs: z
+    .number()
+    .int()
+    .nonnegative("Something went wrong timing your submission. Please refresh and try again.")
+    .max(MAX_FILL_MS, "This page has been open a while. Please refresh and try again."),
+});
+
+export type FabStartSubmission = z.infer<typeof fabStartSubmissionSchema>;
+
 export const INTENT_COPY: Record<
   Intent,
   { label: string; description: string }
