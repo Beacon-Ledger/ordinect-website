@@ -25,7 +25,9 @@ export default defineConfig({
       // Pages that carry noindex must not also be advertised in the sitemap —
       // submitting a URL while telling Google not to index it is a
       // contradiction that shows up as a coverage error in Search Console.
-      filter: (page) => !page.includes("/waitlist/confirmed"),
+      // /fab is matched exactly, so a future /fabric page is not dropped too.
+      filter: (page) =>
+        !page.includes("/waitlist/confirmed") && page !== "https://ordinect.com/fab/",
     }),
   ],
   vite: {
