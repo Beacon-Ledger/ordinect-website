@@ -32,7 +32,32 @@ const fieldStyle = (hasError: boolean) => ({
   color: "var(--text)",
 });
 
-export default function WaitlistForm({ source = "website" }: { source?: Source }) {
+interface WaitlistFormProps {
+  source?: Source;
+  /**
+   * Email and firm name already collected by an earlier step (the /fab funnel).
+   * When set, those two fields are not shown again and their values are sent
+   * as given.
+   */
+  prefill?: { email: string; firmName: string };
+  /** Hide the intent choice; defaultIntent is sent. */
+  hideIntent?: boolean;
+  /** The intent selected at first. Defaults to demo. */
+  defaultIntent?: Intent;
+  /** Called after a successful submission in place of the built-in success panel. */
+  onDone?: (intent: Intent) => void;
+  /** Replaces the submit button's label. */
+  submitLabel?: string;
+}
+
+export default function WaitlistForm({
+  source = "website",
+  prefill,
+  hideIntent = false,
+  defaultIntent = "demo",
+  onDone,
+  submitLabel,
+}: WaitlistFormProps) {
   const [status, setStatus] = useState<FormStatus>("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [confirmedIntent, setConfirmedIntent] = useState<Intent>("demo");
@@ -56,7 +81,13 @@ export default function WaitlistForm({ source = "website" }: { source?: Source }
   } = useForm<WaitlistData>({
     resolver: zodResolver(waitlistSchema),
     // The funnel is demo-led, so the demo path is what a visitor gets by default.
-    defaultValues: { intent: "demo", mainProblems: [], pmToolOther: "", mainProblemNote: "" },
+    defaultValues: {
+      intent: defaultIntent,
+      mainProblems: [],
+      pmToolOther: "",
+      mainProblemNote: "",
+      ...(prefill ?? {}),
+    },
   });
 
   const selectedIntent = watch("intent");
@@ -83,6 +114,12 @@ export default function WaitlistForm({ source = "website" }: { source?: Source }
 
       if (!response.ok || !body?.ok) {
         throw new Error(body?.message ?? "Something went wrong. Please try again.");
+      }
+
+      if (onDone) {
+        setStatus("idle");
+        onDone(data.intent);
+        return;
       }
 
       setConfirmedIntent(data.intent);
@@ -125,6 +162,7 @@ export default function WaitlistForm({ source = "website" }: { source?: Source }
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="mx-auto max-w-md space-y-5">
+      {!hideIntent && (
       <fieldset className="space-y-3">
         <legend className="text-sm font-medium" style={{ color: "var(--text)" }}>
           How would you like to start?
@@ -184,7 +222,10 @@ export default function WaitlistForm({ source = "website" }: { source?: Source }
           </p>
         )}
       </fieldset>
+      )}
 
+      {!prefill && (
+      <>
       <div>
         <input
           type="email"
@@ -220,6 +261,8 @@ export default function WaitlistForm({ source = "website" }: { source?: Source }
           </p>
         )}
       </div>
+      </>
+      )}
 
       <div>
         <select
@@ -417,7 +460,9 @@ export default function WaitlistForm({ source = "website" }: { source?: Source }
       >
         {status === "submitting"
           ? "Submitting..."
-          : selectedIntent === "waitlist"
+          : submitLabel
+            ? submitLabel
+            : selectedIntent === "waitlist"
             ? "Join the waitlist"
             : "Book my demo"}
       </button>

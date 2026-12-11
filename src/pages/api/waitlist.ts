@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import {
   MIN_FILL_MS,
+  fabStartSubmissionSchema,
   waitlistSubmissionSchema,
   type Intent,
 } from "@/lib/waitlist";
@@ -65,6 +66,14 @@ export const POST: APIRoute = async ({ request }) => {
     payload = await request.json();
   } catch {
     return json({ ok: false, message: "Malformed request." }, 400);
+  }
+
+  if (
+    typeof payload === "object" &&
+    payload !== null &&
+    (payload as { stage?: unknown }).stage === "start"
+  ) {
+    return handleFabStart(payload);
   }
 
   const parsed = waitlistSubmissionSchema.safeParse(payload);
@@ -180,6 +189,83 @@ export const POST: APIRoute = async ({ request }) => {
     );
   }
 };
+
+const BREVO_EMAIL_ENDPOINT = "https://api.brevo.com/v3/smtp/email";
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+/**
+ * Step 1 of the /fab funnel. Emails the owner the visitor's email and firm
+ * name so the lead survives even if they never finish step 2. Writes to no
+ * list and sends nothing to the visitor: their consent is still taken only by
+ * the double opt-in that step 2 sends.
+ *
+ * Failures are logged and the visitor is still let through to step 2, which
+ * carries the same details; a notification problem must not stop a sign-up.
+ */
+async function handleFabStart(payload: unknown): Promise<Response> {
+  const parsed = fabStartSubmissionSchema.safeParse(payload);
+  if (!parsed.success) {
+    const honeypotTripped = parsed.error.issues.some(
+      (issue) => issue.path[0] === "contact-reference"
+    );
+    if (honeypotTripped) return silentlyAccept();
+    return json(
+      { ok: false, message: parsed.error.issues[0]?.message ?? "Please check your details." },
+      400
+    );
+  }
+
+  const { email, firmName, source, elapsedMs } = parsed.data;
+  if (elapsedMs < MIN_FILL_MS) return silentlyAccept();
+
+  const env = import.meta.env as unknown as Record<string, string | undefined>;
+  const apiKey = env.BREVO_API_KEY;
+  const notifyTo = env.BREVO_NOTIFY_TO;
+  const sender = env.BREVO_NOTIFY_SENDER;
+  if (!apiKey || !notifyTo || !sender) {
+    console.error("[waitlist] step-1 notification not configured (BREVO_NOTIFY_TO / BREVO_NOTIFY_SENDER)");
+    return json({ ok: true }, 200);
+  }
+
+  try {
+    const response = await fetch(BREVO_EMAIL_ENDPOINT, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        "api-key": apiKey,
+      },
+      body: JSON.stringify({
+        sender: { email: sender, name: "Ordinect website" },
+        to: [{ email: notifyTo }],
+        replyTo: { email },
+        subject: `New ${source} lead: ${firmName}`,
+        htmlContent:
+          `<p>Someone tapped "Book my demo" on /fab.</p>` +
+          `<p><strong>Firm:</strong> ${escapeHtml(firmName)}<br>` +
+          `<strong>Email:</strong> ${escapeHtml(email)}<br>` +
+          `<strong>Source:</strong> ${escapeHtml(source)}</p>` +
+          `<p>If they finish step 2 you will also see them in Brevo once they confirm. ` +
+          `If not, this email is the only record.</p>`,
+      }),
+    });
+    if (!response.ok) {
+      const body = await response.text().catch(() => "");
+      console.error("[waitlist] step-1 notification rejected:", response.status, body);
+    }
+  } catch (err) {
+    console.error("[waitlist] step-1 notification failed:", err);
+  }
+
+  return json({ ok: true }, 200);
+}
 
 // Anything that isn't a POST gets a clear answer rather than a stack trace.
 export const ALL: APIRoute = () =>
