@@ -17,7 +17,8 @@ export const MIN_FILL_MS = 3_000;
 /** Beyond this the timestamp is stale (tab left open, or a replayed value). */
 export const MAX_FILL_MS = 2 * 60 * 60 * 1000;
 
-export const CLIENT_COUNTS = ["Up to 25", "26–100", "101–250", "More than 250"] as const;
+// "Up to 5" is the free band, so it is split from 6–25 (owner, 11 December 2026).
+export const CLIENT_COUNTS = ["Up to 5", "6–25", "26–100", "101–250", "More than 250"] as const;
 
 export const PM_TOOLS = [
   "None yet (spreadsheets and email)",
@@ -28,6 +29,16 @@ export const PM_TOOLS = [
   "IRIS (Senta or Elements)",
   "Xero Practice Manager",
   "Sodium",
+  "Other",
+] as const;
+
+/** How the firm runs its AML checks today (owner, 11 December 2026). */
+export const AML_TOOLS = [
+  "None yet (checks done by hand)",
+  "Xama",
+  "SmartSearch",
+  "Credas",
+  "Amiqus",
   "Other",
 ] as const;
 
@@ -70,6 +81,7 @@ const waitlistObject = z.object({
   clientCount: pick(CLIENT_COUNTS, "Please select how many active clients you have"),
   pmTool: pick(PM_TOOLS, "Please select your main practice management tool"),
   pmToolOther: z.string().trim().max(100).optional().default(""),
+  amlTool: pick(AML_TOOLS, "Please select how you run AML checks today"),
   foundingInterest: pick(FOUNDING_INTERESTS, "Please tell us if you'd like a founding place"),
   mainProblems: z
     .array(pick(MAIN_PROBLEMS, "Please choose from the list"))
