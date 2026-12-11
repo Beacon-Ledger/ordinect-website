@@ -342,7 +342,7 @@ Refines the `/fab` section above. Everything there still holds (hidden page,
   survives a visitor who walks off before step 2. It writes to no Brevo list;
   consent is still taken only by the double opt-in that step 2 sends.
 - **Welcome.** "Thanks for scanning. You're early." and a short note from the
-  owner with his photo (initials until the photo is supplied).
+  owner with his photo (the headshot from beaconledger.com).
 - **Perks, for FAB visitors only:** founding-place applications made from
   `/fab` are answered within 48 hours, and a free 30-minute practice health
   check (onboarding, AML and workflow) on the same call as the demo.
