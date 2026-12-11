@@ -10,6 +10,13 @@ export default defineConfig({
   // Pages stay prerendered at build time. Only routes that opt out with
   // `export const prerender = false` (i.e. /api/waitlist) become functions.
   output: "static",
+  // /go is the permanent link printed on the roller banner's QR code. It is
+  // repointed per event by changing this one destination; the printed code
+  // never changes. 302 so browsers don't cache the old target.
+  // Current target: FAB 2027 (10–11 March 2027).
+  redirects: {
+    "/go": { status: 302, destination: "/fab?utm_source=fab27&utm_medium=banner" },
+  },
   adapter: vercel(),
   integrations: [
     react(),
