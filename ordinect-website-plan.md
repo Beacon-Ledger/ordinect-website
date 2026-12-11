@@ -341,6 +341,7 @@ Refines the `/fab` section above. Everything there still holds (hidden page,
   emails the owner (`BREVO_NOTIFY_TO`, from `BREVO_NOTIFY_SENDER`) so a lead
   survives a visitor who walks off before step 2. It writes to no Brevo list;
   consent is still taken only by the double opt-in that step 2 sends.
+- **Every completed sign-up is copied to the owner's inbox** (owner decision, 11 December 2026), on `/waitlist` and `/fab` alike: one email with all the answers, reply-to the visitor, sent by `notifyOwner` in `/api/waitlist` after Brevo accepts the double opt-in. It never fails the sign-up.
 - **Welcome.** "Thanks for scanning. You're early." and a short note from the
   owner with his photo (the headshot from beaconledger.com).
 - **Perks, for FAB visitors only:** founding-place applications made from
