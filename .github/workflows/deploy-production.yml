@@ -45,9 +45,18 @@ jobs:
   deploy:
     # On a workflow_run trigger, only a SUCCESSFUL Verify may deploy. A manual
     # dispatch always proceeds — that is the escape hatch for a rollback.
+    #
+    # The `branches: [main]` filter matches the HEAD branch NAME only, so a
+    # pull request from a fork whose branch happens to be called `main` would
+    # also pass it, and this job would then check out and build that fork's
+    # code with VERCEL_TOKEN in the environment. So a workflow_run deploy also
+    # requires that Verify ran for a push (not a pull request) to this
+    # repository itself.
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      github.event.workflow_run.conclusion == 'success'
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: production
