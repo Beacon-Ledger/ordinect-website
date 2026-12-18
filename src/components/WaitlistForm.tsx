@@ -6,6 +6,7 @@ import {
   INTENT_COPY,
   CLIENT_COUNTS,
   PM_TOOLS,
+  AML_TOOLS,
   FOUNDING_INTERESTS,
   MAIN_PROBLEMS,
   MAX_PROBLEMS,
@@ -356,6 +357,28 @@ export default function WaitlistForm({
               <p className="mt-1 text-xs" style={{ color: "var(--danger)" }}>{errors.pmToolOther.message}</p>
             )}
           </div>
+        )}
+      </div>
+
+      <div>
+        <label htmlFor="amlTool" className="mb-1 block text-sm font-medium" style={{ color: "var(--text)" }}>
+          How do you run your AML checks today?
+        </label>
+        <select
+          id="amlTool"
+          {...register("amlTool")}
+          aria-invalid={Boolean(errors.amlTool)}
+          className="min-h-11 w-full rounded-lg border px-4 py-3 text-sm outline-none transition-colors"
+          style={fieldStyle(Boolean(errors.amlTool))}
+          defaultValue=""
+        >
+          <option value="" disabled>Select one</option>
+          {AML_TOOLS.map((o) => (
+            <option key={o} value={o}>{o}</option>
+          ))}
+        </select>
+        {errors.amlTool && (
+          <p className="mt-1 text-xs" style={{ color: "var(--danger)" }}>{errors.amlTool.message}</p>
         )}
       </div>
 
