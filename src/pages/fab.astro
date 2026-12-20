@@ -1,0 +1,120 @@
+---
+/**
+ * /fab — landing page for the QR codes at FAB 2027 (10–11 March 2027, NEC
+ * Birmingham). Spec: ordinect-website-plan.md, "/fab — FAB 2027 sign-up page"
+ * and "/fab funnel — owner decision, 11 December 2026".
+ *
+ * Hidden: not in the navigation or footer, noindex, and filtered out of the
+ * sitemap in astro.config.mjs.
+ */
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import FabFunnel from "@/components/FabFunnel.tsx";
+
+const perks = [
+  {
+    title: "Fast-track review",
+    body: "Apply for a founding place today and we reply within 48 hours.",
+  },
+  {
+    title: "Free practice health check",
+    body: "A 30-minute review of your onboarding, AML and workflow with Femi.",
+  },
+];
+---
+
+<BaseLayout
+  title="FAB 2027 — join the Ordinect waitlist"
+  description="Join the Ordinect waitlist from FAB 2027. Free during the beta, every feature, unlimited users."
+  noindex={true}
+>
+  <div class="mx-auto max-w-xl px-5 pt-8 pb-16 sm:pt-14">
+    <span
+      class="inline-block rounded-md px-2.5 py-1.5 text-xs font-semibold uppercase tracking-wide"
+      style="background-color: var(--accent-soft); color: var(--accent);"
+    >
+      Founding places open at FAB 2027
+    </span>
+    <h1
+      class="mt-4 text-3xl font-bold tracking-tight sm:text-4xl"
+      style="color: var(--text); text-wrap: balance;"
+    >
+      Thanks for scanning. You're early.
+    </h1>
+    <p class="mt-4 text-lg leading-relaxed" style="color: var(--text-sec);">
+      Ordinect is practice management priced per client, not per person. You're among
+      the first firms who can apply for one of the ten founding places.
+    </p>
+
+    <figure
+      class="mt-8 flex items-start gap-4 rounded-xl border p-4"
+      style="background-color: var(--surface); border-color: var(--border);"
+    >
+      <img
+        src="/images/femi-dieni.jpg"
+        alt="Femi Dieni"
+        width="64"
+        height="64"
+        class="h-16 w-16 shrink-0 rounded-full object-cover"
+      />
+      <div>
+        <blockquote class="leading-relaxed" style="color: var(--text);">
+          "Great to meet you at FAB. I'm an accountant too, and I built Ordinect after the
+          big-name tools still left me juggling other software."
+        </blockquote>
+        <figcaption class="mt-1.5 text-sm" style="color: var(--text-sec);">
+          Femi Dieni, founder
+        </figcaption>
+      </div>
+    </figure>
+
+    <h2
+      class="mt-8 text-xs font-semibold uppercase tracking-wide"
+      style="color: var(--text-muted);"
+    >
+      For FAB visitors
+    </h2>
+    <ul class="mt-3 space-y-3">
+      {
+        perks.map((perk) => (
+          <li
+            class="flex gap-3 rounded-xl border px-4 py-3.5"
+            style="background-color: var(--surface); border-color: var(--accent-border);"
+          >
+            <svg class="mt-0.5 shrink-0" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--accent);"><circle cx="12" cy="12" r="10" /><path d="M7.5 12.5l3 3 6-6.5" /></svg>
+            <div>
+              <p class="font-semibold" style="color: var(--text);">{perk.title}</p>
+              <p class="mt-0.5 text-sm leading-relaxed" style="color: var(--text-sec);">{perk.body}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div
+      class="mt-8 rounded-xl border p-5 sm:p-6"
+      style="background-color: var(--surface); border-color: var(--border);"
+    >
+      <FabFunnel client:load />
+    </div>
+
+    <section class="mt-10 space-y-3 text-sm leading-relaxed" style="color: var(--text-sec);">
+      <h2 class="text-xs font-semibold uppercase tracking-wide" style="color: var(--text-muted);">
+        The beta, in short
+      </h2>
+      <p>
+        <strong style="color: var(--text);">Free during the beta.</strong> Every feature,
+        unlimited users, no card.
+      </p>
+      <p>
+        <strong style="color: var(--text);">Ten founding places.</strong> Founding firms keep a
+        fixed discount for life — 30% of their price when pricing begins, locked in pounds —
+        and their prices never go up.
+      </p>
+      <p>
+        <strong style="color: var(--text);">No surprises when pricing starts.</strong> You get
+        at least 60 days' notice in writing. If you decide not to pay, you keep read-only access
+        to everything you put in, for as long as you like. You never lose your data.
+      </p>
+    </section>
+  </div>
+</BaseLayout>

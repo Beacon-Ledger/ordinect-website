@@ -6,6 +6,7 @@ import {
   INTENT_COPY,
   CLIENT_COUNTS,
   PM_TOOLS,
+  AML_TOOLS,
   FOUNDING_INTERESTS,
   MAIN_PROBLEMS,
   MAX_PROBLEMS,
@@ -15,6 +16,7 @@ import {
   type Intent,
   type WaitlistData,
 } from "@/lib/waitlist";
+import { trackEvent } from "@/lib/analytics";
 
 type FormStatus = "idle" | "submitting" | "success" | "error";
 
@@ -32,7 +34,32 @@ const fieldStyle = (hasError: boolean) => ({
   color: "var(--text)",
 });
 
-export default function WaitlistForm({ source = "website" }: { source?: Source }) {
+interface WaitlistFormProps {
+  source?: Source;
+  /**
+   * Email and firm name already collected by an earlier step (the /fab funnel).
+   * When set, those two fields are not shown again and their values are sent
+   * as given.
+   */
+  prefill?: { email: string; firmName: string };
+  /** Hide the intent choice; defaultIntent is sent. */
+  hideIntent?: boolean;
+  /** The intent selected at first. Defaults to demo. */
+  defaultIntent?: Intent;
+  /** Called after a successful submission in place of the built-in success panel. */
+  onDone?: (intent: Intent) => void;
+  /** Replaces the submit button's label. */
+  submitLabel?: string;
+}
+
+export default function WaitlistForm({
+  source = "website",
+  prefill,
+  hideIntent = false,
+  defaultIntent = "demo",
+  onDone,
+  submitLabel,
+}: WaitlistFormProps) {
   const [status, setStatus] = useState<FormStatus>("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [confirmedIntent, setConfirmedIntent] = useState<Intent>("demo");
@@ -56,7 +83,13 @@ export default function WaitlistForm({ source = "website" }: { source?: Source }
   } = useForm<WaitlistData>({
     resolver: zodResolver(waitlistSchema),
     // The funnel is demo-led, so the demo path is what a visitor gets by default.
-    defaultValues: { intent: "demo", mainProblems: [], pmToolOther: "", mainProblemNote: "" },
+    defaultValues: {
+      intent: defaultIntent,
+      mainProblems: [],
+      pmToolOther: "",
+      mainProblemNote: "",
+      ...(prefill ?? {}),
+    },
   });
 
   const selectedIntent = watch("intent");
@@ -83,6 +116,17 @@ export default function WaitlistForm({ source = "website" }: { source?: Source }
 
       if (!response.ok || !body?.ok) {
         throw new Error(body?.message ?? "Something went wrong. Please try again.");
+      }
+
+      // Key event from the plan. Only fires when analytics consent is granted.
+      // Sent before the onDone hand-off so /fab sign-ups (form_source FAB27)
+      // are counted as well as /waitlist ones.
+      trackEvent("waitlist_signup", { intent: data.intent, form_source: source });
+
+      if (onDone) {
+        setStatus("idle");
+        onDone(data.intent);
+        return;
       }
 
       setConfirmedIntent(data.intent);
@@ -125,6 +169,7 @@ export default function WaitlistForm({ source = "website" }: { source?: Source }
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="mx-auto max-w-md space-y-5">
+      {!hideIntent && (
       <fieldset className="space-y-3">
         <legend className="text-sm font-medium" style={{ color: "var(--text)" }}>
           How would you like to start?
@@ -184,7 +229,10 @@ export default function WaitlistForm({ source = "website" }: { source?: Source }
           </p>
         )}
       </fieldset>
+      )}
 
+      {!prefill && (
+      <>
       <div>
         <input
           type="email"
@@ -220,6 +268,8 @@ export default function WaitlistForm({ source = "website" }: { source?: Source }
           </p>
         )}
       </div>
+      </>
+      )}
 
       <div>
         <select
@@ -307,6 +357,28 @@ export default function WaitlistForm({ source = "website" }: { source?: Source }
               <p className="mt-1 text-xs" style={{ color: "var(--danger)" }}>{errors.pmToolOther.message}</p>
             )}
           </div>
+        )}
+      </div>
+
+      <div>
+        <label htmlFor="amlTool" className="mb-1 block text-sm font-medium" style={{ color: "var(--text)" }}>
+          How do you run your AML checks today?
+        </label>
+        <select
+          id="amlTool"
+          {...register("amlTool")}
+          aria-invalid={Boolean(errors.amlTool)}
+          className="min-h-11 w-full rounded-lg border px-4 py-3 text-sm outline-none transition-colors"
+          style={fieldStyle(Boolean(errors.amlTool))}
+          defaultValue=""
+        >
+          <option value="" disabled>Select one</option>
+          {AML_TOOLS.map((o) => (
+            <option key={o} value={o}>{o}</option>
+          ))}
+        </select>
+        {errors.amlTool && (
+          <p className="mt-1 text-xs" style={{ color: "var(--danger)" }}>{errors.amlTool.message}</p>
         )}
       </div>
 
@@ -417,7 +489,9 @@ export default function WaitlistForm({ source = "website" }: { source?: Source }
       >
         {status === "submitting"
           ? "Submitting..."
-          : selectedIntent === "waitlist"
+          : submitLabel
+            ? submitLabel
+            : selectedIntent === "waitlist"
             ? "Join the waitlist"
             : "Book my demo"}
       </button>
