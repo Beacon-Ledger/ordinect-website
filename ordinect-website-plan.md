@@ -297,11 +297,16 @@ adds four questions. Questions 1–3 are required; question 4 is optional.
 
 | # | Question | Answers | Brevo attribute |
 |---|---|---|---|
-| 1 | How many active clients does your practice have? | Up to 25 · 26–100 · 101–250 · More than 250 | `CLIENT_COUNT` |
+| 1 | How many active clients does your practice have? | Up to 5 · 6–25 · 26–100 · 101–250 · More than 250 | `CLIENT_COUNT` |
 | 2 | What is your main practice management tool today? | None yet (spreadsheets and email) · Karbon · TaxDome · Engager · Pixie · IRIS (Senta or Elements) · Xero Practice Manager · Sodium · Other, with a short text box | `PM_TOOL`, `PM_TOOL_OTHER` |
+| 2b | How do you run your AML checks today? | None yet (checks done by hand) · Xama · SmartSearch · Credas · Amiqus · Other | `AML_TOOL` |
 | 3 | Would you like one of the founding places? | Yes, tell me about a founding place · Just keep me on the waitlist | `FOUNDING_INTEREST` |
 | 4 | What would you most like your practice software to fix? Pick up to two. | Chasing clients for documents and information · Onboarding and AML checks · Missed deadlines or losing track of work · Too many separate tools · Cost that rises with every user · Something else. Plus an optional "Anything else?" box, up to 500 characters | `MAIN_PROBLEMS`, `MAIN_PROBLEM_NOTE` |
 
+- **The AML question (2b) is required** (owner, 11 December 2026), so it is
+  known which firms already use Xama, which Ordinect links to.
+- **Up to 5 is its own answer** (owner, 11 December 2026), so a firm in the free
+  band can be told apart from a paying one. It was "Up to 25" until then.
 - Every signup also carries `SOURCE`: `website` by default, `FAB27` from `/fab`.
   The server accepts only those values; it never stores a source the browser
   made up.
