@@ -33,6 +33,8 @@ Ordinect is free during the beta. Prices from launch are per active client, not 
 
 Band names describe size only; they do not change what a firm gets. Prices exclude VAT.
 
+ID checks (the AML identity checks a firm runs on its clients) are not included in the monthly price. Firms either connect their own provider account and pay that provider, or use Ordinect's and pay per check on top of the monthly price.
+
 ## Pages
 
 - [Home](https://ordinect.com/): product overview and positioning.

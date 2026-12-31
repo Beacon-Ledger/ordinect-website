@@ -96,6 +96,7 @@ export default function PricingCalculator() {
         <dd className="mt-1 text-3xl font-bold tracking-tight" style={{ color: "var(--text)" }}>
           {formatWholePounds(total)}
         </dd>
+        <dd className="mt-1 text-sm" style={{ color: "var(--text-sec)" }}>ID checks cost extra.</dd>
       </dl>
 
       <p className="mt-4 text-sm" style={{ color: "var(--text-muted)" }}>
