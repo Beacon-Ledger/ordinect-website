@@ -15,7 +15,7 @@ charging:
     value: Two-way Xero sync, AML ID checks and text messages.
 sources:
   - label: Engager pricing
-    url: https://engager.app/?p=281
+    url: https://engager.app/pricing
   - label: Engager unlimited users
     url: https://engager.app/features/unlimited-users
 ---
