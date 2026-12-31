@@ -60,7 +60,7 @@ Publishing the uncorrected version is a specific risk for you: you are an accoun
 >
 > **Engager** got the pricing right. Priced by the number of clients I looked after, with my colleague included at no extra cost. I just didn't enjoy using it day to day.
 >
-> Since then **TaxDome has moved to per-client pricing too**, with the whole team included. They were right to. It tells you the model was the problem, not me.
+> Since then **TaxDome has moved to per-client pricing too**, with no charge per seat. They were right to. It tells you the model was the problem, not me.
 >
 > ### What that taught us
 >

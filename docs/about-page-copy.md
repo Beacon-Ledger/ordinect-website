@@ -38,7 +38,7 @@
 >
 > So we tried a lot of tools.
 >
-> **Ignition** was first. It does proposals and engagement letters, and it does them really well. But that is all it does.
+> **Ignition** was first. It does proposals and engagement letters, and it does them really well. When we used it, that was all it did. It has grown since.
 >
 > **Engager** was the most complete. Setting up the practice was easy, it gave us our own domain, and its pricing let me bring people in far more cheaply than anywhere else. Proposals, engagement letters, the lot. But I didn't enjoy using it day to day, and in the end that was enough.
 >

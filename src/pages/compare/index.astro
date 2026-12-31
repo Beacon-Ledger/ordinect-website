@@ -1,0 +1,51 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/Section.astro";
+import WaitlistCTA from "@/components/WaitlistCTA.astro";
+
+const pages = (await getCollection("compare")).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<BaseLayout
+  product
+  title="Compare practice management software"
+  description="How Ordinect compares with Karbon, TaxDome, Pixie, Engager and Ignition, written by a UK accounting practice that tried all five."
+>
+  <Section>
+    <div class="mx-auto max-w-3xl">
+      <h1 class="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl" style="color: var(--text);">
+        How Ordinect compares
+      </h1>
+      <p class="mt-6 text-lg leading-relaxed" style="color: var(--text-sec);">
+        We're an accounting practice. Before we built Ordinect, we tried five other tools for running Beacon &amp; Ledger. These pages say what each one does well, where it didn't fit a small, growing UK firm like ours, and how Ordinect is different.
+      </p>
+
+      <ul class="mt-12 space-y-4">
+        {pages.map((page) => (
+          <li>
+            <a
+              href={`/compare/${page.slug}`}
+              class="block rounded-xl border p-6 transition-colors hover:text-accent"
+              style="background-color: var(--surface); border-color: var(--border);"
+            >
+              <h2 class="text-xl font-semibold tracking-tight">
+                Ordinect and {page.data.competitor}
+              </h2>
+              <p class="mt-2" style="color: var(--text-sec);">{page.data.summary}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <h2 class="mt-16 text-2xl font-bold tracking-tight" style="color: var(--text);">How we wrote these</h2>
+      <p class="mt-4 leading-relaxed" style="color: var(--text-sec);">
+        We make Ordinect, so we're not neutral. Our experience is our own, from 2025. Everything about how a tool works or charges today comes from the sources linked on its page, with the date we last checked. We don't quote other companies' prices, because they change. If we've got something wrong, <a href="mailto:hello@beaconledger.com" class="font-semibold underline" style="color: var(--accent);">tell us</a> and we'll fix it.
+      </p>
+    </div>
+  </Section>
+
+  <WaitlistCTA />
+</BaseLayout>

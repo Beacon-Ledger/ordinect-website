@@ -30,6 +30,7 @@ export const FOOTER_LINKS = {
   product: [
     { label: "Features", href: "/features" },
     { label: "Pricing", href: "/pricing" },
+    { label: "Compare", href: "/compare" },
     { label: "Waitlist", href: "/waitlist" },
   ],
   company: [
