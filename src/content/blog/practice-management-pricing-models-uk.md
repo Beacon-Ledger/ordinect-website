@@ -83,6 +83,6 @@ Pricing models change. In November 2026, for example, TaxDome [announced a move]
 
 ## Where this is written from
 
-We build Ordinect, so we sell into this market and you should read this with that in mind. We've left out other companies' prices because they go out of date quickly. Check each vendor's own pricing page before you buy.
+We build Ordinect, so we sell into this market and you should read this with that in mind. Check each vendor's own pricing page before you buy.
 
 Ordinect is priced per client, with unlimited users, and [this is why](/why-per-client). Our prices are on the [pricing page](/pricing). We haven't launched yet, and early access is through the [waitlist](/waitlist).
