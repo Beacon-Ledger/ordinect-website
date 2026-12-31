@@ -1,14 +1,14 @@
 ---
 competitor: TaxDome
 description: "TaxDome is the tool we used most. What it does well, how its new per-client pricing works, why it didn't fit our small UK practice, and how Ordinect differs."
-summary: "A lot in one subscription. Now priced per client, billed yearly."
+summary: "A lot in one subscription. Now priced per client, and you pay for a year at a time."
 order: 2
 checked: 2026-12-31
 charging:
   - label: Charges by
     value: The active client, with a minimum of 150. The minimum applies even if you have fewer.
   - label: Billed
-    value: Once a year, paid upfront. There is no monthly option.
+    value: You pay for the whole year at the start. You can't pay monthly.
   - label: Users
     value: 20 seats are included, with no charge per seat.
 sources:
@@ -28,9 +28,9 @@ TaxDome is the tool we used most. It does a great deal, and if you have a settle
 
 ## Where it didn't fit us
 
-**When we joined, it was paid per seat, a year upfront.** Adding a colleague meant buying a second licence for a whole year, to serve three clients. We couldn't afford to bring anyone in.
+**When we joined, it charged for each person, for a full year at a time.** We had three clients. Adding a colleague meant paying for a second person for the whole year, and we couldn't afford to.
 
-**That has changed.** In November 2026 TaxDome announced a move to pricing by client. They were right to, and it's the same conclusion we reached. It's still paid a year upfront, though, and the minimum of 150 active clients is a long way from a firm that's just starting.
+**It now charges by client, but that wouldn't have helped us.** TaxDome announced the change in November 2026. Your first 20 people are now included, so adding a colleague is easier. But you pay for at least 150 clients, even if you only have three, and you still pay for the whole year at the start. That's hard for a firm that's just starting.
 
 **We found it hard to see each client clearly.** It leaned heavily on tags, and we wanted to open a client and quickly see where things stood. That's our experience of it, and you may feel differently.
 

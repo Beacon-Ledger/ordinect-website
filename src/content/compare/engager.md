@@ -11,8 +11,8 @@ charging:
     value: Monthly. Every plan includes every feature.
   - label: Users
     value: Unlimited, at no extra cost.
-  - label: Paid for separately
-    value: Two-way Xero sync, AML ID checks and text messages.
+  - label: Extras Engager charges for
+    value: Keeping client details in step with Xero in both directions, AML ID checks, and text messages to clients.
 sources:
   - label: Engager pricing
     url: https://engager.app/pricing
