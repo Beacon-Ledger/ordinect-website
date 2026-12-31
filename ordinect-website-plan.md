@@ -142,8 +142,9 @@ infer or invent one.**
 - **Band names are labels for size only.** A band name must never imply a
   difference in what a firm gets. Every feature is included in every band.
 - **ID checks cost extra** (owner, 31 December 2026). They are never part of the
-  monthly price, and any "every feature" claim about launch prices on
-  `/pricing` or `/why-per-client` says so next to it.
+  monthly price, and firms pay for them during the free beta too. Any "every
+  feature" claim about price on `/pricing`, `/why-per-client` or `/fab` says
+  so next to it.
 - **Unlimited users on every band.** No per-seat charge, no setup fee.
 - **One feature set.** No comparison matrix anywhere on `/pricing` — a matrix
   implies tiers. No "most popular" badge on a middle band.

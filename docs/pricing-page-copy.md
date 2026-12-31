@@ -221,7 +221,7 @@ Worth telling me what the existing calculator does and I will write the delta ra
 
 ### Copy
 
-> **Free during the beta.** Every feature, unlimited users, no card.
+> **Free during the beta.** Every feature, unlimited users, no card. ID checks cost extra, during the beta too.
 >
 > **Ten founding places.** Founding firms keep a fixed discount for life — 30% of their price when pricing begins, locked in pounds — and their prices never go up.
 >
