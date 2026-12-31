@@ -31,12 +31,12 @@ Before you compare prices, compare how each model behaves when your firm changes
 
 | Model | You hire someone | You win ten clients | You're very small |
 |---|---|---|---|
-| Per user | Goes up | Stays the same | Low, unless there's a seat minimum |
-| Per client, in bands | Stays the same | Same until you cross a band | Depends on the smallest band |
-| Per client, at a rate | Stays the same | Goes up | Low, unless there's a client minimum |
-| Per file | Stays the same | Goes up with each set of accounts | Depends on the minimum |
-| Platform fee plus extras | Depends on the extras | Depends on the extras | High for your size |
-| Free or bundled | Usually the same | Usually the same | Low, if you qualify |
+| Per user | Goes up | No change | Low, if no seat minimum |
+| Per client, in bands | No change | Only at a new band | Depends on first band |
+| Per client, at a rate | No change | Goes up | Low, if no minimum |
+| Per file | No change | Goes up with each file | Depends on minimum |
+| Platform fee plus extras | Depends | Depends | High for your size |
+| Free or bundled | Usually no change | Usually no change | Low, if you qualify |
 
 Now think about the next two years. If you plan to hire before you win many more clients, a per-user price will hurt. If you plan to grow your client list with the same team, a per-client price is the one to test. Put your own numbers through each price list: today's firm, then the firm you expect to be.
 
