@@ -1,9 +1,8 @@
 ---
 title: "Practice management software is not one product category"
-description: "UK firms shopping for practice management are comparing at least five different kinds of product against each other. Here is how to tell them apart, and the four questions that actually separate them."
-pubDate: 2026-09-12
+description: "UK firms shopping for practice management are comparing at least five different kinds of product against each other. Here is how to tell them apart, and the questions to ask before you book a demo."
+pubDate: 2026-12-31
 author: "Ordinect Team"
-draft: true
 ---
 
 Ask five vendors for a demo of their practice management software and you will get five demos of different products. One will show you a workflow board. One will show you accounts production and a CT600. One will show you a document filing system that reads your email. One will show you a client portal. One will show you engagement letters and a payment link.
@@ -28,49 +27,49 @@ Before comparing anything, write down which of those five you are actually short
 
 ## The integration question that actually separates products
 
-Every vendor in this market says "Companies House integration". It is close to meaningless as a differentiator, because Companies House publishes a free public API and connecting to it is a weekend of work.
+Most vendors in this market say "Companies House integration". It tells you very little on its own, because Companies House publishes a free public API that anyone can connect to.
 
 Two follow-up questions do separate products.
 
 **Does it sync, or did it import once?** A product can honestly claim Companies House integration while pulling company data at onboarding and never looking again. What you need is the year end and the filing dates updating on their own and driving the work list. Ask to see what happens when a client changes their accounting reference date.
 
-**Does it talk to HMRC?** This is the hard one, and it is where the market thins out dramatically. Agent services integration — 64-8 authorisations, self assessment statuses, MTD submission state — is genuinely difficult to build and is rare. When we checked the vendor pages of the fourteen products UK firms most commonly shortlist, three advertised HMRC 64-8 agent authorisation inside onboarding. Companies House integration was near universal.
+**Does it talk to HMRC?** This is the harder one. Connecting to HMRC as an agent, for 64-8 authorisations, self assessment statuses or MTD submissions, takes far more work than looking up a company. Some products do offer it, so ask which parts they cover and ask to see it working.
 
-That gap is the clearest dividing line between products built for the UK and products built elsewhere and sold here. An overseas platform can reach Companies House as easily as anyone. It cannot reach your agent account without building for a tax system it does not otherwise serve.
+The answer also tells you how much a product has been built around UK practice. Any platform can look up a company. Connecting to your agent account means building for the UK tax system in particular.
 
 ## Four more questions worth asking before a demo
 
-**Where does the data physically sit?** ICAEW's guidance on client files tells firms to establish where cloud data is held geographically, because UK GDPR restricts transfers outside the UK without equivalent protection. This is the worst-documented thing in the entire market. Of the products we checked, four made a clear statement about UK hosting. The rest said they were GDPR compliant, which is a different claim answering a different question. If it matters to you, it has to be asked directly and got in writing.
+**Where does the data physically sit?** [ICAEW's guidance on client files](https://www.icaew.com/technical/tas-helpsheets/practice/gdpr-client-files) tells firms to establish exactly where cloud data is held, because there are specific rules on moving personal data in and out of the UK. "We are GDPR compliant" is a different claim, answering a different question. If it matters to you, it has to be asked directly and got in writing.
 
-**Which ledgers, specifically?** Not "integrates with all major accounting software". Names. Xero is universal. Sage and QuickBooks are common. FreeAgent is the one most often missing, which matters disproportionately because it is UK-only and has a loyal base among the smallest clients. Entry-tier Sage and QuickBooks have no purchase ledger, which breaks some data-capture tools regardless of what the integration page claims.
+**Which ledgers, specifically?** Not "integrates with all major accounting software". Names. Then check them against the ledgers your clients actually use, including the smallest clients. Check the plan as well as the product: QuickBooks lists managing bills on its [Essentials plan and above](https://quickbooks.intuit.com/uk/pricing/), not on Simple Start, so a tool that posts supplier bills may not work for a client on the cheapest plan.
 
-**What does the portal do when the client ignores it?** Portal presence is a weak criterion because every product has one. Client adoption is the real variable, and it is consistently the most painful part of these systems in practice. Ask what happens on day four when the documents have not arrived: does someone have to notice, or does the system chase? Can a client reply by email and have it land in the right place, or is it portal-or-nothing? A portal nobody logs into is a filing cabinet.
+**What does the portal do when the client ignores it?** Having a portal is a weak test, because so many products have one. What matters is whether your clients use it. Ask what happens on day four when the documents have not arrived: does someone have to notice, or does the system chase? Can a client reply by email and have it land in the right place, or is it portal-or-nothing? A portal nobody logs into is a filing cabinet.
 
 **Does the reporting depend on timesheets?** Capacity planning, WIP and client profitability usually run on time data. If your firm has abandoned timesheets, or fills them in on the last Friday of the month from memory, those reports will be confidently wrong. Decide whether you are buying the reporting before you pay for it.
 
 ## Ask who owns the product, and what happens when they raise the price
 
-This market has consolidated hard. Senta was acquired and later withdrawn from sale to new customers, its users moved into a larger suite. AccountancyManager was acquired and rebranded. Silverfin was acquired. Engager was acquired. Several of the vendors on your shortlist are owned by a group that also owns two others.
+This market has consolidated. IRIS bought Senta, then [stopped selling it to new customers in 2022](https://www.accountingweb.co.uk/tech/accounting-software/iris-rolls-senta-and-taxfiler-into-elements) as it moved into IRIS Elements. [Bright bought AccountancyManager](https://www.brightpay.ie/blog/2022/03/brightpay-and-accountancymanager-join-forces/), which is now BrightManager. [Visma bought Silverfin](https://silverfin.com/en-gb/resources/silverfin-joins-visma/). TaxCalc has made [a significant investment in Engager](https://www.taxcalc.com/blog/taxcalc-invests-in-engager.app).
 
 Consolidation is not automatically bad. But it changes the questions you should be asking, and none of them are about features:
 
 - Is there a cap on annual price increases written into the contract, or only in the sales conversation?
 - If the product is discontinued or merged into another, what is the migration commitment?
-- How long do you keep read-only access to your historic data after you leave, and is that in the contract? Firms have found that a verbal promise of a year's access does not survive the migration.
+- How long do you keep read-only access to your historic data after you leave, and is that in the contract? A verbal promise is not enough.
 - What is the data export format, and have you seen a real export file?
 
 Ask these before the discount is agreed. They are much harder to raise afterwards.
 
 ## Two regulatory dates to check any vendor claim against
 
-**Companies House accounts filing changes in April 2028, not April 2027.** The original date was April 2027; it was paused in January 2026 and reconfirmed for April 2028 in June 2026. From that date all UK registered companies must file accounts in iXBRL using commercial software, and web and paper filing closes for accounts. Small companies and micro-entities will have to file a profit and loss account, with an option to opt out of publishing it on the public register. A lot of published guidance still says 2027, so it is a useful test of whether a vendor's compliance content is maintained.
+**Companies House accounts filing changes in April 2028.** From then, all UK registered companies must file their accounts in iXBRL using commercial software, and the web and paper routes close for accounts. The plan to make small companies and micro-entities file a profit and loss account was [paused on 23 October 2026](https://www.gov.uk/government/news/companies-house-update-to-accounts-filing-from-april-2028), and abridged accounts stay. A lot of published guidance still describes the old plan, so it is a useful test of whether a vendor keeps its compliance content up to date.
 
-**MTD for Income Tax is live for the over-£50,000 band from April 2026**, with over-£30,000 following in April 2027 and over-£20,000 stated for April 2028. That last one is described in a policy paper through draft regulations and is not yet law. Qualifying income is gross self-employment turnover plus gross property income, before expenses — a detail worth checking any vendor's client-segmentation tooling against.
+**MTD for Income Tax is live for the over-£50,000 band from April 2026**, with over-£30,000 following in April 2027 and over-£20,000 [planned for April 2028](https://www.litrg.org.uk/tax-nic/making-tax-digital-income-tax/when-does-making-tax-digital-start-me). The test is gross income from self-employment and property, before expenses, a detail worth checking any vendor's client-segmentation tooling against.
 
-And treat "MTD ready" with care. It is not a defined term. Some products can send quarterly updates but cannot complete the final declaration, and practice management software is generally not MTD-compatible filing software at all — that is the tax and ledger layer. Ask which specific parts of the cycle are supported, and check the vendor against HMRC's own software list rather than their marketing.
+And treat "MTD ready" with care. Practice management software usually isn't the software that files with HMRC. That job belongs to your tax and ledger software. Ask which parts of the cycle a product supports, from quarterly updates to the final declaration, and check the vendor against [HMRC's own software list](https://www.gov.uk/guidance/find-software-that-works-with-making-tax-digital-for-income-tax).
 
 ## A note on where this is written from
 
-We build Ordinect, which is practice management software for UK accounting firms, so we are not a neutral party. We have kept this to things you can check yourself: vendor pages, gov.uk, and the questions to put to a salesperson. Where we counted products, we counted from the vendors' own published pages in September 2026, and prices and features move. Check before you buy, including on us.
+We build Ordinect, which is practice management software for UK accounting firms, so we are not a neutral party. We have kept this to things you can check yourself: vendor pages, gov.uk, and the questions to put to a salesperson. We last checked the facts and links on 31 December 2026, and products move. Check before you buy, including on us.
 
 Ordinect is pre-launch and available through the [early access waitlist](/waitlist).

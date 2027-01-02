@@ -1,82 +1,88 @@
 ---
 title: "The pricing model matters more than the price"
-description: "UK practice management software is sold six different ways, and the same firm can pay £59 or £2,160 a year depending only on which model it picked. A guide to reading the price list before you read the feature list."
-pubDate: 2026-09-12
+description: "UK practice management software is sold in six different ways, and the one you pick decides what happens to your bill when you hire or win clients. How to read the price list before the feature list."
+pubDate: 2026-12-31
 author: "Ordinect Team"
-draft: true
 ---
 
-Two firms buy practice management software in the same week. Both have around 80 clients. One pays £59 for the year. The other pays over £2,000.
+Two firms look after the same number of clients. One has two people, the other has ten. On one price list they pay the same. On another, the bigger team pays five times as much for the same software and the same clients.
 
-Neither was ripped off. They bought products priced on different units — one per client with unlimited staff, one per client band with modules on top — and the unit did more to set the bill than any negotiation could have.
+Neither is being ripped off. They are paying for different units: one counts clients, the other counts people. That unit often does more to set your bill than any discount you negotiate.
 
-UK practice management is sold six ways. Working out which one suits the shape of your firm is a faster filter than any feature comparison, and you can do it before you speak to anyone.
+UK practice management is sold in six main ways. Working out which one suits the shape of your firm is a faster filter than any feature comparison, and you can do it before you speak to anyone.
 
 ## The six models
 
-**Per user, per month.** The most common. Roughly £15 to £60 per head depending on tier, sometimes with a minimum seat count. Suits firms with many clients and few staff. Punishes you for hiring, and particularly for part-time, seasonal and admin staff who need a login but do not generate fees.
+**Per user.** You pay for everyone who needs access, sometimes with a minimum number of seats. It suits firms with many clients and few staff. It costs you more each time you hire, including part-time, seasonal and admin staff who need a login but don't earn fees.
 
-**Per client, unlimited users.** Priced in bands by client count, billed annually. Wildly cheaper for a small firm with a lot of low-value compliance clients, and it stops you rationing logins. Gets expensive if you have thousands of dormant companies on the books.
+**Per client, in bands, with unlimited users.** You pay for the size of your client list and add as many people as you like. It suits firms that are growing a team. Look at how wide the bands are: if the smallest one covers a couple of hundred clients, a firm with ten pays the same as a firm with two hundred.
 
-**Per client, per month.** The lowest entry point in the market and the most expensive model at scale, because the bill rises in a straight line with every client you take on. At a published floor of £10 per client per month, a 300-client firm should do the arithmetic before the demo. Check whether the count means all clients or only those you are actively serving — that distinction can double the number.
+**Per client, at a rate for each one.** The bill follows your client list closely, which gives a small firm a low starting point. Check whether the rate falls as you grow. If it stays flat, the bill rises in a straight line with every client you take on.
 
-**Per file, per annum.** Used at the compliance and working-papers end, where the unit is an accounts file rather than a client or a user. No per-user fee, usually a minimum file count and a 12-month term.
+**Per file, per year.** This is used at the accounts production and working papers end, where the unit is a set of accounts. Ask about minimum file counts and contract length.
 
-**Fixed platform fee plus per user.** An account fee of a hundred pounds or more a month before a single user is added. Efficient for a mid-sized team; poor value for a sole practitioner, who pays the platform fee for the privilege of being one person.
+**A platform fee, plus users or modules.** You pay a fixed amount before anyone logs in, then add to it. It can work well for a mid-sized team. A sole practitioner carries the whole platform fee alone.
 
-**Free, or bundled with something else.** Two of the ledger ecosystems give practice management away to partner firms at higher tiers. The product is genuinely free at the point of use. It is also generally tied to that ecosystem's ledger and is not trying to be your compliance system.
+**Free, or bundled with something else.** Some ledger providers include practice tools for partner firms. They can be very good value if you already work in that ledger. Ask what happens to your data and your access if you stop.
 
-## What the same firm pays under each
+## What happens to your bill
 
-Here is the spread for a two-person practice with 80 clients, using each vendor's published price in September 2026, excluding VAT and taking annual billing where offered.
+Before you compare prices, compare how each model behaves when your firm changes.
 
-| Model | Published price | Annual cost |
-|---|---|---|
-| Per client, unlimited users | £59 per year, 100-client band | **£59** |
-| Per user, per month | £409.25 per user per year × 2 | **£818** |
-| Per user, five-seat minimum | £15 per user per month × 5 minimum | **£900** |
-| Per client, per month | £59 per month, 51–100 band | **£708** |
-| Client band plus module | £140 per month plus £40 practice management module | **£2,160** |
+| Model | You hire someone | You win ten clients | You're very small |
+|---|---|---|---|
+| Per user | Goes up | No change | Low, if no seat minimum |
+| Per client, in bands | No change | Only at a new band | Depends on first band |
+| Per client, at a rate | No change | Goes up | Low, if no minimum |
+| Per file | No change | Goes up with each file | Depends on minimum |
+| Platform fee plus extras | Depends | Depends | High for your size |
+| Free or bundled | Usually no change | Usually no change | Low, if you qualify |
 
-The spread is a factor of thirty-six, and the honest caveat is that these are not the same product. The £59 option is a workflow and job-tracking module inside a compliance suite you are already paying for separately. The £2,160 option is an all-in-one platform including accounts production, tax, payroll and company secretarial, where practice management is one module of many. Comparing the numbers alone would be meaningless.
+Now think about the next two years. If you plan to hire before you win many more clients, a per-user price will hurt. If you plan to grow your client list with the same team, a per-client price is the one to test. Put your own numbers through each price list: today's firm, then the firm you expect to be.
 
-What the table does show is that the model, not the vendor's generosity, sets the order of magnitude. Find the two or three models that fit your firm's shape, then compare products inside them.
+## The minimums to look for
 
-## The seat-count trap
+The headline rate isn't always the rate you pay. Look for three things.
 
-Per-user pricing looks reasonable when you are three people. It behaves badly in two specific situations.
+**A minimum number of seats.** If a product has a five-seat minimum and there are two of you, you're paying for three people who don't exist.
 
-The first is a five-seat minimum. If you are two people, a £15 per user per month product costs you £75 a month, not £30 — the headline rate is not the rate you pay.
+**A minimum number of clients.** Per-client pricing can have a floor too. If it's well above your client list, your real cost per client is much higher than the advertised one.
 
-The second is everyone who is not a fee earner. Practice management works best when the whole firm is in it: the bookkeeper, the part-time administrator, the person who does the AML checks, the director who wants to look at the work list on a Sunday. Under per-user pricing each of those is a full seat, so the system quietly pushes you to share logins, which defeats the audit trail you bought it for. Ask whether there is a reduced-cost or read-only seat before you assume everyone can be on it.
+**A minimum term.** Some products are billed a year upfront, and some only offer monthly billing to larger teams. For a new firm, that can matter more than the rate itself.
 
-## Who publishes a price, and who does not
+## Who needs a login
 
-Worth noticing on its own. Of the products UK firms most commonly shortlist, roughly half publish a full price list you can read without speaking to anyone. Some publish "from" floors with no ceiling. Several publish nothing at all and route you to a quote form. At least one publishes only in US dollars despite selling through a UK company.
+Practice management works best when the whole firm is in it: the bookkeeper, the part-time administrator, the person who does the AML checks, the director who wants to look at the work list on a Sunday.
 
-Quote-only pricing is normal at the large-firm end, where the deal genuinely is bespoke. Lower down the market it mostly means the price depends on what you will agree to, and there is no list price protecting you.
+Under per-user pricing, each of those is usually a full seat. That tempts people to share a login, and then your records can't show who did what. Ask whether there's a cheaper or read-only seat before you assume everyone can be on it.
 
-Two practical consequences. If a vendor will not publish, get the renewal terms in writing at the same time as the first-year price — the gap between an introductory deal and the standard rate is where the unpleasant surprises live. And check the vendor's own pages rather than a comparison site: while researching this piece we found one vendor whose marketing page and help documentation gave different monthly prices for the same module, and two whose tiers were listed at identical prices with no stated difference between them. Comparison sites reproduce those errors and add their own.
+## What counts as a client
 
-## Things that are not in the headline number
+If you're paying per client, get the definition in writing. Ask about:
 
-- **VAT.** Nearly everything in this market is quoted excluding it.
-- **Contract length.** Several products price a discount against a 12 or 24-month commitment, and one lists its middle and top tiers with different contract lengths rather than different features.
-- **Per-check and per-document charges.** AML identity checks, biometric checks, e-signature envelopes, engagement letters and company formations are commonly charged per use on top of the subscription, from a couple of pounds to around ten pounds each. For a firm onboarding steadily these add up to a real second line on the bill.
-- **The white-label portal.** Often an add-on rather than a tier.
-- **Migration.** Usually quoted separately, and usually the largest one-off number in the first year.
-- **Announced increases.** One vendor has published an increase taking effect in November 2026. Ask directly whether a rise is already scheduled.
+- prospects you've quoted but not signed
+- dormant companies
+- clients who have left, but whose records you still need to keep
+- a director and their company: is that one client or two?
+
+The same firm can get a very different count depending on the answers.
+
+## Costs outside the headline price
+
+- **VAT.** Check whether the price includes it.
+- **Charges per check or per document.** AML identity checks, e-signatures and text messages are often charged each time, on top of the subscription.
+- **Add-ons.** Ledger sync, a branded client app and AI features can all be extras.
+- **Moving your data.** Ask whether it's included, and what you have to do yourself.
+- **Price rises.** Ask directly whether one is already planned.
 
 ## The question to ask last
 
-Ask what happens to the price at renewal, and get the answer in the contract rather than the sales call.
+Ask what happens to the price at renewal, and get the answer in the contract, not on the sales call.
 
-This market has consolidated quickly, and the pattern firms describe is consistent: a product is acquired, pricing holds for a period, and then the model changes. One vendor gave existing customers a written commitment to their price and client band, restated it when the company was acquired, and then withdrew it, with some bands rising by around a third. Firms who had paid ahead to lock in the old terms were the ones who noticed first.
-
-A cap on annual increases is the single most valuable thing you can negotiate into a practice management contract, and it costs nothing at the point of signing.
+Pricing models change. In November 2026, for example, TaxDome [announced a move](https://www.accountingtoday.com/news/taxdome-switches-from-per-seat-to-per-client-pricing) from charging per seat to charging per client. A change like that can help one firm and cost another more, so ask how much notice you'd get, and whether there's a limit on yearly increases.
 
 ## Where this is written from
 
-We build Ordinect, so we sell into this market and you should read the above with that in mind. Every figure here comes from a vendor's own published page in September 2026, and we have left out the products whose prices we could not verify from source rather than repeat numbers circulating on comparison sites. Prices change — check before you buy.
+We build Ordinect, so we sell into this market and you should read this with that in mind. Check each vendor's own pricing page before you buy.
 
-Ordinect's own pricing is published on the [pricing page](/pricing). We are pre-launch, and early access is through the [waitlist](/waitlist).
+Ordinect is priced per client, with unlimited users, and [this is why](/why-per-client). Our prices are on the [pricing page](/pricing). We haven't launched yet, and early access is through the [waitlist](/waitlist).
