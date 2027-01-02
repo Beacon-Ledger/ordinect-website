@@ -74,7 +74,7 @@ Publishing the uncorrected version is a specific risk for you: you are an accoun
 >
 > ### How Ordinect is priced
 >
-> **Per client. Unlimited users. One product — everybody gets everything.**
+> **Per client. Unlimited users. One product — everybody gets every feature. ID checks cost extra.**
 >
 > Add your apprentice, your bookkeeper, your offshore colleague, your co-director. It costs nothing. Grow your client base and the price grows with it, gently — the more clients you look after, the less each one costs.
 >
@@ -88,15 +88,15 @@ Publishing the uncorrected version is a specific risk for you: you are an accoun
 >
 > If that is not what you need, you should buy the cheaper one. We would rather tell you that now.
 >
-> ### AML checks: your choice, either way
+> ### ID checks cost extra, and you choose who runs them
 >
-> AML costs real money per check, so we do not hide it in the subscription and hope you are an average firm.
+> The ID checks you run on clients for AML are not included in the monthly price. Each one costs real money, so we do not hide it in the subscription and hope you are an average firm.
 >
-> **Bring your own key.** Already have an account with a provider? Connect it. You keep your own contract and your own rates, and we never touch the billing.
+> **Bring your own key.** Already have an account with a provider? Connect it. You keep your own contract and your own rates, and we never touch the billing. You pay them for each check, not us.
 >
-> **Or use ours.** No contract to negotiate, no minimum commitment. You pay per check, and you can see exactly what you have spent and on which client.
+> **Or use ours.** No contract to negotiate, no minimum commitment. You pay us per check, on top of the monthly price, and you can see exactly what you have spent and on which client.
 >
-> We are adding providers over time. You are never locked to one, and you are never locked to us.
+> The price per check depends on the provider you choose. We are adding providers over time. You are never locked to one, and you are never locked to us.
 
 ---
 
@@ -121,7 +121,7 @@ The target buyer is a sole practitioner or a 2–10 staff firm. Most of them hav
 | 1 | **Headline: "Free up to 5 clients. £29 a month up to 25. Unlimited users on every plan."** | The three facts that decide whether a small firm keeps reading. Before any slider |
 | 2 | **Calculator** | Answers "what would *I* pay". It sits directly under the headline, which is what now carries the entry price |
 | 3 | **The taper line** | One sentence under the control, naming two band rates. Since the table went, this is the only place a marginal rate appears on the page |
-| 4 | AML choice block | §3 |
+| 4 | ID checks block | §3. *Owner decision, 31 December 2026:* ID checks are extra, not part of the monthly price, and the page says so beside the headline, the calculator and the feature claims, not only here |
 | 5 | What counts as a client | §4.4 |
 
 *Amended 12 November 2026 (owner decision, website #78).* Row 2 was **the full band table, ascending — free first**, with the calculator below it. Both the table and its reason ("every band visible at once, so nobody has to operate a control to discover the entry price") are retired; see §4.1 for what replaces that guarantee. Do not reinstate a band table on this page without a new owner decision.
@@ -221,7 +221,7 @@ Worth telling me what the existing calculator does and I will write the delta ra
 
 ### Copy
 
-> **Free during the beta.** Every feature, unlimited users, no card.
+> **Free during the beta.** Every feature, unlimited users, no card. ID checks cost extra, during the beta too.
 >
 > **Ten founding places.** Founding firms keep a fixed discount for life — 30% of their price when pricing begins, locked in pounds — and their prices never go up.
 >

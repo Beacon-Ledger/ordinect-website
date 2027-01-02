@@ -8,7 +8,7 @@ import WaitlistCTA from "@/components/WaitlistCTA.astro";
 <BaseLayout
   product
   title="Pricing"
-  description="Priced per active client, not per user. Free up to 5 clients, £29 a month up to 25, unlimited users and every feature on every band. Free during the beta."
+  description="Priced per active client, not per user. Free up to 5 clients, £29 a month up to 25, unlimited users. ID checks cost extra. Free during the beta."
 >
   <Section>
     <div class="mx-auto max-w-3xl text-center">
@@ -17,7 +17,7 @@ import WaitlistCTA from "@/components/WaitlistCTA.astro";
       </h1>
       <p class="mt-6 text-lg leading-relaxed" style="color: var(--text-sec);">
         Priced per client, not per person. No setup fee. One feature set across
-        every band.
+        every band. ID checks cost extra.
       </p>
       <p class="mt-4">
         <a href="/why-per-client" class="font-semibold underline" style="color: var(--accent);">Why we charge per client, not per person</a>
@@ -28,7 +28,7 @@ import WaitlistCTA from "@/components/WaitlistCTA.astro";
       class="mx-auto mt-12 max-w-3xl rounded-xl border p-6"
       style="background-color: var(--accent-soft); border-color: var(--accent-border);"
     >
-      <p style="color: var(--text);"><strong>Free during the beta.</strong> Every feature, unlimited users, no card.</p>
+      <p style="color: var(--text);"><strong>Free during the beta.</strong> Every feature, unlimited users, no card. ID checks cost extra, during the beta too.</p>
       <p class="mt-3" style="color: var(--text);"><strong>Ten founding places.</strong> Founding firms keep a fixed discount for life — 30% of their price when pricing begins, locked in pounds — and their prices never go up.</p>
       <p class="mt-3" style="color: var(--text);"><strong>No surprises when pricing starts.</strong> You get at least 60 days' notice in writing. If you decide not to pay, you keep read-only access to everything you put in, for as long as you like. You never lose your data.</p>
     </div>
@@ -38,8 +38,9 @@ import WaitlistCTA from "@/components/WaitlistCTA.astro";
     <div class="mx-auto max-w-3xl">
       <h2 class="text-2xl font-bold tracking-tight" style="color: var(--text);">Prices from launch</h2>
       <p class="mt-3" style="color: var(--text-sec);">
-        Everything is included in every band. The band names describe the size
-        of your client list, nothing else.
+        Every feature is included in every band. The band names describe the
+        size of your client list, nothing else. ID checks are not part of the
+        monthly price: <a href="#id-checks" class="underline" style="color: var(--accent);">you pay for each check</a>.
       </p>
       <div class="mt-8">
         <PricingCalculator client:load />
@@ -59,30 +60,32 @@ import WaitlistCTA from "@/components/WaitlistCTA.astro";
         </li>
         <li>
           <p class="text-xl font-bold" style="color: var(--text);">One feature set</p>
-          <p class="mt-1 text-sm" style="color: var(--text-sec);">Every feature, in every band.</p>
+          <p class="mt-1 text-sm" style="color: var(--text-sec);">Every feature, in every band. ID checks cost extra.</p>
         </li>
       </ul>
     </div>
   </Section>
 
   <Section background="surface" narrow>
-    <h2 class="text-2xl font-bold tracking-tight" style="color: var(--text);">AML checks: your choice, either way</h2>
+    <h2 id="id-checks" class="scroll-mt-24 text-2xl font-bold tracking-tight" style="color: var(--text);">ID checks cost extra, and you choose who runs them</h2>
     <p class="mt-4" style="color: var(--text-sec);">
-      AML costs real money per check, so we do not hide it in the subscription
-      and hope you are an average firm.
+      The ID checks you run on clients for AML are not included in the monthly
+      price. Each one costs real money, so we do not hide it in the
+      subscription and hope you are an average firm.
     </p>
     <p class="mt-4" style="color: var(--text-sec);">
       <strong style="color: var(--text);">Bring your own key.</strong> Already
       have an account with a provider? Connect it. You keep your own contract
-      and your own rates, and we never touch the billing.
+      and your own rates, and we never touch the billing. You pay them for each check, not us.
     </p>
     <p class="mt-4" style="color: var(--text-sec);">
       <strong style="color: var(--text);">Or use ours.</strong> No contract to
-      negotiate, no minimum commitment. You pay per check, and you can see
+      negotiate, no minimum commitment. You pay us per check, on top of the
+      monthly price, and you can see
       exactly what you have spent and on which client.
     </p>
     <p class="mt-4" style="color: var(--text-sec);">
-      Per-check price: <strong style="color: var(--text);">[to be confirmed]</strong>.
+      <strong style="color: var(--text);">The price per check depends on the provider you choose.</strong>
     </p>
     <p class="mt-4" style="color: var(--text-sec);">
       We are adding providers over time. You are never locked to one, and you
