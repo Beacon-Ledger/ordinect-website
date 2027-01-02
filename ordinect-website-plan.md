@@ -204,31 +204,26 @@ Two further decisions on #53:
 
 ---
 
-## Competitor comparison pages — deferred
+## Competitor comparison pages
 
-`/compare/karbon` and the Phase 3 compare pages are **not in scope**, and the
-`compare` content collection, the `[...competitor].astro` route and the
-`/compare` placeholder have been removed. Owner decision, 6 November 2026
-(#46):
+`/compare` and one page each for Karbon, TaxDome, Pixie, Engager and Ignition.
+Owner decision, 31 December 2026, answering #49 and unparking #7. It replaces
+the deferral of 6 November 2026 (#46), whose objection was keeping competitor
+figures current. These pages carry none.
 
-> "I don't want to put our figures that could quickly become outdated. We need
-> to see how others have done this before we do it."
-
-The objection is maintenance, not the page. `docs/pricing-page-copy.md` §5
-reserves `/compare/*` as the one place competitor figures may be published,
-dated and "updated on a schedule" — but no schedule, owner or mechanism exists,
-so a comparison page is honest the day it ships and silently wrong months
-later. For a brand selling compliance software to accountants, that is the
-expensive kind of wrong.
-
-**#49 is the gate:** how comparable firms structure and maintain these pages,
-and what Ordinect's mechanism would be. #7 is parked behind it. Dropping
-comparison pages permanently is a legitimate outcome of that research.
-
-Competitors are still named on `/why-per-client`, where §5 decided option B —
-named, structures described, **no figures**. That page carries the argument
-without the maintenance burden. Do not re-add a compare page, route or
-collection from an issue body; this section is newer than those issues.
+- **A story, not a table.** No feature table and no tick boxes. Each page is
+  Beacon & Ledger's own experience, dated to when we used the tool.
+- **"What X does well" is on every page**, before anything that didn't fit.
+- **How each tool charges, never what it costs.** The unit (user, client,
+  plan), billing period, what is included and any minimum size are allowed.
+  Prices are not.
+- **Every present-day fact has a source and a date.** Each file in
+  `src/content/compare/` lists its `sources` and the `checked` date, and the
+  page shows both. Change `checked` only after re-reading every source.
+- **Describe the structure, never run the company down** (CAP Code 3.33 to
+  3.37). Say what has changed since we used it.
+- **Only claim what Ordinect does today.** No promise about moving data in
+  until client import is confirmed as live by the owner.
 
 ---
 

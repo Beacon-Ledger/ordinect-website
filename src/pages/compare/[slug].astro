@@ -1,0 +1,93 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import WaitlistCTA from "@/components/WaitlistCTA.astro";
+
+export async function getStaticPaths() {
+  const pages = await getCollection("compare");
+  return pages.map((page) => ({
+    params: { slug: page.slug },
+    props: { page },
+  }));
+}
+
+interface Props {
+  page: CollectionEntry<"compare">;
+}
+
+const { page } = Astro.props;
+const { competitor, description, checked, charging, sources } = page.data;
+const { Content } = await page.render();
+
+const checkedOn = checked.toLocaleDateString("en-GB", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+});
+---
+
+<BaseLayout product title={`Ordinect and ${competitor}`} description={description}>
+  <article class="mx-auto max-w-3xl px-6 py-16">
+    <a
+      href="/compare"
+      class="text-sm font-medium transition-colors hover:text-accent"
+      style="color: var(--text-muted);">&larr; All comparisons</a
+    >
+    <h1 class="mt-6 text-3xl font-bold tracking-tight sm:text-4xl" style="color: var(--text);">
+      Ordinect and {competitor}
+    </h1>
+
+    <p class="mt-4" style="color: var(--text-sec);">
+      Written by <a href="/about" class="font-semibold underline" style="color: var(--accent);">Beacon &amp; Ledger</a>, the UK accounting practice that makes Ordinect.
+    </p>
+
+    <div class="prose prose-neutral mt-8 max-w-none">
+      <Content />
+    </div>
+
+    <section
+      class="mt-12 rounded-xl border p-6"
+      style="background-color: var(--surface); border-color: var(--border);"
+    >
+      <h2 class="text-xl font-semibold tracking-tight" style="color: var(--text);">
+        How {competitor} charges
+      </h2>
+      <dl class="mt-4 space-y-4">
+        {charging.map((row) => (
+          <div>
+            <dt class="text-sm font-semibold" style="color: var(--text);">{row.label}</dt>
+            <dd class="mt-1" style="color: var(--text-sec);">{row.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="mt-6 text-sm" style="color: var(--text-sec);">
+        Last checked <time datetime={checked.toISOString()}>{checkedOn}</time>. Features and pricing may have changed since, so check with {competitor} before you decide. Sources:
+      </p>
+      <ul class="mt-2 list-disc space-y-1 pl-5 text-sm" style="color: var(--text-sec);">
+        {sources.map((source) => (
+          <li>
+            <a href={source.url} rel="noopener" class="underline hover:text-accent">{source.label}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="text-xl font-semibold tracking-tight" style="color: var(--text);">
+        Where Ordinect is today
+      </h2>
+      <p class="mt-3 leading-relaxed" style="color: var(--text-sec);">
+        Ordinect hasn't launched yet. You can join the waitlist for early access, and it's free during the beta. ID checks cost extra and aren't part of our monthly price. We don't do accounts production, tax filing, bookkeeping or payroll, so you'd keep the software you use for those.
+      </p>
+      <p class="mt-3 leading-relaxed" style="color: var(--text-sec);">
+        Ordinect doesn't connect to your accounting software yet. Xero and Sage are coming first, and we plan to add others after that. <a href="/pricing" class="font-semibold underline" style="color: var(--accent);">See our pricing</a>.
+      </p>
+    </section>
+
+    <p class="mt-12 text-sm" style="color: var(--text-muted);">
+      We make Ordinect, so this is our side of the story. {competitor} is a trade mark of its owner, and we have no connection with them.
+    </p>
+  </article>
+
+  <WaitlistCTA />
+</BaseLayout>
