@@ -96,7 +96,7 @@ Publishing the uncorrected version is a specific risk for you: you are an accoun
 >
 > **Or use ours.** No contract to negotiate, no minimum commitment. You pay us per check, on top of the monthly price, and you can see exactly what you have spent and on which client.
 >
-> We are adding providers over time. You are never locked to one, and you are never locked to us.
+> The price per check depends on the provider you choose. We are adding providers over time. You are never locked to one, and you are never locked to us.
 
 ---
 
